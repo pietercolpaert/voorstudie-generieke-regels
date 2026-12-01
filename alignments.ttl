@@ -58,8 +58,8 @@ regels:Uitvoer rdfs:subClassOf fno-steps:State .
 regels:invoer  rdfs:subPropertyOf fno-steps:requiresState .
 regels:uitvoer rdfs:subPropertyOf fno-steps:producesState .
 # fno-steps:hasStateShape heeft als bereik fno-steps:StateShape (een sh:NodeShape);
-# een regels:vorm is daarmee verenigbaar als de vorm ook als StateShape getypeerd wordt.
-regels:vorm    rdfs:subPropertyOf fno-steps:hasStateShape .
+# een regels:shape is daarmee verenigbaar als de shape ook als StateShape getypeerd wordt.
+regels:shape    rdfs:subPropertyOf fno-steps:hasStateShape .
 
 #################################################################
 # PROV-O en Dublin Core: herkomst van een beslissing
@@ -79,7 +79,7 @@ regels:beslissendeDienst rdfs:subPropertyOf dct:publisher .  # de beslissende di
 #   regels:Uitdrukking    ~ action rules in BAL, decision tables (rule artifacts)
 #   regels:Invoer         ~ ruleset parameter met richting IN, getypeerd door het BOM
 #   regels:Uitvoer        ~ ruleset parameter met richting OUT
-#   regels:vorm (SHACL)   ~ Business Object Model (BOM), gekoppeld aan het XOM
+#   regels:shape (SHACL)   ~ Business Object Model (BOM), gekoppeld aan het XOM
 #   regels:Deelconditie   ~ de if-voorwaarde van een action rule / een rij in een decision table
 #   regels:Beslissing     ~ het resultaat van een uitvoering, bewaard in de Decision Warehouse
 #   regels:Bewijs         ~ de execution trace (in ODM niet onafhankelijk controleerbaar)

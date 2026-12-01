@@ -8,7 +8,7 @@ Eén generiek model waarmee een **beslissende dienst** een regel publiceert, in 
 |---|---|
 | `regels:Regel` | De gepubliceerde regel: beslissende dienst, juridische basis (ELI), geldigheid |
 | `regels:Uitdrukking` | Verwijzing naar het uitvoerbare bestand in **Logisch Nederlands** |
-| `regels:Invoer` | Benodigde gegevens, getypeerd met een **SHACL**-vorm over OSLO-klassen |
+| `regels:Invoer` | Benodigde gegevens, getypeerd met een **SHACL**-shape over OSLO-klassen |
 | `regels:Deelconditie` | Adresseerbare voorwaarde met eigen juridische basis en **toetsparameters**; **berekend** uit invoer óf rechtstreeks **bewezen** (bv. zero-knowledge) |
 | `regels:Vertrouwensbasis` | Soort bewijsstuk dat aanvaard wordt: `Bronraadpleging` (bv. MAGDA) of `VerifieerbareVerklaring` (VC) |
 | `regels:Uitvoer` | Beschrijving (SHACL) van de beslissing |

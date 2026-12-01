@@ -56,100 +56,100 @@ ex:regel-parkeerkaart a regels:Regel ;
 
 ex:invoer-invaliditeit a regels:Invoer ;
     regels:naamInUitdrukking "*een persoon* heeft een blijvende invaliditeit van *een percentage* procent" ;
-    regels:vorm ex:InvaliditeitVorm ;
+    regels:shape ex:InvaliditeitShape ;
     regels:vertrouwensbasis ex:vb-magda-fod-handicap .
 
-ex:InvaliditeitVorm a sh:NodeShape ;
+ex:InvaliditeitShape a sh:NodeShape ;
     sh:targetClass person:Person ;
     sh:property [ sh:path ex:blijvendeInvaliditeit ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 100 ; sh:maxCount 1 ] .
 
 ex:invoer-ondersteLedematen a regels:Invoer ;
     regels:naamInUitdrukking "*een persoon* heeft een blijvende invaliditeit van *een percentage* procent door de onderste ledematen" ;
-    regels:vorm ex:OndersteLedematenVorm ;
+    regels:shape ex:OndersteLedematenShape ;
     regels:vertrouwensbasis ex:vb-magda-fod-handicap .
 
-ex:OndersteLedematenVorm a sh:NodeShape ;
+ex:OndersteLedematenShape a sh:NodeShape ;
     sh:targetClass person:Person ;
     sh:property [ sh:path ex:blijvendeInvaliditeitOndersteLedematen ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 100 ; sh:maxCount 1 ] .
 
 ex:invoer-verlamming a regels:Invoer ;
     regels:naamInUitdrukking "*een persoon* is volledig verlamd aan de bovenste ledematen of geamputeerd" ;
-    regels:vorm ex:VerlammingVorm ;
+    regels:shape ex:VerlammingShape ;
     regels:vertrouwensbasis ex:vb-magda-fod-handicap .
 
-ex:VerlammingVorm a sh:NodeShape ;
+ex:VerlammingShape a sh:NodeShape ;
     sh:targetClass person:Person ;
     sh:property [ sh:path ex:verlamdOfGeamputeerdBovensteLedematen ; sh:datatype xsd:boolean ; sh:maxCount 1 ] .
 
 ex:invoer-zelfredzaamheid a regels:Invoer ;
     regels:naamInUitdrukking "*een persoon* heeft een vermindering van zelfredzaamheid van *een aantal* punten" ;
-    regels:vorm ex:ZelfredzaamheidVorm ;
+    regels:shape ex:ZelfredzaamheidShape ;
     regels:vertrouwensbasis ex:vb-magda-fod-handicap .
 
-ex:ZelfredzaamheidVorm a sh:NodeShape ;
+ex:ZelfredzaamheidShape a sh:NodeShape ;
     sh:targetClass person:Person ;
     sh:property [ sh:path ex:verminderingZelfredzaamheid ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 18 ; sh:maxCount 1 ] .
 
 ex:invoer-verplaatsing a regels:Invoer ;
     regels:naamInUitdrukking "*een persoon* heeft een vermindering van verplaatsingsmogelijkheden van *een aantal* punten" ;
-    regels:vorm ex:VerplaatsingVorm ;
+    regels:shape ex:VerplaatsingShape ;
     regels:vertrouwensbasis ex:vb-magda-fod-handicap .
 
-ex:VerplaatsingVorm a sh:NodeShape ;
+ex:VerplaatsingShape a sh:NodeShape ;
     sh:targetClass person:Person ;
     sh:property [ sh:path ex:verminderingVerplaatsingsmogelijkheden ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 3 ; sh:maxCount 1 ] .
 
 ex:invoer-oorlogsinvaliditeit a regels:Invoer ;
     regels:naamInUitdrukking "*een persoon* heeft een oorlogsinvaliditeit van *een percentage* procent" ;
-    regels:vorm ex:OorlogsinvaliditeitVorm ;
+    regels:shape ex:OorlogsinvaliditeitShape ;
     regels:vertrouwensbasis ex:vb-magda-oorlogsinvaliditeit .
 
-ex:OorlogsinvaliditeitVorm a sh:NodeShape ;
+ex:OorlogsinvaliditeitShape a sh:NodeShape ;
     sh:targetClass person:Person ;
     sh:property [ sh:path ex:oorlogsinvaliditeit ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 100 ; sh:maxCount 1 ] .
 
 ex:invoer-kindMobiliteit a regels:Invoer ;
     regels:naamInUitdrukking "*een persoon* heeft op de medico-sociale schaal *een aantal* punten voor mobiliteit en verplaatsing" ;
-    regels:vorm ex:KindMobiliteitVorm ;
+    regels:shape ex:KindMobiliteitShape ;
     regels:vertrouwensbasis ex:vb-magda-groeipakket .
 
-ex:KindMobiliteitVorm a sh:NodeShape ;
+ex:KindMobiliteitShape a sh:NodeShape ;
     sh:targetClass person:Person ;
     sh:property [ sh:path ex:medicoSocialeSchaalMobiliteit ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] .
 
 ex:invoer-kindVerplaatsing a regels:Invoer ;
     regels:naamInUitdrukking "*een persoon* heeft op de schaal van zelfredzaamheid voor kinderen *een aantal* punten voor verplaatsing" ;
-    regels:vorm ex:KindVerplaatsingVorm ;
+    regels:shape ex:KindVerplaatsingShape ;
     regels:vertrouwensbasis ex:vb-magda-groeipakket .
 
-ex:KindVerplaatsingVorm a sh:NodeShape ;
+ex:KindVerplaatsingShape a sh:NodeShape ;
     sh:targetClass person:Person ;
     sh:property [ sh:path ex:zelfredzaamheidKindVerplaatsing ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 3 ; sh:maxCount 1 ] .
 
 ex:invoer-pensioenleeftijd a regels:Invoer ;
     regels:naamInUitdrukking "*een persoon* heeft de wettelijke pensioenleeftijd bereikt" ;
-    regels:vorm ex:PensioenleeftijdVorm ;
+    regels:shape ex:PensioenleeftijdShape ;
     regels:vertrouwensbasis ex:vb-magda-pensioendienst .
 
-ex:PensioenleeftijdVorm a sh:NodeShape ;
+ex:PensioenleeftijdShape a sh:NodeShape ;
     sh:targetClass person:Person ;
     sh:property [ sh:path ex:wettelijkePensioenleeftijdBereikt ; sh:datatype xsd:boolean ; sh:maxCount 1 ] .
 
 ex:invoer-belraiAdl a regels:Invoer ;
     regels:naamInUitdrukking "*een persoon* heeft op de BelRAI Screener een ADL-score van *een score*" ;
-    regels:vorm ex:BelraiAdlVorm ;
+    regels:shape ex:BelraiAdlShape ;
     regels:vertrouwensbasis ex:vb-magda-belrai .
 
-ex:BelraiAdlVorm a sh:NodeShape ;
+ex:BelraiAdlShape a sh:NodeShape ;
     sh:targetClass person:Person ;
     sh:property [ sh:path ex:belraiAdlScore ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 6 ; sh:maxCount 1 ] .
 
 ex:invoer-belraiIadlVervoer a regels:Invoer ;
     regels:naamInUitdrukking "*een persoon* heeft op de BelRAI Screener voor IADL vervoer hulpcode *een code*" ;
-    regels:vorm ex:BelraiIadlVervoerVorm ;
+    regels:shape ex:BelraiIadlVervoerShape ;
     regels:vertrouwensbasis ex:vb-magda-belrai .
 
-ex:BelraiIadlVervoerVorm a sh:NodeShape ;
+ex:BelraiIadlVervoerShape a sh:NodeShape ;
     sh:targetClass person:Person ;
     sh:property [ sh:path ex:belraiIadlVervoerHulpcode ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 8 ; sh:maxCount 1 ] .
 
@@ -245,9 +245,9 @@ ex:dc-belrai a regels:Deelconditie ;
 
 ex:uitvoer-parkeerkaart a regels:Uitvoer ;
     regels:naamInUitdrukking "parkeerkaart" ;   # de vraag in parkeerkaart.ln
-    regels:vorm ex:ToekenningVorm .
+    regels:shape ex:ToekenningShape .
 
-ex:ToekenningVorm a sh:NodeShape ;
+ex:ToekenningShape a sh:NodeShape ;
     sh:targetClass regels:Beslissing ;
     sh:property [ sh:path regels:aanvraag ; sh:minCount 1 ; sh:maxCount 1 ] ;
     sh:property [ sh:path regels:peildatum ; sh:datatype xsd:date ; sh:minCount 1 ; sh:maxCount 1 ] ;
@@ -275,7 +275,7 @@ ex:regel-europese-handicapkaart a regels:Regel ;
     regels:uitvoer [
         a regels:Uitvoer ;
         regels:naamInUitdrukking "handicapkaart" ;
-        regels:vorm ex:ToekenningVorm
+        regels:shape ex:ToekenningShape
     ] .
 
 ex:invoer-erkenning-fod a regels:Invoer ;

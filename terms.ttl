@@ -11,7 +11,7 @@
 #     staat in een apart bestand (Logisch Nederlands), waarnaar regels:Uitdrukking
 #     verwijst. RDF-elementen verwijzen naar namen in dat bestand via
 #     regels:naamInUitdrukking.
-#  3. Invoer en uitvoer zijn getypeerd met een SHACL-vorm over OSLO-klassen.
+#  3. Invoer en uitvoer zijn getypeerd met een SHACL-shape over OSLO-klassen.
 #  4. Elke deelconditie heeft een eigen juridische basis, zodat het bewijs van
 #     een beslissing meteen een motivering per stap oplevert.
 #  5. Een deelconditie kan berekend worden uit invoer, of rechtstreeks bewezen
@@ -59,7 +59,7 @@ regels:Uitdrukking a rdfs:Class ;
 
 regels:Invoer a rdfs:Class ;
     rdfs:label "Invoer"@nl , "Input"@en ;
-    rdfs:comment "Gegevens die een regel nodig heeft, beschreven met een SHACL-vorm en met de vertrouwensbasis waarlangs ze moeten binnenkomen."@nl ;
+    rdfs:comment "Gegevens die een regel nodig heeft, beschreven met een SHACL-shape en met de vertrouwensbasis waarlangs ze moeten binnenkomen."@nl ;
     rdfs:isDefinedBy <https://data.vlaanderen.be/ns/regels> .
 
 regels:Deelconditie a rdfs:Class ;
@@ -69,7 +69,7 @@ regels:Deelconditie a rdfs:Class ;
 
 regels:Uitvoer a rdfs:Class ;
     rdfs:label "Uitvoer"@nl , "Output"@en ;
-    rdfs:comment "Beschrijving van de beslissing die een regel oplevert, met een SHACL-vorm."@nl ;
+    rdfs:comment "Beschrijving van de beslissing die een regel oplevert, met een SHACL-shape."@nl ;
     rdfs:isDefinedBy <https://data.vlaanderen.be/ns/regels> .
 
 #################################################################
@@ -213,9 +213,9 @@ regels:vertrouwenskader a rdf:Property ;
     rdfs:range xsd:string ;
     rdfs:isDefinedBy <https://data.vlaanderen.be/ns/regels> .
 
-regels:vorm a rdf:Property ;
-    rdfs:label "vorm"@nl , "shape"@en ;
-    rdfs:comment "De SHACL-vorm die de gegevens van een invoer of uitvoer beschrijft, uitgedrukt over OSLO-klassen en -eigenschappen."@nl ;
+regels:shape a rdf:Property ;
+    rdfs:label "shape"@nl , "shape"@en ;
+    rdfs:comment "De SHACL-shape die de gegevens van een invoer of uitvoer beschrijft, uitgedrukt over OSLO-klassen en -eigenschappen."@nl ;
     rdfs:range sh:NodeShape ;
     rdfs:isDefinedBy <https://data.vlaanderen.be/ns/regels> .
 
