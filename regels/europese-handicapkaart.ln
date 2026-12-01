@@ -1,0 +1,110 @@
+% Toekenningsregel: Europese Handicapkaart (Vlaanderen).
+%
+% Deze regel rekent zelf niets uit: haar deelvoorwaarden zijn erkenningen,
+% telkens de beslissing van een andere dienst volgens een eigen regel.
+%
+% Juridische basis: Richtlijn (EU) 2024/2841 tot invoering van de Europese
+% gehandicaptenkaart en de Europese parkeerkaart, art. 4, a): begunstigden zijn
+% personen wier handicapstatus erkend is door de bevoegde instanties van hun
+% lidstaat. Dat is precies het samenstellen van erkenningen hieronder.
+%   ELI: http://data.europa.eu/eli/dir/2024/2841/oj
+%
+% LET OP: een richtlijn werkt niet rechtstreeks. De omzetting (uiterlijk
+% 5 juni 2027) loopt in België via een samenwerkingsakkoord en, voor Vlaanderen,
+% een decreetswijziging; die teksten zijn nog niet als ELI gevonden. Welke
+% erkenningen meetellen (FOD, VAPH, zorgtoeslag) is VEREENVOUDIGD naar
+% vlaanderen.be. Bron- en controleurnamen zijn fictief.
+%
+% Zelfde twee routes als in parkeerkaart.ln:
+%  1. De erkenning komt uit een authentieke bron, "volgens" een kader dat per
+%     erkenning bepaalt welke soort bron toelaatbaar is.
+%  2. De burger dient een bewijsreferentie in die een toegelaten controleur
+%     bevestigt voor deze persoon, aanvraag, regeling en deelvoorwaarde.
+
+de sjablonen zijn:
+    *een aanvraag* is ingediend door *een persoon* voor *een regeling*,
+    *een regeling* vereist *een voorwaarde* met toetsparameters *een parameters*,
+    *een persoon* heeft een erkenning als persoon met een handicap bij de FOD Sociale Zekerheid,
+    *een persoon* is ingeschreven bij het VAPH,
+    *een persoon* ontvangt de zorgtoeslag voor kinderen met een specifieke ondersteuningsbehoefte,
+    *een aanvraag* dient *een bewijs* in,
+    *een controleur* is onder *een regeling* toegelaten voor *een voorwaarde*,
+    *een controleur* bevestigt *een bewijs* voor *een persoon* bij *een aanvraag* onder *een regeling* voor *een voorwaarde* met toetsparameters *een parameters*,
+    *een aanvraag* van *een persoon* onder *een regeling* toont *een voorwaarde* aan via *een onderbouwing*,
+    *een aanvraag* van *een persoon* onder *een regeling* mist onderbouwing voor *een voorwaarde*,
+    *een aanvraag* van *een persoon* komt in aanmerking voor de Europese Handicapkaart.
+
+de kennisbank europese-handicapkaart bevat:
+
+    % --- Juridische bronnen (documentatie; verandert niets aan het bewijs) ---
+    richtlijn-2024-2841 is gepubliceerd op "http://data.europa.eu/eli/dir/2024/2841/oj".
+
+    % --- Deelvoorwaarden (één ervan volstaat); erkenningen hebben geen toetsparameters ---
+    EHK-Vlaanderen vereist erkenning-fod met toetsparameters [].
+    EHK-Vlaanderen vereist inschrijving-vaph met toetsparameters [].
+    EHK-Vlaanderen vereist zorgtoeslag-ondersteuningsbehoefte met toetsparameters [].
+
+    % --- Vertrouwensbasis route 1: toelaatbare soort bron per erkenning ---
+    een bron is toelaatbaar onder erkenning-fod
+        als de bron is een magda-antwoord-fod-handicap.
+    een bron is toelaatbaar onder erkenning-vaph
+        als de bron is een magda-antwoord-vaph.
+    een bron is toelaatbaar onder zorgtoeslag
+        als de bron is een magda-antwoord-groeipakket.
+
+    % --- Vertrouwensbasis route 2: toegelaten controleurs ---
+    Attestcontroleur is onder EHK-Vlaanderen toegelaten voor erkenning-fod.
+
+    % --- Route 1: erkenning uit een authentieke bron ---
+    regel deelvoorwaarde-fod met herkomst richtlijn-2024-2841, vergelijk "art. 4, a)":
+    een aanvraag van een persoon onder een regeling toont erkenning-fod aan via authentieke-bron
+        als de aanvraag is ingediend door de persoon voor de regeling
+        en de regeling vereist erkenning-fod met toetsparameters []
+        en de persoon heeft een erkenning als persoon met een handicap bij de FOD Sociale Zekerheid
+            volgens erkenning-fod.
+
+    regel deelvoorwaarde-vaph met herkomst richtlijn-2024-2841, vergelijk "art. 4, a)":
+    een aanvraag van een persoon onder een regeling toont inschrijving-vaph aan via authentieke-bron
+        als de aanvraag is ingediend door de persoon voor de regeling
+        en de regeling vereist inschrijving-vaph met toetsparameters []
+        en de persoon is ingeschreven bij het VAPH
+            volgens erkenning-vaph.
+
+    regel deelvoorwaarde-zorgtoeslag met herkomst richtlijn-2024-2841, vergelijk "art. 4, a)":
+    een aanvraag van een persoon onder een regeling toont zorgtoeslag-ondersteuningsbehoefte aan via authentieke-bron
+        als de aanvraag is ingediend door de persoon voor de regeling
+        en de regeling vereist zorgtoeslag-ondersteuningsbehoefte met toetsparameters []
+        en de persoon ontvangt de zorgtoeslag voor kinderen met een specifieke ondersteuningsbehoefte
+            volgens zorgtoeslag.
+
+    % --- Route 2: bevestigd bewijs ---
+    regel deelvoorwaarde-bevestigd met herkomst richtlijn-2024-2841, vergelijk "art. 4, a)":
+    een aanvraag van een persoon onder een regeling toont een voorwaarde aan via een bewijs
+        als de aanvraag is ingediend door de persoon voor de regeling
+        en de regeling vereist de voorwaarde met toetsparameters een parameters
+        en de aanvraag dient het bewijs in
+        en een controleur is onder de regeling toegelaten voor de voorwaarde
+        en de controleur bevestigt het bewijs voor de persoon bij de aanvraag onder de regeling voor de voorwaarde met toetsparameters de parameters.
+
+    % --- Beslissing ---
+    regel toekenning met herkomst richtlijn-2024-2841, vergelijk "art. 4, a)":
+    een aanvraag van een persoon komt in aanmerking voor de Europese Handicapkaart
+        als de aanvraag van de persoon onder EHK-Vlaanderen toont een voorwaarde aan via een onderbouwing.
+
+    % --- Feedback bij een weigering ---
+    een aanvraag van een persoon onder een regeling mist onderbouwing voor een voorwaarde
+        als de aanvraag is ingediend door de persoon voor de regeling
+        en de regeling vereist de voorwaarde met toetsparameters een parameters
+        en het is niet zo dat de aanvraag van de persoon komt in aanmerking voor de Europese Handicapkaart
+        en het is niet zo dat de aanvraag van de persoon onder de regeling toont de voorwaarde aan via een onderbouwing.
+
+% --- Uitvoer ---
+
+vraag handicapkaart is:
+    welke aanvraag van welke persoon komt in aanmerking voor de Europese Handicapkaart.
+
+vraag onderbouwing is:
+    welke aanvraag van welke persoon onder welke regeling toont welke voorwaarde aan via welke onderbouwing.
+
+vraag ontbrekend is:
+    welke aanvraag van welke persoon onder welke regeling mist onderbouwing voor welke voorwaarde.

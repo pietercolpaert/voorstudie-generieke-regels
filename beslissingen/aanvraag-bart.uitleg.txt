@@ -1,0 +1,39 @@
+% vraag parkeerkaart bij scenario aanvraag-bart
+aanvraag-Bart van Bart komt in aanmerking voor de parkeerkaart
+    omdat aanvraag-Bart van Bart onder Parkeerkaart-1999 toont zelfredzaamheid-minstens aan via zkp-Bart-zelfredzaamheid
+        omdat aanvraag-Bart van Bart onder Parkeerkaart-1999 moet zelfredzaamheid-minstens aantonen met toetsparameters [12]
+            omdat aanvraag-Bart is ingediend door Bart voor Parkeerkaart-1999
+            en aanvraag-Bart heeft als peildatum 2026-12-01
+            en Parkeerkaart-1999 is van kracht op 2026-12-01
+                omdat Parkeerkaart-1999 geldt vanaf 2000-01-01
+                en 2026-12-01 valt na 2000-01-01
+                en het is niet zo dat Parkeerkaart-1999 geldt tot en met een datum en 2026-12-01 valt na de zaak
+            en Parkeerkaart-1999 vereist zelfredzaamheid-minstens met toetsparameters [12]
+            en zelfredzaamheid-minstens is onder Parkeerkaart-1999 van kracht op 2026-12-01
+                omdat zelfredzaamheid-minstens geldt onder Parkeerkaart-1999 vanaf 2000-01-01
+                en 2026-12-01 valt na 2000-01-01
+                en het is niet zo dat zelfredzaamheid-minstens geldt onder Parkeerkaart-1999 tot en met een datum en 2026-12-01 valt na de zaak
+        en aanvraag-Bart dient zkp-Bart-zelfredzaamheid in
+        en Attestcontroleur is onder Parkeerkaart-1999 toegelaten voor zelfredzaamheid-minstens
+        en Attestcontroleur bevestigt zkp-Bart-zelfredzaamheid voor Bart bij aanvraag-Bart onder Parkeerkaart-1999 voor zelfredzaamheid-minstens met toetsparameters [12].
+
+% vraag onderbouwing bij scenario aanvraag-bart
+aanvraag-Bart van Bart onder Parkeerkaart-1999 toont zelfredzaamheid-minstens aan via zkp-Bart-zelfredzaamheid
+    omdat aanvraag-Bart van Bart onder Parkeerkaart-1999 moet zelfredzaamheid-minstens aantonen met toetsparameters [12]
+        omdat aanvraag-Bart is ingediend door Bart voor Parkeerkaart-1999
+        en aanvraag-Bart heeft als peildatum 2026-12-01
+        en Parkeerkaart-1999 is van kracht op 2026-12-01
+            omdat Parkeerkaart-1999 geldt vanaf 2000-01-01
+            en 2026-12-01 valt na 2000-01-01
+            en het is niet zo dat Parkeerkaart-1999 geldt tot en met een datum en 2026-12-01 valt na de zaak
+        en Parkeerkaart-1999 vereist zelfredzaamheid-minstens met toetsparameters [12]
+        en zelfredzaamheid-minstens is onder Parkeerkaart-1999 van kracht op 2026-12-01
+            omdat zelfredzaamheid-minstens geldt onder Parkeerkaart-1999 vanaf 2000-01-01
+            en 2026-12-01 valt na 2000-01-01
+            en het is niet zo dat zelfredzaamheid-minstens geldt onder Parkeerkaart-1999 tot en met een datum en 2026-12-01 valt na de zaak
+    en aanvraag-Bart dient zkp-Bart-zelfredzaamheid in
+    en Attestcontroleur is onder Parkeerkaart-1999 toegelaten voor zelfredzaamheid-minstens
+    en Attestcontroleur bevestigt zkp-Bart-zelfredzaamheid voor Bart bij aanvraag-Bart onder Parkeerkaart-1999 voor zelfredzaamheid-minstens met toetsparameters [12].
+
+% vraag ontbrekend bij scenario aanvraag-bart
+% geen antwoorden

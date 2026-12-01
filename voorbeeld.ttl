@@ -1,0 +1,486 @@
+# Voorbeeld: "Heeft een persoon een handicap?" (PoC Data.Vlaanderen)
+#
+# Er is geen enkelvoudige definitie: elke voorziening heeft een eigen
+# toekenningsregel, die een of meer erkenningen als invoer neemt. Erkenningen
+# steunen op scores en attesten zoals die uit een MAGDA-dossier komen.
+#
+# Dit bestand beschrijft twee regels en twee beslissingen. De uitvoerbare vorm
+# staat in regels/*.ln, dossiers en bewijzen van de beslissingen in beslissingen/.
+#
+# Juridische bronnen zijn echte ELI's (nagekeken 2026-12-01). Omdat het Belgisch
+# Staatsblad en EUR-Lex geen ELI per punt uitgeven, zijn artikels en punten
+# blanco knopen met eli:is_part_of naar de ELI van het geheel.
+#
+# Organisaties gebruiken een URI uit het Centraal Bedrijvenbestand (CBB) van
+# het Departement Omgeving waar die bestaat en actief is (cbb:). Elke organisatie
+# draagt haar KBO-nummer, nagekeken in KBO Public Search op 2026-12-01.
+#
+# Alles onder ex: is een plaatshouder: domeineigenschappen die nog een OSLO-term
+# moeten krijgen, organisaties zonder CBB-URI, MAGDA-diensten en VC-types.
+
+@prefix regels: <https://data.vlaanderen.be/ns/regels#> .
+@prefix sh:     <http://www.w3.org/ns/shacl#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dct:    <http://purl.org/dc/terms/> .
+@prefix person: <http://www.w3.org/ns/person#> .
+@prefix ex:     <https://example.org/> .
+@prefix eli:    <http://data.europa.eu/eli/ontology#> .
+@prefix org:    <http://www.w3.org/ns/org#> .
+@prefix cbb:    <https://data.cbb.omgeving.vlaanderen.be/id/exploitant/> .
+
+#################################################################
+# Regel 1: parkeerkaart (MB 7 mei 1999, art. 1, 1°, alle negen categorieën)
+# Toont: deelcondities met toetsparameters en eigen geldigheid, die berekend
+# óf bewezen kunnen worden. De letters in de wet zijn over de versies heen
+# verschoven; de deelcondities hebben daarom een stabiele naam.
+#################################################################
+
+ex:regel-parkeerkaart a regels:Regel ;
+    dct:title "Toekenning van de parkeerkaart voor personen met een handicap"@nl ;
+    regels:naamInUitdrukking "Parkeerkaart-1999" ;
+    regels:beslissendeDienst ex:fod-sociale-zekerheid ;
+    regels:juridischeBasis <https://www.ejustice.just.fgov.be/eli/besluit/1999/05/07/1999022429/justel> ;
+    regels:geldigVanaf "2000-01-01"^^xsd:date ;   # inwerkingtreding MB (art. 9)
+    regels:ingevoerdDoor <https://www.ejustice.just.fgov.be/eli/besluit/1999/05/07/1999022429/justel> ;
+    regels:uitdrukking [
+        a regels:Uitdrukking ;
+        regels:regeltaal regels:LogischNederlands ;
+        regels:bestand <regels/parkeerkaart.ln>
+    ] ;
+    regels:invoer ex:invoer-invaliditeit , ex:invoer-ondersteLedematen , ex:invoer-verlamming , ex:invoer-zelfredzaamheid , ex:invoer-verplaatsing , ex:invoer-oorlogsinvaliditeit , ex:invoer-kindMobiliteit , ex:invoer-kindVerplaatsing , ex:invoer-pensioenleeftijd , ex:invoer-belraiAdl , ex:invoer-belraiIadlVervoer ;
+    regels:deelconditie ex:dc-invaliditeit , ex:dc-ondersteLedematen , ex:dc-verlamming , ex:dc-zelfredzaamheid , ex:dc-verplaatsing , ex:dc-oorlogsinvaliditeit , ex:dc-kindMobiliteit , ex:dc-kindVerplaatsing , ex:dc-belrai ;
+    regels:uitvoer ex:uitvoer-parkeerkaart .
+
+# --- Invoer ---
+
+ex:invoer-invaliditeit a regels:Invoer ;
+    regels:naamInUitdrukking "*een persoon* heeft een blijvende invaliditeit van *een percentage* procent" ;
+    regels:vorm ex:InvaliditeitVorm ;
+    regels:vertrouwensbasis ex:vb-magda-fod-handicap .
+
+ex:InvaliditeitVorm a sh:NodeShape ;
+    sh:targetClass person:Person ;
+    sh:property [ sh:path ex:blijvendeInvaliditeit ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 100 ; sh:maxCount 1 ] .
+
+ex:invoer-ondersteLedematen a regels:Invoer ;
+    regels:naamInUitdrukking "*een persoon* heeft een blijvende invaliditeit van *een percentage* procent door de onderste ledematen" ;
+    regels:vorm ex:OndersteLedematenVorm ;
+    regels:vertrouwensbasis ex:vb-magda-fod-handicap .
+
+ex:OndersteLedematenVorm a sh:NodeShape ;
+    sh:targetClass person:Person ;
+    sh:property [ sh:path ex:blijvendeInvaliditeitOndersteLedematen ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 100 ; sh:maxCount 1 ] .
+
+ex:invoer-verlamming a regels:Invoer ;
+    regels:naamInUitdrukking "*een persoon* is volledig verlamd aan de bovenste ledematen of geamputeerd" ;
+    regels:vorm ex:VerlammingVorm ;
+    regels:vertrouwensbasis ex:vb-magda-fod-handicap .
+
+ex:VerlammingVorm a sh:NodeShape ;
+    sh:targetClass person:Person ;
+    sh:property [ sh:path ex:verlamdOfGeamputeerdBovensteLedematen ; sh:datatype xsd:boolean ; sh:maxCount 1 ] .
+
+ex:invoer-zelfredzaamheid a regels:Invoer ;
+    regels:naamInUitdrukking "*een persoon* heeft een vermindering van zelfredzaamheid van *een aantal* punten" ;
+    regels:vorm ex:ZelfredzaamheidVorm ;
+    regels:vertrouwensbasis ex:vb-magda-fod-handicap .
+
+ex:ZelfredzaamheidVorm a sh:NodeShape ;
+    sh:targetClass person:Person ;
+    sh:property [ sh:path ex:verminderingZelfredzaamheid ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 18 ; sh:maxCount 1 ] .
+
+ex:invoer-verplaatsing a regels:Invoer ;
+    regels:naamInUitdrukking "*een persoon* heeft een vermindering van verplaatsingsmogelijkheden van *een aantal* punten" ;
+    regels:vorm ex:VerplaatsingVorm ;
+    regels:vertrouwensbasis ex:vb-magda-fod-handicap .
+
+ex:VerplaatsingVorm a sh:NodeShape ;
+    sh:targetClass person:Person ;
+    sh:property [ sh:path ex:verminderingVerplaatsingsmogelijkheden ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 3 ; sh:maxCount 1 ] .
+
+ex:invoer-oorlogsinvaliditeit a regels:Invoer ;
+    regels:naamInUitdrukking "*een persoon* heeft een oorlogsinvaliditeit van *een percentage* procent" ;
+    regels:vorm ex:OorlogsinvaliditeitVorm ;
+    regels:vertrouwensbasis ex:vb-magda-oorlogsinvaliditeit .
+
+ex:OorlogsinvaliditeitVorm a sh:NodeShape ;
+    sh:targetClass person:Person ;
+    sh:property [ sh:path ex:oorlogsinvaliditeit ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 100 ; sh:maxCount 1 ] .
+
+ex:invoer-kindMobiliteit a regels:Invoer ;
+    regels:naamInUitdrukking "*een persoon* heeft op de medico-sociale schaal *een aantal* punten voor mobiliteit en verplaatsing" ;
+    regels:vorm ex:KindMobiliteitVorm ;
+    regels:vertrouwensbasis ex:vb-magda-groeipakket .
+
+ex:KindMobiliteitVorm a sh:NodeShape ;
+    sh:targetClass person:Person ;
+    sh:property [ sh:path ex:medicoSocialeSchaalMobiliteit ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] .
+
+ex:invoer-kindVerplaatsing a regels:Invoer ;
+    regels:naamInUitdrukking "*een persoon* heeft op de schaal van zelfredzaamheid voor kinderen *een aantal* punten voor verplaatsing" ;
+    regels:vorm ex:KindVerplaatsingVorm ;
+    regels:vertrouwensbasis ex:vb-magda-groeipakket .
+
+ex:KindVerplaatsingVorm a sh:NodeShape ;
+    sh:targetClass person:Person ;
+    sh:property [ sh:path ex:zelfredzaamheidKindVerplaatsing ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 3 ; sh:maxCount 1 ] .
+
+ex:invoer-pensioenleeftijd a regels:Invoer ;
+    regels:naamInUitdrukking "*een persoon* heeft de wettelijke pensioenleeftijd bereikt" ;
+    regels:vorm ex:PensioenleeftijdVorm ;
+    regels:vertrouwensbasis ex:vb-magda-pensioendienst .
+
+ex:PensioenleeftijdVorm a sh:NodeShape ;
+    sh:targetClass person:Person ;
+    sh:property [ sh:path ex:wettelijkePensioenleeftijdBereikt ; sh:datatype xsd:boolean ; sh:maxCount 1 ] .
+
+ex:invoer-belraiAdl a regels:Invoer ;
+    regels:naamInUitdrukking "*een persoon* heeft op de BelRAI Screener een ADL-score van *een score*" ;
+    regels:vorm ex:BelraiAdlVorm ;
+    regels:vertrouwensbasis ex:vb-magda-belrai .
+
+ex:BelraiAdlVorm a sh:NodeShape ;
+    sh:targetClass person:Person ;
+    sh:property [ sh:path ex:belraiAdlScore ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 6 ; sh:maxCount 1 ] .
+
+ex:invoer-belraiIadlVervoer a regels:Invoer ;
+    regels:naamInUitdrukking "*een persoon* heeft op de BelRAI Screener voor IADL vervoer hulpcode *een code*" ;
+    regels:vorm ex:BelraiIadlVervoerVorm ;
+    regels:vertrouwensbasis ex:vb-magda-belrai .
+
+ex:BelraiIadlVervoerVorm a sh:NodeShape ;
+    sh:targetClass person:Person ;
+    sh:property [ sh:path ex:belraiIadlVervoerHulpcode ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 8 ; sh:maxCount 1 ] .
+
+# --- Deelcondities: stabiele naam, toetsparameters, juridische basis en geldigheid ---
+
+ex:dc-invaliditeit a regels:Deelconditie ;
+    regels:naamInUitdrukking "invaliditeit-minstens" ;
+    regels:toetsparameters ( 80 ) ;
+    regels:juridischeBasis [ a eli:LegalResourceSubdivision ; eli:is_part_of <https://www.ejustice.just.fgov.be/eli/besluit/1999/05/07/1999022429/justel> ; eli:number "art. 1, 1°, a)" ] ;
+    regels:geldigVanaf "2000-01-01"^^xsd:date ;
+    regels:ingevoerdDoor <https://www.ejustice.just.fgov.be/eli/besluit/1999/05/07/1999022429/justel> ;
+    regels:berekendUit ex:invoer-invaliditeit ;
+    regels:vertrouwenskader "attest-handicap" ;
+    regels:bewijsbaarDoor ex:vb-vc-attest-handicap .
+
+ex:dc-ondersteLedematen a regels:Deelconditie ;
+    regels:naamInUitdrukking "onderste-ledematen-minstens" ;
+    regels:toetsparameters ( 50 ) ;
+    regels:juridischeBasis [ a eli:LegalResourceSubdivision ; eli:is_part_of <https://www.ejustice.just.fgov.be/eli/besluit/1999/05/07/1999022429/justel> ; eli:number "art. 1, 1°, b)" ] ;
+    regels:geldigVanaf "2000-01-01"^^xsd:date ;
+    regels:ingevoerdDoor <https://www.ejustice.just.fgov.be/eli/besluit/1999/05/07/1999022429/justel> ;
+    regels:berekendUit ex:invoer-ondersteLedematen ;
+    regels:vertrouwenskader "attest-handicap" ;
+    regels:bewijsbaarDoor ex:vb-vc-attest-handicap .
+
+ex:dc-verlamming a regels:Deelconditie ;
+    regels:naamInUitdrukking "verlamming-bovenste-ledematen" ;
+    regels:toetsparameters () ;
+    regels:juridischeBasis [ a eli:LegalResourceSubdivision ; eli:is_part_of <https://www.ejustice.just.fgov.be/eli/besluit/1999/05/07/1999022429/justel> ; eli:number "art. 1, 1°, c)" ] ;
+    regels:geldigVanaf "2000-01-01"^^xsd:date ;
+    regels:ingevoerdDoor <https://www.ejustice.just.fgov.be/eli/besluit/1999/05/07/1999022429/justel> ;
+    regels:berekendUit ex:invoer-verlamming ;
+    regels:vertrouwenskader "attest-handicap" ;
+    regels:bewijsbaarDoor ex:vb-vc-attest-handicap .
+
+ex:dc-zelfredzaamheid a regels:Deelconditie ;
+    regels:naamInUitdrukking "zelfredzaamheid-minstens" ;
+    regels:toetsparameters ( 12 ) ;
+    regels:juridischeBasis [ a eli:LegalResourceSubdivision ; eli:is_part_of <https://www.ejustice.just.fgov.be/eli/besluit/1999/05/07/1999022429/justel> ; eli:number "art. 1, 1°, d)" ] ;
+    regels:geldigVanaf "2000-01-01"^^xsd:date ;
+    regels:ingevoerdDoor <https://www.ejustice.just.fgov.be/eli/besluit/1999/05/07/1999022429/justel> ;
+    regels:berekendUit ex:invoer-zelfredzaamheid ;
+    regels:vertrouwenskader "attest-handicap" ;
+    regels:bewijsbaarDoor ex:vb-vc-attest-handicap .
+
+ex:dc-verplaatsing a regels:Deelconditie ;
+    regels:naamInUitdrukking "verplaatsing-minstens" ;
+    regels:toetsparameters ( 2 ) ;
+    regels:juridischeBasis [ a eli:LegalResourceSubdivision ; eli:is_part_of <https://www.ejustice.just.fgov.be/eli/besluit/1999/05/07/1999022429/justel> ; eli:number "art. 1, 1°, e)" ] ;
+    regels:geldigVanaf "2003-03-01"^^xsd:date ;
+    regels:ingevoerdDoor <https://www.ejustice.just.fgov.be/eli/besluit/2003/03/03/2003022284/justel> ;
+    regels:berekendUit ex:invoer-verplaatsing ;
+    regels:vertrouwenskader "attest-handicap" ;
+    regels:bewijsbaarDoor ex:vb-vc-attest-handicap .
+
+ex:dc-oorlogsinvaliditeit a regels:Deelconditie ;
+    regels:naamInUitdrukking "oorlogsinvaliditeit-minstens" ;
+    regels:toetsparameters ( 50 ) ;
+    regels:juridischeBasis [ a eli:LegalResourceSubdivision ; eli:is_part_of <https://www.ejustice.just.fgov.be/eli/besluit/1999/05/07/1999022429/justel> ; eli:number "art. 1, 1°, h)" ] ;
+    regels:geldigVanaf "2000-01-01"^^xsd:date ;
+    regels:ingevoerdDoor <https://www.ejustice.just.fgov.be/eli/besluit/1999/05/07/1999022429/justel> ;
+    regels:berekendUit ex:invoer-oorlogsinvaliditeit ;
+    regels:vertrouwenskader "oorlogsinvaliditeit" .
+
+ex:dc-kindMobiliteit a regels:Deelconditie ;
+    regels:naamInUitdrukking "kind-mobiliteit-minstens" ;
+    regels:toetsparameters ( 2 ) ;
+    regels:juridischeBasis [ a eli:LegalResourceSubdivision ; eli:is_part_of <https://www.ejustice.just.fgov.be/eli/besluit/1999/05/07/1999022429/justel> ; eli:number "art. 1, 1°, f)" ] ;
+    regels:geldigVanaf "2005-10-13"^^xsd:date ;
+    regels:ingevoerdDoor <https://www.ejustice.just.fgov.be/eli/besluit/2005/09/26/2005022829/justel> ;
+    regels:berekendUit ex:invoer-kindMobiliteit ;
+    regels:vertrouwenskader "kinderschaal" .
+
+ex:dc-kindVerplaatsing a regels:Deelconditie ;
+    regels:naamInUitdrukking "kind-verplaatsing-minstens" ;
+    regels:toetsparameters ( 2 ) ;
+    regels:juridischeBasis [ a eli:LegalResourceSubdivision ; eli:is_part_of <https://www.ejustice.just.fgov.be/eli/besluit/1999/05/07/1999022429/justel> ; eli:number "art. 1, 1°, g)" ] ;
+    regels:geldigVanaf "2005-10-13"^^xsd:date ;
+    regels:ingevoerdDoor <https://www.ejustice.just.fgov.be/eli/besluit/2005/09/26/2005022829/justel> ;
+    regels:berekendUit ex:invoer-kindVerplaatsing ;
+    regels:vertrouwenskader "kinderschaal" .
+
+ex:dc-belrai a regels:Deelconditie ;
+    regels:naamInUitdrukking "belrai-na-pensioenleeftijd" ;
+    regels:toetsparameters ( 3 5 ) ;
+    regels:juridischeBasis [ a eli:LegalResourceSubdivision ; eli:is_part_of <https://www.ejustice.just.fgov.be/eli/besluit/1999/05/07/1999022429/justel> ; eli:number "art. 1, 1°, i)" ] ;
+    regels:geldigVanaf "2026-10-15"^^xsd:date ;
+    regels:ingevoerdDoor <https://www.ejustice.just.fgov.be/eli/besluit/2026/09/16/2026202579/justel> ;
+    regels:berekendUit ex:invoer-pensioenleeftijd , ex:invoer-belraiAdl , ex:invoer-belraiIadlVervoer ;
+    regels:vertrouwenskader "belrai" .
+
+# --- Uitvoer ---
+
+ex:uitvoer-parkeerkaart a regels:Uitvoer ;
+    regels:naamInUitdrukking "parkeerkaart" ;   # de vraag in parkeerkaart.ln
+    regels:vorm ex:ToekenningVorm .
+
+ex:ToekenningVorm a sh:NodeShape ;
+    sh:targetClass regels:Beslissing ;
+    sh:property [ sh:path regels:aanvraag ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path regels:peildatum ; sh:datatype xsd:date ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path regels:uitkomst ; sh:in ( ex:InAanmerking ex:NietInAanmerking ) ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path regels:bewijs ; sh:minCount 1 ] .
+
+#################################################################
+# Regel 2: Europese Handicapkaart
+# Toont: regels samenstellen. De deelcondities zijn erkenningen: beslissingen
+# van andere diensten volgens hun eigen regels.
+#################################################################
+
+ex:regel-europese-handicapkaart a regels:Regel ;
+    dct:title "Toekenning van de Europese Handicapkaart"@nl ;
+    regels:naamInUitdrukking "EHK-Vlaanderen" ;
+    regels:beslissendeDienst cbb:01859826000017 ;   # VAPH
+    regels:juridischeBasis <http://data.europa.eu/eli/dir/2024/2841/oj> ;
+    regels:uitdrukking [
+        a regels:Uitdrukking ;
+        regels:regeltaal regels:LogischNederlands ;
+        regels:bestand <regels/europese-handicapkaart.ln>
+    ] ;
+    regels:invoer ex:invoer-erkenning-fod , ex:invoer-inschrijving-vaph , ex:invoer-zorgtoeslag ;
+    regels:deelconditie ex:dc-erkenning-fod , ex:dc-inschrijving-vaph , ex:dc-zorgtoeslag ;
+    regels:uitvoer [
+        a regels:Uitvoer ;
+        regels:naamInUitdrukking "handicapkaart" ;
+        regels:vorm ex:ToekenningVorm
+    ] .
+
+ex:invoer-erkenning-fod a regels:Invoer ;
+    regels:naamInUitdrukking "*een persoon* heeft een erkenning als persoon met een handicap bij de FOD Sociale Zekerheid" ;
+    regels:vertrouwensbasis ex:vb-magda-fod-handicap .
+
+ex:invoer-inschrijving-vaph a regels:Invoer ;
+    regels:naamInUitdrukking "*een persoon* is ingeschreven bij het VAPH" ;
+    regels:vertrouwensbasis ex:vb-magda-vaph .
+
+ex:invoer-zorgtoeslag a regels:Invoer ;
+    regels:naamInUitdrukking "*een persoon* ontvangt de zorgtoeslag voor kinderen met een specifieke ondersteuningsbehoefte" ;
+    regels:vertrouwensbasis ex:vb-magda-groeipakket .
+
+ex:dc-erkenning-fod a regels:Deelconditie ;
+    regels:naamInUitdrukking "erkenning-fod" ;
+    regels:toetsparameters () ;
+    regels:juridischeBasis [ a eli:LegalResourceSubdivision ; eli:is_part_of <http://data.europa.eu/eli/dir/2024/2841/oj> ; eli:number "art. 4, a)" ] ;
+    regels:berekendUit ex:invoer-erkenning-fod ;
+    regels:vertrouwenskader "erkenning-fod" ;
+    regels:bewijsbaarDoor ex:vb-vc-attest-handicap .
+
+ex:dc-inschrijving-vaph a regels:Deelconditie ;
+    regels:naamInUitdrukking "inschrijving-vaph" ;
+    regels:toetsparameters () ;
+    regels:juridischeBasis [ a eli:LegalResourceSubdivision ; eli:is_part_of <http://data.europa.eu/eli/dir/2024/2841/oj> ; eli:number "art. 4, a)" ] ;
+    regels:berekendUit ex:invoer-inschrijving-vaph ;
+    regels:vertrouwenskader "erkenning-vaph" .
+
+ex:dc-zorgtoeslag a regels:Deelconditie ;
+    regels:naamInUitdrukking "zorgtoeslag-ondersteuningsbehoefte" ;
+    regels:toetsparameters () ;
+    regels:juridischeBasis [ a eli:LegalResourceSubdivision ; eli:is_part_of <http://data.europa.eu/eli/dir/2024/2841/oj> ; eli:number "art. 4, a)" ] ;
+    regels:berekendUit ex:invoer-zorgtoeslag ;
+    regels:vertrouwenskader "zorgtoeslag" .
+
+#################################################################
+# Vertrouwensbases (herbruikbaar over regels heen)
+#################################################################
+
+# Route 1: bronraadpleging. naamInUitdrukking = de soort bron ("is een ...").
+
+ex:vb-magda-fod-handicap a regels:Bronraadpleging ;
+    regels:naamInUitdrukking "magda-antwoord-fod-handicap" ;
+    regels:dienst ex:magda-dienst-handicap-attesten ;
+    regels:authentiekeBron ex:fod-sociale-zekerheid .
+
+ex:vb-magda-vaph a regels:Bronraadpleging ;
+    regels:naamInUitdrukking "magda-antwoord-vaph" ;
+    regels:dienst ex:magda-dienst-vaph ;
+    regels:levertBeslissingVan ex:regel-erkenning-vaph .
+
+ex:vb-magda-groeipakket a regels:Bronraadpleging ;
+    regels:naamInUitdrukking "magda-antwoord-groeipakket" ;
+    regels:dienst ex:magda-dienst-groeipakket ;
+    regels:authentiekeBron cbb:01858365000060 ;   # Opgroeien regie
+    regels:levertBeslissingVan ex:regel-zorgtoeslag-specifieke-ondersteuningsbehoefte .
+
+# Geen authentieke bron: het Nationaal Instituut voor Oorlogsinvaliden
+# (KBO 0224.805.616, wel in het CBB) is stopgezet sinds 30 juni 2018. Wie de
+# gegevens over oorlogsinvaliditeit nu beheert, is nog uit te zoeken.
+ex:vb-magda-oorlogsinvaliditeit a regels:Bronraadpleging ;
+    regels:naamInUitdrukking "magda-antwoord-oorlogsinvaliditeit" ;
+    regels:dienst ex:magda-dienst-oorlogsinvaliditeit .
+
+ex:vb-magda-belrai a regels:Bronraadpleging ;
+    regels:naamInUitdrukking "magda-antwoord-belrai" ;
+    regels:dienst ex:magda-dienst-belrai .
+
+ex:vb-magda-pensioendienst a regels:Bronraadpleging ;
+    regels:naamInUitdrukking "magda-antwoord-pensioendienst" ;
+    regels:dienst ex:magda-dienst-pensioen ;
+    regels:authentiekeBron ex:federale-pensioendienst .
+
+# Route 2: verifieerbare verklaring, nagegaan door een toegelaten controleur.
+
+ex:vb-vc-attest-handicap a regels:VerifieerbareVerklaring ;
+    regels:verklaringstype ex:AttestHandicapCredential ;
+    regels:vertrouwdeUitgever ex:fod-sociale-zekerheid ;
+    regels:toegelatenControleur ex:attestcontroleur ;
+    regels:onthulling regels:BewezenPredicaat .
+
+ex:attestcontroleur
+    rdfs:label "Attestcontroleur (fictief)"@nl ;
+    regels:naamInUitdrukking "Attestcontroleur" .
+
+#################################################################
+# Beslissing 1: An, berekend uit een MAGDA-antwoord
+#
+#   eyemind regels/parkeerkaart.ln beslissingen/aanvraag-an.ln
+#   eyemind --check-proof beslissingen/aanvraag-an.proof.js \
+#           regels/parkeerkaart.ln beslissingen/aanvraag-an.ln
+#################################################################
+
+ex:beslissing-an a regels:Beslissing ;
+    regels:volgensRegel ex:regel-parkeerkaart ;
+    regels:aanvraag ex:aanvraag-An ;
+    regels:betrokkene ex:An ;
+    regels:uitkomst ex:InAanmerking ;
+    regels:peildatum "2026-12-01"^^xsd:date ;
+    regels:beslistOp "2026-12-01T10:00:00Z"^^xsd:dateTime ;
+    regels:bewijs [
+        a regels:Bewijs ;
+        regels:bewijsformaat regels:EyemindBewijs ;
+        regels:bestand <beslissingen/aanvraag-an.proof.js>
+    ] ;
+    regels:steuntOp ex:magda-antwoord-123 .
+
+ex:magda-antwoord-123 a regels:Bewijsstuk ;
+    regels:naamInUitdrukking "magda-antwoord-123" ;
+    regels:aanvaardVolgens ex:vb-magda-fod-handicap ;
+    regels:levert ex:invoer-invaliditeit .
+
+#################################################################
+# Beslissing 2: Bart, bewezen zonder zijn score te delen
+#
+#   eyemind regels/parkeerkaart.ln beslissingen/aanvraag-bart.ln
+#   eyemind --check-proof beslissingen/aanvraag-bart.proof.js \
+#           regels/parkeerkaart.ln beslissingen/aanvraag-bart.ln
+#################################################################
+
+ex:beslissing-bart a regels:Beslissing ;
+    regels:volgensRegel ex:regel-parkeerkaart ;
+    regels:aanvraag ex:aanvraag-Bart ;
+    regels:betrokkene ex:Bart ;
+    regels:uitkomst ex:InAanmerking ;
+    regels:peildatum "2026-12-01"^^xsd:date ;
+    regels:beslistOp "2026-12-01T10:05:00Z"^^xsd:dateTime ;
+    regels:bewijs [
+        a regels:Bewijs ;
+        regels:bewijsformaat regels:EyemindBewijs ;
+        regels:bestand <beslissingen/aanvraag-bart.proof.js>
+    ] ;
+    regels:steuntOp ex:zkp-Bart-zelfredzaamheid , ex:bevestiging-Bart .
+
+ex:zkp-Bart-zelfredzaamheid a regels:Bewijsreferentie ;
+    regels:naamInUitdrukking "zkp-Bart-zelfredzaamheid" ;
+    regels:aanvaardVolgens ex:vb-vc-attest-handicap .
+
+ex:bevestiging-Bart a regels:Bevestiging ;
+    regels:bevestigt ex:zkp-Bart-zelfredzaamheid ;
+    regels:controleur ex:attestcontroleur ;
+    regels:betrokkene ex:Bart ;
+    regels:aanvraag ex:aanvraag-Bart ;
+    regels:levert ex:dc-zelfredzaamheid ;
+    regels:toetsparameters ( 12 ) ;
+    regels:aanvaardVolgens ex:vb-vc-attest-handicap .
+
+#################################################################
+# Plaatshouders
+#################################################################
+
+<https://www.ejustice.just.fgov.be/eli/besluit/1999/05/07/1999022429/justel>
+    a eli:LegalExpression ;
+    eli:title "Ministerieel besluit betreffende de parkeerkaart voor personen met een handicap"@nl ;
+    eli:id_local "1999022429" ;   # numac
+    eli:date_document "1999-05-07"^^xsd:date ;
+    rdfs:comment "Geconsolideerde Nederlandstalige versie (Justel), tekstbijwerking tot 15-10-2026."@nl .
+
+<https://www.ejustice.just.fgov.be/eli/besluit/2003/03/03/2003022284/justel>
+    a eli:LegalExpression ;
+    eli:title "Ministerieel besluit tot wijziging van het ministerieel besluit van 7 mei 1999 betreffende de parkeerkaart voor mensen met een handicap"@nl ;
+    eli:id_local "2003022284" ;
+    eli:date_document "2003-03-03"^^xsd:date ;
+    eli:changes <https://www.ejustice.just.fgov.be/eli/besluit/1999/05/07/1999022429/justel> ;
+    rdfs:comment "Vervangt art. 1, 1°, a) tot e); voert e) verplaatsingsmogelijkheden in. Inwerkingtreding 01-03-2003."@nl .
+
+<https://www.ejustice.just.fgov.be/eli/besluit/2005/09/26/2005022829/justel>
+    a eli:LegalExpression ;
+    eli:title "Ministerieel besluit tot wijziging van het ministerieel besluit van 7 mei 1999 betreffende de parkeerkaart voor mensen met een handicap"@nl ;
+    eli:id_local "2005022829" ;
+    eli:date_document "2005-09-26"^^xsd:date ;
+    eli:changes <https://www.ejustice.just.fgov.be/eli/besluit/1999/05/07/1999022429/justel> ;
+    rdfs:comment "Voegt f) en g) (kinderen) toe en hernummert de oorlogsinvaliden tot h). Inwerkingtreding 13-10-2005."@nl .
+
+<https://www.ejustice.just.fgov.be/eli/besluit/2026/09/16/2026202579/justel>
+    a eli:LegalExpression ;
+    eli:title "Ministerieel besluit tot wijziging van het ministerieel besluit van 7 mei 1999 betreffende de parkeerkaart voor personen met een handicap"@nl ;
+    eli:id_local "2026202579" ;
+    eli:date_document "2026-09-16"^^xsd:date ;
+    eli:changes <https://www.ejustice.just.fgov.be/eli/besluit/1999/05/07/1999022429/justel> ;
+    rdfs:comment "Voegt i) (BelRAI Screener na de pensioenleeftijd) toe. Inwerkingtreding 15-10-2026."@nl .
+
+<http://data.europa.eu/eli/dir/2024/2841/oj>
+    a eli:LegalResource ;
+    eli:title "Richtlijn (EU) 2024/2841 tot invoering van de Europese gehandicaptenkaart en de Europese parkeerkaart voor personen met een handicap"@nl ;
+    eli:date_document "2024-10-23"^^xsd:date ;
+    rdfs:comment "Moet uiterlijk 5 juni 2027 omgezet zijn; de Belgische en Vlaamse omzettingsteksten zijn nog niet als ELI gevonden."@nl .
+# --- Organisaties ---
+
+cbb:01859826000017
+    rdfs:label "Vlaams Agentschap voor Personen met een Handicap"@nl ;
+    org:identifier "0887.164.275" .   # KBO
+
+cbb:01858365000060
+    rdfs:label "Opgroeien regie"@nl ;
+    org:identifier "0886.886.638" .   # KBO
+
+# Niet in het CBB: plaatshouder tot er een URI is, met het KBO-nummer als sleutel.
+ex:fod-sociale-zekerheid
+    rdfs:label "Federale Overheidsdienst Sociale Zekerheid (DG Personen met een handicap)"@nl ;
+    org:identifier "0367.303.366" .   # KBO
+
+# Niet in het CBB. Het CBB heeft wel een "Rijksdienst voor Pensioenen" met
+# nummer 0902.004.285, maar dat nummer bestaat niet in de KBO.
+ex:federale-pensioendienst
+    rdfs:label "Federale Pensioendienst"@nl ;
+    org:identifier "0206.738.078" .   # KBO

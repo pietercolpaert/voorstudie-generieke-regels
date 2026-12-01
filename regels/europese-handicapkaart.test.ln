@@ -1,0 +1,48 @@
+% Testgevallen voor europese-handicapkaart.ln. Uitvoeren met:
+%   eyemind europese-handicapkaart.ln europese-handicapkaart.test.ln
+
+scenario proefaanvragen is:
+
+    % Eva: VAPH-inschrijving uit een VAPH-antwoord.
+    aanvraag-Eva is ingediend door Eva voor EHK-Vlaanderen.
+    magda-antwoord-789 is een magda-antwoord-vaph.
+    Eva is ingeschreven bij het VAPH, volgens magda-antwoord-789.
+
+    % Fien: zorgtoeslag uit een Groeipakket-antwoord.
+    aanvraag-Fien is ingediend door Fien voor EHK-Vlaanderen.
+    magda-antwoord-321 is een magda-antwoord-groeipakket.
+    Fien ontvangt de zorgtoeslag voor kinderen met een specifieke ondersteuningsbehoefte, volgens magda-antwoord-321.
+
+    % Gert: VAPH-inschrijving die via een Groeipakket-antwoord binnenkomt: telt niet.
+    aanvraag-Gert is ingediend door Gert voor EHK-Vlaanderen.
+    magda-antwoord-654 is een magda-antwoord-groeipakket.
+    Gert is ingeschreven bij het VAPH, volgens magda-antwoord-654.
+
+    % Hugo: FOD-erkenning als bevestigde verifieerbare verklaring.
+    aanvraag-Hugo is ingediend door Hugo voor EHK-Vlaanderen.
+    aanvraag-Hugo dient vc-Hugo-erkenning in.
+    Attestcontroleur bevestigt vc-Hugo-erkenning voor Hugo bij aanvraag-Hugo onder EHK-Vlaanderen voor erkenning-fod met toetsparameters [].
+
+    % Ines: bevestiging voor de VAPH-inschrijving, maar daarvoor is de
+    % Attestcontroleur niet toegelaten: telt niet.
+    aanvraag-Ines is ingediend door Ines voor EHK-Vlaanderen.
+    aanvraag-Ines dient vc-Ines in.
+    Attestcontroleur bevestigt vc-Ines voor Ines bij aanvraag-Ines onder EHK-Vlaanderen voor inschrijving-vaph met toetsparameters [].
+
+    handicapkaart verwacht antwoorden [
+        "aanvraag-Eva van Eva komt in aanmerking voor de Europese Handicapkaart",
+        "aanvraag-Fien van Fien komt in aanmerking voor de Europese Handicapkaart",
+        "aanvraag-Hugo van Hugo komt in aanmerking voor de Europese Handicapkaart"].
+
+    onderbouwing verwacht antwoorden [
+        "aanvraag-Eva van Eva onder EHK-Vlaanderen toont inschrijving-vaph aan via authentieke-bron",
+        "aanvraag-Fien van Fien onder EHK-Vlaanderen toont zorgtoeslag-ondersteuningsbehoefte aan via authentieke-bron",
+        "aanvraag-Hugo van Hugo onder EHK-Vlaanderen toont erkenning-fod aan via vc-Hugo-erkenning"].
+
+    ontbrekend verwacht antwoorden [
+        "aanvraag-Gert van Gert onder EHK-Vlaanderen mist onderbouwing voor erkenning-fod",
+        "aanvraag-Gert van Gert onder EHK-Vlaanderen mist onderbouwing voor inschrijving-vaph",
+        "aanvraag-Gert van Gert onder EHK-Vlaanderen mist onderbouwing voor zorgtoeslag-ondersteuningsbehoefte",
+        "aanvraag-Ines van Ines onder EHK-Vlaanderen mist onderbouwing voor erkenning-fod",
+        "aanvraag-Ines van Ines onder EHK-Vlaanderen mist onderbouwing voor inschrijving-vaph",
+        "aanvraag-Ines van Ines onder EHK-Vlaanderen mist onderbouwing voor zorgtoeslag-ondersteuningsbehoefte"].

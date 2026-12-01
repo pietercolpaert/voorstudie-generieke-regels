@@ -1,0 +1,243 @@
+% Testgevallen voor parkeerkaart.ln. Uitvoeren met:
+%   eyemind parkeerkaart.ln parkeerkaart.test.ln
+
+% ---------------------------------------------------------------------------
+% Alle categorieën en beide routes, op peildatum 2026-12-01.
+% Eén scenario, zodat ook hergebruik van een bewijs over aanvragen heen getest wordt.
+% ---------------------------------------------------------------------------
+scenario proefaanvragen is:
+
+    % a) An: percentage uit een MAGDA-antwoord, boven de drempel.
+    aanvraag-An is ingediend door An voor Parkeerkaart-1999.
+    aanvraag-An heeft als peildatum 2026-12-01.
+    magda-antwoord-123 is een magda-antwoord-fod-handicap.
+    An heeft een blijvende invaliditeit van 85 procent, volgens magda-antwoord-123.
+
+    % d) Bart: deelt geen gegevens, enkel een bevestigd zero-knowledge-bewijs.
+    aanvraag-Bart is ingediend door Bart voor Parkeerkaart-1999.
+    aanvraag-Bart heeft als peildatum 2026-12-01.
+    aanvraag-Bart dient zkp-Bart-zelfredzaamheid in.
+    Attestcontroleur bevestigt zkp-Bart-zelfredzaamheid voor Bart bij aanvraag-Bart onder Parkeerkaart-1999 voor zelfredzaamheid-minstens met toetsparameters [12].
+
+    % Bart hergebruikt hetzelfde bewijs voor een tweede aanvraag: telt niet.
+    aanvraag-Bart-2 is ingediend door Bart voor Parkeerkaart-1999.
+    aanvraag-Bart-2 heeft als peildatum 2026-12-01.
+    aanvraag-Bart-2 dient zkp-Bart-zelfredzaamheid in.
+
+    % Cas: MAGDA-gegevens onder de drempels.
+    aanvraag-Cas is ingediend door Cas voor Parkeerkaart-1999.
+    aanvraag-Cas heeft als peildatum 2026-12-01.
+    magda-antwoord-456 is een magda-antwoord-fod-handicap.
+    Cas heeft een blijvende invaliditeit van 60 procent, volgens magda-antwoord-456.
+    Cas heeft een blijvende invaliditeit van 40 procent door de onderste ledematen, volgens magda-antwoord-456.
+
+    % Dirk: hoog percentage, maar enkel als eigen verklaring.
+    aanvraag-Dirk is ingediend door Dirk voor Parkeerkaart-1999.
+    aanvraag-Dirk heeft als peildatum 2026-12-01.
+    verklaring-1 is een eigen-verklaring.
+    Dirk heeft een blijvende invaliditeit van 90 procent, volgens verklaring-1.
+
+    % Evi: bevestiging voor een lagere drempel (10 i.p.v. 12 punten): telt niet.
+    aanvraag-Evi is ingediend door Evi voor Parkeerkaart-1999.
+    aanvraag-Evi heeft als peildatum 2026-12-01.
+    aanvraag-Evi dient zkp-Evi in.
+    Attestcontroleur bevestigt zkp-Evi voor Evi bij aanvraag-Evi onder Parkeerkaart-1999 voor zelfredzaamheid-minstens met toetsparameters [10].
+
+    % Fien: bevestiging door een controleur die niet toegelaten is.
+    aanvraag-Fien is ingediend door Fien voor Parkeerkaart-1999.
+    aanvraag-Fien heeft als peildatum 2026-12-01.
+    aanvraag-Fien dient zkp-Fien in.
+    Leeftijdsloket bevestigt zkp-Fien voor Fien bij aanvraag-Fien onder Parkeerkaart-1999 voor invaliditeit-minstens met toetsparameters [80].
+
+    % Hana: dient het bewijs van Iris in, bevestigd voor Iris: telt niet.
+    aanvraag-Hana is ingediend door Hana voor Parkeerkaart-1999.
+    aanvraag-Hana heeft als peildatum 2026-12-01.
+    aanvraag-Hana dient zkp-Iris in.
+    Attestcontroleur bevestigt zkp-Iris voor Iris bij aanvraag-Hana onder Parkeerkaart-1999 voor invaliditeit-minstens met toetsparameters [80].
+
+    % b) Gijs: precies op de drempel van de onderste ledematen.
+    aanvraag-Gijs is ingediend door Gijs voor Parkeerkaart-1999.
+    aanvraag-Gijs heeft als peildatum 2026-12-01.
+    magda-antwoord-789 is een magda-antwoord-fod-handicap.
+    Gijs heeft een blijvende invaliditeit van 50 procent door de onderste ledematen, volgens magda-antwoord-789.
+
+    % c) Jan: verlamming van de bovenste ledematen.
+    aanvraag-Jan is ingediend door Jan voor Parkeerkaart-1999.
+    aanvraag-Jan heeft als peildatum 2026-12-01.
+    magda-antwoord-201 is een magda-antwoord-fod-handicap.
+    Jan is volledig verlamd aan de bovenste ledematen of geamputeerd, volgens magda-antwoord-201.
+
+    % e) Kim: verplaatsingsmogelijkheden verminderd met 2 punten.
+    aanvraag-Kim is ingediend door Kim voor Parkeerkaart-1999.
+    aanvraag-Kim heeft als peildatum 2026-12-01.
+    magda-antwoord-202 is een magda-antwoord-fod-handicap.
+    Kim heeft een vermindering van verplaatsingsmogelijkheden van 2 punten, volgens magda-antwoord-202.
+
+    % f) Lien: kind, 2 punten mobiliteit en verplaatsing op de medico-sociale schaal.
+    aanvraag-Lien is ingediend door Lien voor Parkeerkaart-1999.
+    aanvraag-Lien heeft als peildatum 2026-12-01.
+    magda-antwoord-203 is een magda-antwoord-groeipakket.
+    Lien heeft op de medico-sociale schaal 2 punten voor mobiliteit en verplaatsing, volgens magda-antwoord-203.
+
+    % g) Mo: kind, 3 punten verplaatsing op de schaal van zelfredzaamheid.
+    aanvraag-Mo is ingediend door Mo voor Parkeerkaart-1999.
+    aanvraag-Mo heeft als peildatum 2026-12-01.
+    magda-antwoord-204 is een magda-antwoord-groeipakket.
+    Mo heeft op de schaal van zelfredzaamheid voor kinderen 3 punten voor verplaatsing, volgens magda-antwoord-204.
+
+    % h) Noor: 55 % oorlogsinvaliditeit.
+    aanvraag-Noor is ingediend door Noor voor Parkeerkaart-1999.
+    aanvraag-Noor heeft als peildatum 2026-12-01.
+    magda-antwoord-205 is een magda-antwoord-oorlogsinvaliditeit.
+    Noor heeft een oorlogsinvaliditeit van 55 procent, volgens magda-antwoord-205.
+
+    % i) Omer: pensioenleeftijd, ADL-score 3, IADL vervoer maximale hulp (5).
+    aanvraag-Omer is ingediend door Omer voor Parkeerkaart-1999.
+    aanvraag-Omer heeft als peildatum 2026-12-01.
+    magda-antwoord-206 is een magda-antwoord-belrai.
+    magda-antwoord-207 is een magda-antwoord-pensioendienst.
+    Omer heeft de wettelijke pensioenleeftijd bereikt, volgens magda-antwoord-207.
+    Omer heeft op de BelRAI Screener een ADL-score van 3, volgens magda-antwoord-206.
+    Omer heeft op de BelRAI Screener voor IADL vervoer hulpcode 5, volgens magda-antwoord-206.
+
+    % i) Paul: hulpcode 8 betekent "kwam niet voor" en telt niet.
+    aanvraag-Paul is ingediend door Paul voor Parkeerkaart-1999.
+    aanvraag-Paul heeft als peildatum 2026-12-01.
+    magda-antwoord-208 is een magda-antwoord-belrai.
+    magda-antwoord-209 is een magda-antwoord-pensioendienst.
+    Paul heeft de wettelijke pensioenleeftijd bereikt, volgens magda-antwoord-209.
+    Paul heeft op de BelRAI Screener een ADL-score van 4, volgens magda-antwoord-208.
+    Paul heeft op de BelRAI Screener voor IADL vervoer hulpcode 8, volgens magda-antwoord-208.
+
+    % i) Rita: voldoende BelRAI-scores, maar de pensioenleeftijd is niet bereikt.
+    aanvraag-Rita is ingediend door Rita voor Parkeerkaart-1999.
+    aanvraag-Rita heeft als peildatum 2026-12-01.
+    magda-antwoord-210 is een magda-antwoord-belrai.
+    Rita heeft op de BelRAI Screener een ADL-score van 5, volgens magda-antwoord-210.
+    Rita heeft op de BelRAI Screener voor IADL vervoer hulpcode 6, volgens magda-antwoord-210.
+
+    % f) Sam: kinderschaal via een FOD-antwoord: verkeerd kader, telt niet.
+    aanvraag-Sam is ingediend door Sam voor Parkeerkaart-1999.
+    aanvraag-Sam heeft als peildatum 2026-12-01.
+    magda-antwoord-211 is een magda-antwoord-fod-handicap.
+    Sam heeft op de medico-sociale schaal 4 punten voor mobiliteit en verplaatsing, volgens magda-antwoord-211.
+
+    parkeerkaart verwacht antwoorden [
+        "aanvraag-An van An komt in aanmerking voor de parkeerkaart",
+        "aanvraag-Bart van Bart komt in aanmerking voor de parkeerkaart",
+        "aanvraag-Gijs van Gijs komt in aanmerking voor de parkeerkaart",
+        "aanvraag-Jan van Jan komt in aanmerking voor de parkeerkaart",
+        "aanvraag-Kim van Kim komt in aanmerking voor de parkeerkaart",
+        "aanvraag-Lien van Lien komt in aanmerking voor de parkeerkaart",
+        "aanvraag-Mo van Mo komt in aanmerking voor de parkeerkaart",
+        "aanvraag-Noor van Noor komt in aanmerking voor de parkeerkaart",
+        "aanvraag-Omer van Omer komt in aanmerking voor de parkeerkaart"].
+
+    onderbouwing verwacht antwoorden [
+        "aanvraag-An van An onder Parkeerkaart-1999 toont invaliditeit-minstens aan via attestgegevens",
+        "aanvraag-Bart van Bart onder Parkeerkaart-1999 toont zelfredzaamheid-minstens aan via zkp-Bart-zelfredzaamheid",
+        "aanvraag-Gijs van Gijs onder Parkeerkaart-1999 toont onderste-ledematen-minstens aan via attestgegevens",
+        "aanvraag-Jan van Jan onder Parkeerkaart-1999 toont verlamming-bovenste-ledematen aan via attestgegevens",
+        "aanvraag-Kim van Kim onder Parkeerkaart-1999 toont verplaatsing-minstens aan via attestgegevens",
+        "aanvraag-Lien van Lien onder Parkeerkaart-1999 toont kind-mobiliteit-minstens aan via kinderschaalgegevens",
+        "aanvraag-Mo van Mo onder Parkeerkaart-1999 toont kind-verplaatsing-minstens aan via kinderschaalgegevens",
+        "aanvraag-Noor van Noor onder Parkeerkaart-1999 toont oorlogsinvaliditeit-minstens aan via oorlogsinvaliditeitsgegevens",
+        "aanvraag-Omer van Omer onder Parkeerkaart-1999 toont belrai-na-pensioenleeftijd aan via belrai-gegevens"].
+
+% ---------------------------------------------------------------------------
+% Geldigheid: dezelfde gegevens, verschillende peildata rond de inwerkingtreding.
+% ---------------------------------------------------------------------------
+scenario geldigheid is:
+
+    magda-antwoord-301 is een magda-antwoord-fod-handicap.
+    An heeft een blijvende invaliditeit van 85 procent, volgens magda-antwoord-301.
+    Kim heeft een vermindering van verplaatsingsmogelijkheden van 2 punten, volgens magda-antwoord-301.
+    magda-antwoord-302 is een magda-antwoord-groeipakket.
+    Lien heeft op de medico-sociale schaal 2 punten voor mobiliteit en verplaatsing, volgens magda-antwoord-302.
+    magda-antwoord-303 is een magda-antwoord-belrai.
+    magda-antwoord-304 is een magda-antwoord-pensioendienst.
+    Omer heeft de wettelijke pensioenleeftijd bereikt, volgens magda-antwoord-304.
+    Omer heeft op de BelRAI Screener een ADL-score van 3, volgens magda-antwoord-303.
+    Omer heeft op de BelRAI Screener voor IADL vervoer hulpcode 5, volgens magda-antwoord-303.
+
+    % Het MB treedt in werking op 2000-01-01.
+    aanvraag-An-1999 is ingediend door An voor Parkeerkaart-1999.
+    aanvraag-An-1999 heeft als peildatum 1999-12-31.
+    aanvraag-An-2000 is ingediend door An voor Parkeerkaart-1999.
+    aanvraag-An-2000 heeft als peildatum 2000-01-01.
+
+    % e) geldt vanaf 2003-03-01.
+    aanvraag-Kim-voor is ingediend door Kim voor Parkeerkaart-1999.
+    aanvraag-Kim-voor heeft als peildatum 2003-02-28.
+    aanvraag-Kim-na is ingediend door Kim voor Parkeerkaart-1999.
+    aanvraag-Kim-na heeft als peildatum 2003-03-01.
+
+    % f) geldt vanaf 2005-10-13.
+    aanvraag-Lien-voor is ingediend door Lien voor Parkeerkaart-1999.
+    aanvraag-Lien-voor heeft als peildatum 2005-10-12.
+    aanvraag-Lien-na is ingediend door Lien voor Parkeerkaart-1999.
+    aanvraag-Lien-na heeft als peildatum 2005-10-13.
+
+    % i) geldt vanaf 2026-10-15.
+    aanvraag-Omer-voor is ingediend door Omer voor Parkeerkaart-1999.
+    aanvraag-Omer-voor heeft als peildatum 2026-10-14.
+    aanvraag-Omer-na is ingediend door Omer voor Parkeerkaart-1999.
+    aanvraag-Omer-na heeft als peildatum 2026-10-15.
+
+    parkeerkaart verwacht antwoorden [
+        "aanvraag-An-2000 van An komt in aanmerking voor de parkeerkaart",
+        "aanvraag-Kim-na van Kim komt in aanmerking voor de parkeerkaart",
+        "aanvraag-Lien-na van Lien komt in aanmerking voor de parkeerkaart",
+        "aanvraag-Omer-na van Omer komt in aanmerking voor de parkeerkaart"].
+
+    % Bij een weigering worden enkel de deelvoorwaarden genoemd die op de
+    % peildatum van kracht waren: in 2003 nog geen f), g) en i).
+    ontbrekend verwacht antwoorden [
+        "aanvraag-Kim-voor van Kim onder Parkeerkaart-1999 mist onderbouwing voor invaliditeit-minstens",
+        "aanvraag-Kim-voor van Kim onder Parkeerkaart-1999 mist onderbouwing voor onderste-ledematen-minstens",
+        "aanvraag-Kim-voor van Kim onder Parkeerkaart-1999 mist onderbouwing voor verlamming-bovenste-ledematen",
+        "aanvraag-Kim-voor van Kim onder Parkeerkaart-1999 mist onderbouwing voor zelfredzaamheid-minstens",
+        "aanvraag-Kim-voor van Kim onder Parkeerkaart-1999 mist onderbouwing voor oorlogsinvaliditeit-minstens",
+        "aanvraag-Lien-voor van Lien onder Parkeerkaart-1999 mist onderbouwing voor invaliditeit-minstens",
+        "aanvraag-Lien-voor van Lien onder Parkeerkaart-1999 mist onderbouwing voor onderste-ledematen-minstens",
+        "aanvraag-Lien-voor van Lien onder Parkeerkaart-1999 mist onderbouwing voor verlamming-bovenste-ledematen",
+        "aanvraag-Lien-voor van Lien onder Parkeerkaart-1999 mist onderbouwing voor zelfredzaamheid-minstens",
+        "aanvraag-Lien-voor van Lien onder Parkeerkaart-1999 mist onderbouwing voor verplaatsing-minstens",
+        "aanvraag-Lien-voor van Lien onder Parkeerkaart-1999 mist onderbouwing voor oorlogsinvaliditeit-minstens",
+        "aanvraag-Omer-voor van Omer onder Parkeerkaart-1999 mist onderbouwing voor invaliditeit-minstens",
+        "aanvraag-Omer-voor van Omer onder Parkeerkaart-1999 mist onderbouwing voor onderste-ledematen-minstens",
+        "aanvraag-Omer-voor van Omer onder Parkeerkaart-1999 mist onderbouwing voor verlamming-bovenste-ledematen",
+        "aanvraag-Omer-voor van Omer onder Parkeerkaart-1999 mist onderbouwing voor zelfredzaamheid-minstens",
+        "aanvraag-Omer-voor van Omer onder Parkeerkaart-1999 mist onderbouwing voor verplaatsing-minstens",
+        "aanvraag-Omer-voor van Omer onder Parkeerkaart-1999 mist onderbouwing voor oorlogsinvaliditeit-minstens",
+        "aanvraag-Omer-voor van Omer onder Parkeerkaart-1999 mist onderbouwing voor kind-mobiliteit-minstens",
+        "aanvraag-Omer-voor van Omer onder Parkeerkaart-1999 mist onderbouwing voor kind-verplaatsing-minstens"].
+
+% ---------------------------------------------------------------------------
+% HYPOTHETISCH: opheffing. Dit scenario voegt einddatums toe die niet in de
+% wetgeving staan, enkel om "geldt tot en met" te testen.
+% ---------------------------------------------------------------------------
+scenario hypothetische-opheffing is:
+
+    Parkeerkaart-1999 geldt tot en met 2028-06-04.
+    verlamming-bovenste-ledematen geldt onder Parkeerkaart-1999 tot en met 2027-12-31.
+
+    magda-antwoord-401 is een magda-antwoord-fod-handicap.
+    An heeft een blijvende invaliditeit van 85 procent, volgens magda-antwoord-401.
+    Jan is volledig verlamd aan de bovenste ledematen of geamputeerd, volgens magda-antwoord-401.
+
+    % Laatste dag van de regeling: nog van kracht. Dag erna: niet meer.
+    aanvraag-An-laatste-dag is ingediend door An voor Parkeerkaart-1999.
+    aanvraag-An-laatste-dag heeft als peildatum 2028-06-04.
+    aanvraag-An-na-opheffing is ingediend door An voor Parkeerkaart-1999.
+    aanvraag-An-na-opheffing heeft als peildatum 2028-06-05.
+
+    % Eén deelvoorwaarde opgeheven, de regeling zelf nog van kracht.
+    aanvraag-Jan-2027 is ingediend door Jan voor Parkeerkaart-1999.
+    aanvraag-Jan-2027 heeft als peildatum 2027-12-31.
+    aanvraag-Jan-2028 is ingediend door Jan voor Parkeerkaart-1999.
+    aanvraag-Jan-2028 heeft als peildatum 2028-01-01.
+
+    parkeerkaart verwacht antwoorden [
+        "aanvraag-An-laatste-dag van An komt in aanmerking voor de parkeerkaart",
+        "aanvraag-Jan-2027 van Jan komt in aanmerking voor de parkeerkaart"].

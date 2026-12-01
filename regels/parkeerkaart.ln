@@ -1,0 +1,252 @@
+% Toekenningsregel: parkeerkaart voor personen met een handicap.
+%
+% Er is geen enkelvoudige definitie van "een persoon met een handicap": elke
+% voorziening heeft een eigen toekenningsregel, die een of meer erkenningen als
+% invoer neemt. Erkenningen steunen op scores en attesten zoals die uit een
+% MAGDA-dossier komen.
+%
+% Juridische basis: Ministerieel besluit van 7 mei 1999 betreffende de
+% parkeerkaart voor personen met een handicap (numac 1999022429), art. 1, 1°.
+%   ELI (geconsolideerd, nl): https://www.ejustice.just.fgov.be/eli/besluit/1999/05/07/1999022429/justel
+%   Nagekeken tegen de tekstbijwerking tot 15-10-2026 en de gearchiveerde
+%   versies van art. 1 (1999, 2003, 2005).
+%
+% Alle negen categorieën van art. 1, 1° zijn opgenomen. De letters zijn over de
+% versies heen verschoven; daarom krijgt elke deelvoorwaarde een stabiele naam:
+%
+%   deelvoorwaarde                  1999   2003   2005-   van kracht sinds
+%   invaliditeit-minstens            a)     a)     a)     2000-01-01
+%   onderste-ledematen-minstens      c)     b)     b)     2000-01-01
+%   verlamming-bovenste-ledematen    d)     c)     c)     2000-01-01
+%   zelfredzaamheid-minstens         b)     d)     d)     2000-01-01
+%   verplaatsing-minstens            -      e)     e)     2003-03-01 (MB 3 maart 2003)
+%   oorlogsinvaliditeit-minstens     e)     f)     h)     2000-01-01
+%   kind-mobiliteit-minstens         -      -      f)     2005-10-13 (MB 26 september 2005)
+%   kind-verplaatsing-minstens       -      -      g)     2005-10-13 (MB 26 september 2005)
+%   belrai-na-pensioenleeftijd       -      -      i)     2026-10-15 (MB 16 september 2026)
+%
+% Geldigheid: een deelvoorwaarde telt enkel als de regeling en de deelvoorwaarde
+% van kracht zijn op de peildatum van de aanvraag. "geldt tot en met" geeft de
+% laatste dag waarop iets van kracht is; zonder einddatum blijft het van kracht.
+%
+% Een deelvoorwaarde kan langs twee routes aangetoond worden
+% (patroon uit https://eyereasoner.github.io/eyemind/examples/deck/deelvoorwaarden-bewijs-ln):
+%  1. Berekend uit gegevens die enkel meetellen "volgens KADER": hun bron moet
+%     een toelaatbare soort zijn. Een eigen verklaring toont niets aan.
+%  2. Bevestigd door een toegelaten controleur, gebonden aan referentie,
+%     persoon, aanvraag, regeling, voorwaarde en toetsparameters.
+%
+% Bron- en controleurnamen zijn fictief.
+
+de sjablonen zijn:
+    *een aanvraag* is ingediend door *een persoon* voor *een regeling*,
+    *een aanvraag* heeft als peildatum *een datum*,
+    *een regeling* vereist *een voorwaarde* met toetsparameters *een parameters*,
+    *een regeling* geldt vanaf *een datum*,
+    *een regeling* geldt tot en met *een datum*,
+    *een voorwaarde* geldt onder *een regeling* vanaf *een datum*,
+    *een voorwaarde* geldt onder *een regeling* tot en met *een datum*,
+    *een regeling* is van kracht op *een datum*,
+    *een voorwaarde* is onder *een regeling* van kracht op *een datum*,
+    *een aanvraag* van *een persoon* onder *een regeling* moet *een voorwaarde* aantonen met toetsparameters *een parameters*,
+    *een persoon* heeft een blijvende invaliditeit van *een percentage* procent,
+    *een persoon* heeft een blijvende invaliditeit van *een percentage* procent door de onderste ledematen,
+    *een persoon* is volledig verlamd aan de bovenste ledematen of geamputeerd,
+    *een persoon* heeft een vermindering van zelfredzaamheid van *een aantal* punten,
+    *een persoon* heeft een vermindering van verplaatsingsmogelijkheden van *een aantal* punten,
+    *een persoon* heeft een oorlogsinvaliditeit van *een percentage* procent,
+    *een persoon* heeft op de medico-sociale schaal *een aantal* punten voor mobiliteit en verplaatsing,
+    *een persoon* heeft op de schaal van zelfredzaamheid voor kinderen *een aantal* punten voor verplaatsing,
+    *een persoon* heeft de wettelijke pensioenleeftijd bereikt,
+    *een persoon* heeft op de BelRAI Screener een ADL-score van *een score*,
+    *een persoon* heeft op de BelRAI Screener voor IADL vervoer hulpcode *een code*,
+    *een aanvraag* dient *een bewijs* in,
+    *een controleur* is onder *een regeling* toegelaten voor *een voorwaarde*,
+    *een controleur* bevestigt *een bewijs* voor *een persoon* bij *een aanvraag* onder *een regeling* voor *een voorwaarde* met toetsparameters *een parameters*,
+    *een aanvraag* van *een persoon* onder *een regeling* toont *een voorwaarde* aan via *een onderbouwing*,
+    *een aanvraag* van *een persoon* onder *een regeling* mist onderbouwing voor *een voorwaarde*,
+    *een aanvraag* van *een persoon* komt in aanmerking voor de parkeerkaart.
+
+de kennisbank parkeerkaart bevat:
+
+    % --- Juridische bronnen (documentatie; verandert niets aan het bewijs) ---
+    mb-1999-parkeerkaart is gepubliceerd op "https://www.ejustice.just.fgov.be/eli/besluit/1999/05/07/1999022429/justel".
+    mb-1999-parkeerkaart-art-1 is gepubliceerd op "https://www.ejustice.just.fgov.be/eli/besluit/1999/05/07/1999022429/justel#Art.1".
+    mb-2003-03-03 is gepubliceerd op "https://www.ejustice.just.fgov.be/eli/besluit/2003/03/03/2003022284/justel".
+    mb-2005-09-26 is gepubliceerd op "https://www.ejustice.just.fgov.be/eli/besluit/2005/09/26/2005022829/justel".
+    mb-2026-09-16 is gepubliceerd op "https://www.ejustice.just.fgov.be/eli/besluit/2026/09/16/2026202579/justel".
+
+    % --- Geldigheid van de regeling (inwerkingtreding MB, art. 9) ---
+    Parkeerkaart-1999 geldt vanaf 2000-01-01.
+
+    % --- Deelvoorwaarden, hun toetsparameters en hun geldigheid (één volstaat) ---
+    Parkeerkaart-1999 vereist invaliditeit-minstens met toetsparameters [80].
+    invaliditeit-minstens geldt onder Parkeerkaart-1999 vanaf 2000-01-01.
+
+    Parkeerkaart-1999 vereist onderste-ledematen-minstens met toetsparameters [50].
+    onderste-ledematen-minstens geldt onder Parkeerkaart-1999 vanaf 2000-01-01.
+
+    Parkeerkaart-1999 vereist verlamming-bovenste-ledematen met toetsparameters [].
+    verlamming-bovenste-ledematen geldt onder Parkeerkaart-1999 vanaf 2000-01-01.
+
+    Parkeerkaart-1999 vereist zelfredzaamheid-minstens met toetsparameters [12].
+    zelfredzaamheid-minstens geldt onder Parkeerkaart-1999 vanaf 2000-01-01.
+
+    Parkeerkaart-1999 vereist verplaatsing-minstens met toetsparameters [2].
+    verplaatsing-minstens geldt onder Parkeerkaart-1999 vanaf 2003-03-01.
+
+    Parkeerkaart-1999 vereist oorlogsinvaliditeit-minstens met toetsparameters [50].
+    oorlogsinvaliditeit-minstens geldt onder Parkeerkaart-1999 vanaf 2000-01-01.
+
+    Parkeerkaart-1999 vereist kind-mobiliteit-minstens met toetsparameters [2].
+    kind-mobiliteit-minstens geldt onder Parkeerkaart-1999 vanaf 2005-10-13.
+
+    Parkeerkaart-1999 vereist kind-verplaatsing-minstens met toetsparameters [2].
+    kind-verplaatsing-minstens geldt onder Parkeerkaart-1999 vanaf 2005-10-13.
+
+    % ADL-score minstens 3 en IADL vervoer minstens "maximale hulp". Hulpcode
+    % volgens de BelRAI-capaciteitsschaal: 5 = maximale hulp, 6 = volledig
+    % afhankelijk (8 = activiteit kwam niet voor, telt niet).
+    Parkeerkaart-1999 vereist belrai-na-pensioenleeftijd met toetsparameters [3, 5].
+    belrai-na-pensioenleeftijd geldt onder Parkeerkaart-1999 vanaf 2026-10-15.
+
+    % --- Geldigheid: van kracht op een datum ---
+    een regeling is van kracht op een datum
+        als de regeling geldt vanaf een begin
+        en de datum valt op of na het begin
+        en het is niet zo dat
+            de regeling geldt tot en met een einde
+            en de datum valt na het einde.
+
+    een voorwaarde is onder een regeling van kracht op een datum
+        als de voorwaarde geldt onder de regeling vanaf een begin
+        en de datum valt op of na het begin
+        en het is niet zo dat
+            de voorwaarde geldt onder de regeling tot en met een einde
+            en de datum valt na het einde.
+
+    % Eén plaats voor de tijdslogica: welke deelvoorwaarden gelden voor deze aanvraag.
+    een aanvraag van een persoon onder een regeling moet een voorwaarde aantonen met toetsparameters een parameters
+        als de aanvraag is ingediend door de persoon voor de regeling
+        en de aanvraag heeft als peildatum een peildatum
+        en de regeling is van kracht op de peildatum
+        en de regeling vereist de voorwaarde met toetsparameters de parameters
+        en de voorwaarde is onder de regeling van kracht op de peildatum.
+
+    % --- Vertrouwensbasis route 1: toelaatbare soorten bronnen per kader ---
+    een bron is toelaatbaar onder attest-handicap
+        als de bron is een magda-antwoord-fod-handicap.
+    een bron is toelaatbaar onder oorlogsinvaliditeit
+        als de bron is een magda-antwoord-oorlogsinvaliditeit.
+    een bron is toelaatbaar onder kinderschaal
+        als de bron is een magda-antwoord-groeipakket.
+    een bron is toelaatbaar onder belrai
+        als de bron is een magda-antwoord-belrai.
+    een bron is toelaatbaar onder belrai
+        als de bron is een magda-antwoord-pensioendienst.
+
+    % --- Vertrouwensbasis route 2: toegelaten controleurs per deelvoorwaarde ---
+    Attestcontroleur is onder Parkeerkaart-1999 toegelaten voor invaliditeit-minstens.
+    Attestcontroleur is onder Parkeerkaart-1999 toegelaten voor onderste-ledematen-minstens.
+    Attestcontroleur is onder Parkeerkaart-1999 toegelaten voor verlamming-bovenste-ledematen.
+    Attestcontroleur is onder Parkeerkaart-1999 toegelaten voor zelfredzaamheid-minstens.
+    Attestcontroleur is onder Parkeerkaart-1999 toegelaten voor verplaatsing-minstens.
+
+    % --- Route 1: berekend uit gegevens uit een toelaatbare bron ---
+    regel deelvoorwaarde-invaliditeit met herkomst mb-1999-parkeerkaart-art-1, vergelijk "art. 1, 1°, a)":
+    een aanvraag van een persoon onder een regeling toont invaliditeit-minstens aan via attestgegevens
+        als de aanvraag van de persoon onder de regeling moet invaliditeit-minstens aantonen met toetsparameters [G]
+        en de persoon heeft een blijvende invaliditeit van een percentage procent
+            volgens attest-handicap
+        en het percentage is groter dan of gelijk aan G.
+
+    regel deelvoorwaarde-onderste-ledematen met herkomst mb-1999-parkeerkaart-art-1, vergelijk "art. 1, 1°, b)":
+    een aanvraag van een persoon onder een regeling toont onderste-ledematen-minstens aan via attestgegevens
+        als de aanvraag van de persoon onder de regeling moet onderste-ledematen-minstens aantonen met toetsparameters [G]
+        en de persoon heeft een blijvende invaliditeit van een percentage procent door de onderste ledematen
+            volgens attest-handicap
+        en het percentage is groter dan of gelijk aan G.
+
+    regel deelvoorwaarde-verlamming met herkomst mb-1999-parkeerkaart-art-1, vergelijk "art. 1, 1°, c)":
+    een aanvraag van een persoon onder een regeling toont verlamming-bovenste-ledematen aan via attestgegevens
+        als de aanvraag van de persoon onder de regeling moet verlamming-bovenste-ledematen aantonen met toetsparameters []
+        en de persoon is volledig verlamd aan de bovenste ledematen of geamputeerd
+            volgens attest-handicap.
+
+    regel deelvoorwaarde-zelfredzaamheid met herkomst mb-1999-parkeerkaart-art-1, vergelijk "art. 1, 1°, d)":
+    een aanvraag van een persoon onder een regeling toont zelfredzaamheid-minstens aan via attestgegevens
+        als de aanvraag van de persoon onder de regeling moet zelfredzaamheid-minstens aantonen met toetsparameters [G]
+        en de persoon heeft een vermindering van zelfredzaamheid van een aantal punten
+            volgens attest-handicap
+        en het aantal is groter dan of gelijk aan G.
+
+    regel deelvoorwaarde-verplaatsing met herkomst mb-2003-03-03, vergelijk "art. 1, 1°, e)":
+    een aanvraag van een persoon onder een regeling toont verplaatsing-minstens aan via attestgegevens
+        als de aanvraag van de persoon onder de regeling moet verplaatsing-minstens aantonen met toetsparameters [G]
+        en de persoon heeft een vermindering van verplaatsingsmogelijkheden van een aantal punten
+            volgens attest-handicap
+        en het aantal is groter dan of gelijk aan G.
+
+    regel deelvoorwaarde-kind-mobiliteit met herkomst mb-2005-09-26, vergelijk "art. 1, 1°, f)":
+    een aanvraag van een persoon onder een regeling toont kind-mobiliteit-minstens aan via kinderschaalgegevens
+        als de aanvraag van de persoon onder de regeling moet kind-mobiliteit-minstens aantonen met toetsparameters [G]
+        en de persoon heeft op de medico-sociale schaal een aantal punten voor mobiliteit en verplaatsing
+            volgens kinderschaal
+        en het aantal is groter dan of gelijk aan G.
+
+    regel deelvoorwaarde-kind-verplaatsing met herkomst mb-2005-09-26, vergelijk "art. 1, 1°, g)":
+    een aanvraag van een persoon onder een regeling toont kind-verplaatsing-minstens aan via kinderschaalgegevens
+        als de aanvraag van de persoon onder de regeling moet kind-verplaatsing-minstens aantonen met toetsparameters [G]
+        en de persoon heeft op de schaal van zelfredzaamheid voor kinderen een aantal punten voor verplaatsing
+            volgens kinderschaal
+        en het aantal is groter dan of gelijk aan G.
+
+    regel deelvoorwaarde-oorlogsinvaliditeit met herkomst mb-1999-parkeerkaart-art-1, vergelijk "art. 1, 1°, h) (oorspronkelijk e), in 2003 f))":
+    een aanvraag van een persoon onder een regeling toont oorlogsinvaliditeit-minstens aan via oorlogsinvaliditeitsgegevens
+        als de aanvraag van de persoon onder de regeling moet oorlogsinvaliditeit-minstens aantonen met toetsparameters [G]
+        en de persoon heeft een oorlogsinvaliditeit van een percentage procent
+            volgens oorlogsinvaliditeit
+        en het percentage is groter dan of gelijk aan G.
+
+    regel deelvoorwaarde-belrai met herkomst mb-2026-09-16, vergelijk "art. 1, 1°, i)":
+    een aanvraag van een persoon onder een regeling toont belrai-na-pensioenleeftijd aan via belrai-gegevens
+        als de aanvraag van de persoon onder de regeling moet belrai-na-pensioenleeftijd aantonen met toetsparameters [A, H]
+        en de persoon heeft de wettelijke pensioenleeftijd bereikt
+            volgens belrai
+        en de persoon heeft op de BelRAI Screener een ADL-score van een score
+            volgens belrai
+        en de score is groter dan of gelijk aan A
+        en de persoon heeft op de BelRAI Screener voor IADL vervoer hulpcode een code
+            volgens belrai
+        en de code is groter dan of gelijk aan H
+        en de code is kleiner dan of gelijk aan 6.
+
+    % --- Route 2: bevestigd bewijs ---
+    regel deelvoorwaarde-bevestigd met herkomst mb-1999-parkeerkaart-art-1, vergelijk "art. 1, 1°":
+    een aanvraag van een persoon onder een regeling toont een voorwaarde aan via een bewijs
+        als de aanvraag van de persoon onder de regeling moet de voorwaarde aantonen met toetsparameters een parameters
+        en de aanvraag dient het bewijs in
+        en een controleur is onder de regeling toegelaten voor de voorwaarde
+        en de controleur bevestigt het bewijs voor de persoon bij de aanvraag onder de regeling voor de voorwaarde met toetsparameters de parameters.
+
+    % --- Beslissing ---
+    regel toekenning met herkomst mb-1999-parkeerkaart-art-1, vergelijk "art. 1, 1°: één categorie volstaat":
+    een aanvraag van een persoon komt in aanmerking voor de parkeerkaart
+        als de aanvraag van de persoon onder Parkeerkaart-1999 toont een voorwaarde aan via een onderbouwing.
+
+    % --- Feedback: welke geldende deelvoorwaarden niet aangetoond zijn bij een weigering ---
+    een aanvraag van een persoon onder een regeling mist onderbouwing voor een voorwaarde
+        als de aanvraag van de persoon onder de regeling moet de voorwaarde aantonen met toetsparameters een parameters
+        en het is niet zo dat de aanvraag van de persoon komt in aanmerking voor de parkeerkaart
+        en het is niet zo dat de aanvraag van de persoon onder de regeling toont de voorwaarde aan via een onderbouwing.
+
+% --- Uitvoer: de vragen die de beslissing en haar onderbouwing opleveren ---
+
+vraag parkeerkaart is:
+    welke aanvraag van welke persoon komt in aanmerking voor de parkeerkaart.
+
+vraag onderbouwing is:
+    welke aanvraag van welke persoon onder welke regeling toont welke voorwaarde aan via welke onderbouwing.
+
+vraag ontbrekend is:
+    welke aanvraag van welke persoon onder welke regeling mist onderbouwing voor welke voorwaarde.

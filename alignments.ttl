@@ -1,0 +1,90 @@
+# Aligneringen van het regels-vocabularium (eventual interoperability)
+#
+# terms.ttl gebruikt enkel eigen termen. Dit bestand legt de brug naar andere
+# vocabularia, zodat wie CCCEV of FnO-steps verwacht de gegevens via RDFS-
+# afleiding (subClassOf/subPropertyOf) in die termen kan lezen. Wie dit bestand
+# niet laadt, verliest niets aan de eigen semantiek.
+#
+# Bronnen (geverifieerd 2026-12-01):
+#  - CCCEV 2.2.0  https://semiceu.github.io/CCCEV/releases/2.2.0/voc/cccev-ap.ttl
+#  - FnO-steps    https://spec.knows.idlab.ugent.be/fno-steps/latest/ontology.ttl
+
+@prefix regels:    <https://data.vlaanderen.be/ns/regels#> .
+@prefix cccev:     <http://data.europa.eu/m8g/> .
+@prefix fno-steps: <https://w3id.org/imec/ns/fno-steps#> .
+@prefix prov:      <http://www.w3.org/ns/prov#> .
+@prefix dct:       <http://purl.org/dc/terms/> .
+@prefix rdfs:      <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:      <http://www.w3.org/2004/02/skos/core#> .
+
+#################################################################
+# CCCEV 2.2.0: wat moet aangetoond worden, met welk bewijs
+#
+# CCCEV beschrijft vereisten en bewijs, maar niet hoe een vereiste uitgevoerd
+# wordt, en ook geen beslissing. Die delen hebben dus geen tegenhanger.
+#################################################################
+
+regels:Regel        rdfs:subClassOf cccev:Requirement .
+regels:Deelconditie rdfs:subClassOf cccev:Criterion .
+regels:Invoer       rdfs:subClassOf cccev:InformationRequirement .
+regels:Vertrouwensbasis rdfs:subClassOf cccev:EvidenceType .
+regels:Bewijsstuk   rdfs:subClassOf cccev:Evidence .
+
+regels:deelconditie rdfs:subPropertyOf cccev:hasRequirement .
+regels:invoer       rdfs:subPropertyOf cccev:hasRequirement .
+regels:juridischeBasis rdfs:subPropertyOf cccev:isDerivedFrom .  # ELI-fragment als cccev:ReferenceFramework
+regels:levert       rdfs:subPropertyOf cccev:supportsRequirement .
+
+# regels:vertrouwensbasis en regels:bewijsbaarDoor komen overeen met het pad
+#   cccev:hasEvidenceTypeList / cccev:specifiesEvidenceType
+# waarbij elke vertrouwensbasis een eigen EvidenceTypeList met één EvidenceType
+# vormt (lijsten zijn alternatieven). Dat is een structurele vertaling, geen
+# subPropertyOf; daarvoor is nog een CONSTRUCT-query of N3-regel nodig.
+regels:vertrouwensbasis skos:relatedMatch cccev:hasEvidenceTypeList .
+regels:bewijsbaarDoor   skos:relatedMatch cccev:hasEvidenceTypeList .
+
+#################################################################
+# FnO-steps: een regel als stap met een pre- en postconditie
+#
+# Een regel is een stap die een toestand vereist (de invoer) en een toestand
+# oplevert (de beslissing). Zo kan een latere proceslaag regels als stappen
+# inplannen zonder dat het regels-vocabularium processen moet kennen.
+#################################################################
+
+regels:Regel   rdfs:subClassOf fno-steps:Step .
+regels:Invoer  rdfs:subClassOf fno-steps:State .
+regels:Uitvoer rdfs:subClassOf fno-steps:State .
+
+regels:invoer  rdfs:subPropertyOf fno-steps:requiresState .
+regels:uitvoer rdfs:subPropertyOf fno-steps:producesState .
+# fno-steps:hasStateShape heeft als bereik fno-steps:StateShape (een sh:NodeShape);
+# een regels:vorm is daarmee verenigbaar als de vorm ook als StateShape getypeerd wordt.
+regels:vorm    rdfs:subPropertyOf fno-steps:hasStateShape .
+
+#################################################################
+# PROV-O en Dublin Core: herkomst van een beslissing
+#################################################################
+
+regels:Beslissing rdfs:subClassOf prov:Entity .
+regels:Bewijsstuk rdfs:subClassOf prov:Entity .
+regels:steuntOp   rdfs:subPropertyOf prov:wasDerivedFrom .
+regels:beslissendeDienst rdfs:subPropertyOf dct:publisher .  # de beslissende dienst publiceert de regel zelf
+
+#################################################################
+# IBM Operational Decision Manager (ODM)
+#
+# ODM heeft geen RDF-vocabularium; deze alignering is daarom enkel informatief.
+#
+#   regels:Regel          ~ ruleset / decision service
+#   regels:Uitdrukking    ~ action rules in BAL, decision tables (rule artifacts)
+#   regels:Invoer         ~ ruleset parameter met richting IN, getypeerd door het BOM
+#   regels:Uitvoer        ~ ruleset parameter met richting OUT
+#   regels:vorm (SHACL)   ~ Business Object Model (BOM), gekoppeld aan het XOM
+#   regels:Deelconditie   ~ de if-voorwaarde van een action rule / een rij in een decision table
+#   regels:Beslissing     ~ het resultaat van een uitvoering, bewaard in de Decision Warehouse
+#   regels:Bewijs         ~ de execution trace (in ODM niet onafhankelijk controleerbaar)
+#
+# Wat ODM niet heeft: een vertrouwensbasis per invoer, deelcondities die bewezen
+# in plaats van berekend kunnen worden, en een bewijs dat een derde zonder de
+# engine kan controleren.
+#################################################################
