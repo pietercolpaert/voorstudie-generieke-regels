@@ -1,9 +1,11 @@
 // De regels-playground: leidt stap voor stap door de voorbeelden in
 // voorbeelden/voorbeelden.json. Elk voorbeeld past een regel (Logisch Nederlands)
 // toe op een aanvraag en een dossier (TriG), met dezelfde eyemind-opdrachtregel
-// als in een terminal, maar met bestanden uit het geheugen.
+// als in een terminal, maar met bestanden uit het geheugen. Dezelfde regel in
+// Notation3 draait ernaast, om na te gaan dat ze dezelfde uitkomst geeft.
 import { main } from 'eyemind/cli';
-import { voorbeelden } from 'regels:voorbeelden';
+import { voorbeelden, gemeenschappelijkN3, beschrijving } from 'regels:voorbeelden';
+import { scenarios, RG, EX } from '../scripts/ln-naar-turtle.js';
 
 const CodeMirror = window.CodeMirror;
 const $ = (id) => document.getElementById(id);
@@ -24,9 +26,38 @@ CodeMirror.defineMode('ln', () => ({
   },
 }));
 
-const editor = (id, mode, readOnly = false) => CodeMirror($(id), {
-  mode, readOnly, theme: 'pietercolpaert', lineNumbers: !readOnly, lineWrapping: true, viewportMargin: Infinity,
+// --- Een eenvoudige CodeMirror-modus voor Notation3 --------------------------
+const N3_KEYWORDS = new Set(['@prefix', '@base', 'a', 'true', 'false']);
+CodeMirror.defineMode('n3', () => ({
+  token(stream) {
+    if (stream.match(/^#.*/)) return 'comment';
+    if (stream.match(/^"(?:[^"\\]|\\.)*"(?:\^\^\S+|@[\w-]+)?/)) return 'string';
+    if (stream.match(/^<[^>\s]*>/)) return 'atom';
+    if (stream.match(/^\?[\w-]+/)) return 'n3-var';
+    if (stream.match(/^(=>|<=)/)) return 'n3-arrow';
+    if (stream.match(/^_:[\w-]+/)) return 'variable-3';
+    const name = stream.match(/^@?[A-Za-z][\w-]*(?::[\w.-]*[\w-])?/);
+    if (name) {
+      if (N3_KEYWORDS.has(name[0])) return 'meta';
+      return name[0].includes(':') ? 'keyword' : null;
+    }
+    if (stream.match(/^-?\d+(\.\d+)?/)) return 'number';
+    stream.next();
+    return null;
+  },
+}));
+
+const editor = (id, mode, readOnly = false, lineNumbers = !readOnly) => CodeMirror($(id), {
+  mode, readOnly, theme: 'pietercolpaert', lineNumbers, lineWrapping: true, viewportMargin: Infinity,
 });
+// De uitdrukkingen en de beschrijving: altijd zichtbaar, in tabbladen, alleen lezen.
+const lnEditor = editor('ln-editor', 'ln', true, true);
+const n3Editor = editor('n3-editor', 'n3', true, true);
+const n3GedeeldEditor = editor('n3-gedeeld-editor', 'n3', true, true);
+const rdfEditor = editor('rdf-editor', 'turtle', true, true);
+n3GedeeldEditor.setValue(gemeenschappelijkN3);
+rdfEditor.setValue(beschrijving);
+const tabEditors = { 'paneel-ln': lnEditor, 'paneel-n3': n3Editor, 'paneel-n3-gedeeld': n3GedeeldEditor, 'paneel-rdf': rdfEditor };
 const dossierEditor = editor('dossier-editor', 'turtle');
 const aanvraagEditor = editor('aanvraag-editor', 'ln');
 const beslissingEditor = editor('beslissing-editor', 'ln', true);
@@ -123,9 +154,13 @@ function toon(index) {
   inline($('note-dossier'), v.stappen.dossier);
   inline($('note-aanvraag'), v.stappen.aanvraag);
   inline($('note-beslissing'), v.stappen.beslissing);
-  $('regel-hint').textContent = v.regel;
-  $('regel-file').textContent = `(${bestandsnaam(v.regel)}, alleen lezen)`;
-  CodeMirror.runMode(v.regelTekst, 'ln', $('regel-code').firstElementChild);
+  $('regel-hint').textContent = `${bestandsnaam(v.regel)} en ${bestandsnaam(v.n3)}`;
+  for (const [id, pad] of [['link-ln', v.regel], ['link-n3', v.n3], ['link-dossier', v.dossier]]) {
+    $(id).textContent = bestandsnaam(pad);
+    $(id).href = `../${pad}`;
+  }
+  lnEditor.setValue(v.regelTekst);
+  n3Editor.setValue(v.n3Tekst);
   dossierEditor.setValue(v.dossierTekst);
   aanvraagEditor.setValue(v.aanvraagTekst);
   $('code-cli').textContent = [
@@ -134,6 +169,8 @@ function toon(index) {
     `eyemind --explain ${v.regel} ${v.aanvraag} ${v.dossier}`,
     `eyemind --proof ${v.regel} ${v.aanvraag} ${v.dossier} > bewijs.js`,
     `eyemind --check-proof bewijs.js ${v.regel} ${v.aanvraag} ${v.dossier}`,
+    '# dezelfde regel in Notation3, vergeleken met Logisch Nederlands op alle voorbeelden',
+    'node scripts/vergelijk-n3.js',
   ].join('\n');
   if (history.replaceState) history.replaceState(null, '', `#${v.id}`);
   beslis();
@@ -161,6 +198,8 @@ function beslis() {
       else badge($('outcome'), '✘ geen toekenning', 'geweigerd');
       $('beslissing-hint').textContent = `vraag "${v.vraag}" en de andere vragen van de regel`;
 
+      vergelijkMetN3(v, antwoord.out, files);
+
       const uitleg = eyemind(['--explain', ...inputs], files);
       uitlegEditor.setValue((uitleg.out || uitleg.err).trim());
 
@@ -180,6 +219,69 @@ function beslis() {
       setStatus(`${error.message} De resultaten hieronder komen van de laatste geslaagde uitvoering.`, 'error');
     }
   }, 20);
+}
+
+// --- Dezelfde aanvraag met de regel in Notation3 --------------------------------
+// De aanvraag (een LN-scenario) wordt Turtle; de uitkomst per aanvraag moet dezelfde zijn.
+function vergelijkMetN3(v, lnUitvoer, files) {
+  const doel = $('n3-outcome');
+  doel.replaceChildren();
+  const ln = new Map();
+  for (const zin of antwoorden(lnUitvoer, 'uitkomst')) {
+    const m = zin.match(/^ex:(\S+) van \S+ onder \S+ heeft als uitkomst (\S+)$/);
+    if (m) ln.set(m[1], m[2]);
+  }
+  let turtle;
+  try {
+    turtle = [...scenarios(files['aanvraag.ln']).values()].join('\n');
+  } catch (error) {
+    badge(doel, `Notation3: aanvraag niet om te zetten (${error.message})`, 'niet-gecontroleerd');
+    return;
+  }
+  const n3Bestand = bestandsnaam(v.n3);
+  const n3 = eyemind(['gemeenschappelijk.n3', n3Bestand, 'aanvraag.ttl', 'dossier.trig'],
+    { 'gemeenschappelijk.n3': gemeenschappelijkN3, [n3Bestand]: v.n3Tekst, 'aanvraag.ttl': turtle, 'dossier.trig': files['dossier.trig'] });
+  if (n3.code !== 0) {
+    badge(doel, `Notation3: ${n3.err.trim() || 'fout'}`, 'niet-gecontroleerd');
+    return;
+  }
+  const prefixes = new Map([...n3.out.matchAll(/^@prefix (\w*): <([^>]+)> \.$/gm)].map((m) => [m[1], m[2]]));
+  const iri = (t) => (t.startsWith('<') ? t.slice(1, -1) : (prefixes.get(t.split(':')[0]) ?? '') + t.split(':').slice(1).join(':'));
+  const n3Uitkomst = new Map();
+  for (const m of n3.out.matchAll(/^(\S+) (\S+) (\S+) \.$/gm)) {
+    if (iri(m[2]) === `${RG}uitkomst`) n3Uitkomst.set(iri(m[1]).replace(EX, ''), iri(m[3]).replace(RG, ''));
+  }
+  const aanvragen = [...new Set([...ln.keys(), ...n3Uitkomst.keys()])].sort();
+  for (const a of aanvragen) {
+    const zelfde = ln.get(a) === n3Uitkomst.get(a);
+    badge(doel, zelfde
+      ? `✔ Notation3: ${a} ${n3Uitkomst.get(a)}, zoals in Logisch Nederlands`
+      : `✘ Notation3: ${a} ${n3Uitkomst.get(a) ?? 'geen uitkomst'}, Logisch Nederlands: ${ln.get(a) ?? 'geen uitkomst'}`,
+    zelfde ? 'gecontroleerd' : 'niet-gecontroleerd');
+  }
+}
+
+// --- Tabbladen ----------------------------------------------------------------
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+function kiesTab(tab) {
+  for (const t of tabs) {
+    const actief = t === tab;
+    t.setAttribute('aria-selected', String(actief));
+    t.tabIndex = actief ? 0 : -1;
+    $(t.getAttribute('aria-controls')).hidden = !actief;
+  }
+  // CodeMirror meet zich opnieuw zodra zijn paneel zichtbaar is.
+  tabEditors[tab.getAttribute('aria-controls')].refresh();
+}
+for (const tab of tabs) {
+  tab.addEventListener('click', () => kiesTab(tab));
+  tab.addEventListener('keydown', (event) => {
+    const stap = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+    if (!stap) return;
+    const volgende = tabs[(tabs.indexOf(tab) + stap + tabs.length) % tabs.length];
+    kiesTab(volgende);
+    volgende.focus();
+  });
 }
 
 // --- Bediening ---------------------------------------------------------------

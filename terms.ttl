@@ -195,7 +195,14 @@ regels:uitvoer a rdf:Property ;
 
 regels:bestand a rdf:Property ;
     rdfs:label "bestand"@nl , "file"@en ;
-    rdfs:comment "De IRI waar het bestand met de uitdrukking of het bewijs gepubliceerd is."@nl ;
+    rdfs:comment "De IRI waar het bestand met de uitdrukking of het bewijs gepubliceerd is. Een uitdrukking mag meerdere bestanden hebben, die dan samen geladen worden."@nl ;
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
+
+regels:equivalentMet a rdf:Property , owl:SymmetricProperty , owl:TransitiveProperty ;
+    rdfs:label "equivalent met"@nl , "equivalent to"@en ;
+    rdfs:comment "Twee uitdrukkingen van dezelfde regel, bv. in verschillende regeltalen, geven voor elke aanvraag en elk dossier dezelfde uitkomst en dezelfde status per deelconditie. Een uitgever verklaart dit enkel als het nagegaan is, minstens op alle testgevallen van de regel. Het is een belofte van de uitgever, geen bewijs: dat twee uitdrukkingen voor álle mogelijke invoer gelijk zijn, tonen testgevallen niet aan."@nl ;
+    rdfs:domain regels:Uitdrukking ;
+    rdfs:range regels:Uitdrukking ;
     rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
 
 regels:digest a rdf:Property ;
@@ -467,6 +474,12 @@ regels:RegelSpraak a skos:Concept ;
     skos:prefLabel "RegelSpraak"@nl ;
     skos:definition "Gecontroleerde Nederlandse regeltaal van de Belastingdienst (versie 2.3.0), uitvoerbaar met ALEF of de open-source regelspraak-toolchain."@nl ;
     rdfs:seeAlso <https://wendbarewetsuitvoering.pleio.nl/page/view/ba938b8f-0668-4451-a7e6-81de78bbe66a/regelspraak> .
+
+regels:Notation3 a skos:Concept ;
+    skos:inScheme regels:Regeltaal ;
+    skos:prefLabel "Notation3"@nl ;
+    skos:definition "Notation3 (N3), een uitbreiding van Turtle met regels, geciteerde formules en ingebouwde functies; uitvoerbaar met eyemind of EYE."@nl ;
+    rdfs:seeAlso <https://w3c.github.io/N3/spec/> .
 
 regels:Onthulling a skos:ConceptScheme ;
     skos:prefLabel "Onthullingswijzen"@nl .

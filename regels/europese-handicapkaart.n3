@@ -1,0 +1,45 @@
+# Toekenningsregel: Europese Handicapkaart (Vlaanderen), in Notation3.
+# Dezelfde regel als europese-handicapkaart.ln, om beide regeltalen te vergelijken.
+#
+# Juridische basis: Richtlijn (EU) 2024/2841, art. 4, a).
+#   ELI: http://data.europa.eu/eli/dir/2024/2841/oj
+# De richtlijn moet nog omgezet worden; welke erkenningen meetellen is VEREENVOUDIGD.
+# Deze regel kent geen geldigheid: de gemeenschappelijke logica laat een regeling of
+# voorwaarde zonder begindatum altijd gelden.
+#
+# Uitvoeren (samen met de gemeenschappelijke logica):
+#   eyemind regels/gemeenschappelijk.n3 regels/europese-handicapkaart.n3 AANVRAAG.ttl DOSSIER.trig
+
+@prefix rg:     <https://example.org/regels/uitdrukking#> .
+@prefix ex:     <https://example.org/> .
+@prefix graph:  <https://eyereasoner.github.io/eyemind/graph#> .
+@prefix log:    <http://www.w3.org/2000/10/swap/log#> .
+
+rg:EHK-Vlaanderen rg:combineert rg:minstens-een ;   # één erkenning volstaat
+    rg:herkomst <http://data.europa.eu/eli/dir/2024/2841/oj> .
+
+[] rg:regeling rg:EHK-Vlaanderen ; rg:voorwaarde rg:erkenning-fod ; rg:toetsparameters () .
+[] rg:regeling rg:EHK-Vlaanderen ; rg:voorwaarde rg:inschrijving-vaph ; rg:toetsparameters () .
+[] rg:regeling rg:EHK-Vlaanderen ; rg:voorwaarde rg:zorgtoeslag-ondersteuningsbehoefte ; rg:toetsparameters () .
+
+ex:dc-erkenning-fod rg:isDeelvoorwaarde rg:erkenning-fod .
+ex:dc-inschrijving-vaph rg:isDeelvoorwaarde rg:inschrijving-vaph .
+ex:dc-zorgtoeslag rg:isDeelvoorwaarde rg:zorgtoeslag-ondersteuningsbehoefte .
+
+# --- Route 1: per erkenning een ja/nee-gegeven uit één soort bewijsstuk ---------------
+
+rg:erkenning-fod rg:gegeven ex:erkendMetHandicapDoorFod ; rg:bron ex:vb-magda-fod-handicap .
+rg:inschrijving-vaph rg:gegeven ex:ingeschrevenBijVaph ; rg:bron ex:vb-magda-vaph .
+rg:zorgtoeslag-ondersteuningsbehoefte rg:gegeven ex:zorgtoeslagSpecifiekeOndersteuningsbehoefte ; rg:bron ex:vb-magda-groeipakket .
+
+{ ?a rg:moet ?x ; rg:ingediendDoor ?p . ?x rg:voorwaarde ?v . ?v rg:gegeven ?eig ; rg:bron ?s .
+  ?b rg:geldigeSoort ?s ; graph:content ?f . ?f log:includes { ?p ?eig true } }
+    => { ?a rg:toontAan ?v . ?a rg:onderbouwing (?v ?b) } .
+
+{ ?a rg:moet ?x ; rg:ingediendDoor ?p . ?x rg:voorwaarde ?v . ?v rg:gegeven ?eig ; rg:bron ?s .
+  ?b rg:geldigeSoort ?s ; graph:content ?f . ?f log:includes { ?p ?eig false } }
+    => { ?a rg:weerlegt ?v } .
+
+# --- Route 2: toegelaten controleur ---------------------------------------------------
+
+[] rg:controleur ex:attestcontroleur ; rg:regeling rg:EHK-Vlaanderen ; rg:voorwaarde rg:erkenning-fod .

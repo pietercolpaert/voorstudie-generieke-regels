@@ -1,0 +1,136 @@
+# Gemeenschappelijke logica voor regels in Notation3 (N3), naast de versies in
+# Logisch Nederlands (regels/*.ln). Wordt samen met een regel geladen:
+#
+#   eyemind regels/gemeenschappelijk.n3 regels/parkeerkaart.n3 AANVRAAG.ttl DOSSIER.trig
+#
+# Hoe eyemind een TriG-dossier in N3 leest: de standaardgraaf wordt gewone triples,
+# en elke named graph G wordt een geciteerde formule, bereikbaar via
+#   G graph:content { ... } .
+# De triples in een named graph gelden dus NIET als feit: een regel moet ze
+# uitdrukkelijk in de formule van een bewijsstuk opzoeken (log:includes). En wat de
+# standaardgraaf over een bewijsstuk zegt (regels:soort, regels:controleur), is
+# rechtstreeks te lezen, zonder "staat in geen enkele named graph" zoals in LN.
+#
+# Interne termen van de uitdrukking staan onder rg:. De aanvraag komt als RDF binnen:
+#   ex:aanvraag-An rg:ingediendDoor ex:An ; rg:regeling rg:Parkeerkaart-1999 ;
+#       rg:peildatum "2026-12-01"^^xsd:date ; rg:dientIn ex:zkp-... .
+
+@prefix rg:     <https://example.org/regels/uitdrukking#> .
+@prefix regels: <https://example.org/data.vlaanderen.be/ns/regels#> .
+@prefix graph:  <https://eyereasoner.github.io/eyemind/graph#> .
+@prefix log:    <http://www.w3.org/2000/10/swap/log#> .
+@prefix string: <http://www.w3.org/2000/10/swap/string#> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+
+# --- Geldigheid op de peildatum ------------------------------------------------
+# Datums zijn xsd:date; hun lexicale vorm (JJJJ-MM-DD) sorteert zoals de datum,
+# dus string:-vergelijkingen volstaan. Zonder begindatum geldt iets altijd.
+
+{ ?a rg:regeling ?r ; rg:peildatum ?d . ?r rg:geldtVanaf ?b . ?d string:notLessThan ?b }
+    => { ?a rg:regelingBegonnen true } .
+{ ?a rg:regeling ?r . ?SCOPE log:notIncludes { ?r rg:geldtVanaf ?b } }
+    => { ?a rg:regelingBegonnen true } .
+{ ?a rg:regeling ?r ; rg:peildatum ?d . ?r rg:geldtTotEnMet ?e . ?d string:greaterThan ?e }
+    => { ?a rg:regelingVervallen true } .
+
+{ ?a rg:regeling ?r ; rg:peildatum ?d .
+  ?g rg:regeling ?r ; rg:voorwaarde ?v ; rg:geldtVanaf ?b . ?d string:notLessThan ?b }
+    => { ?a rg:voorwaardeBegonnen ?v } .
+{ ?a rg:regeling ?r . ?x rg:regeling ?r ; rg:voorwaarde ?v ; rg:toetsparameters ?p .
+  ?SCOPE log:notIncludes { ?g rg:regeling ?r ; rg:voorwaarde ?v ; rg:geldtVanaf ?b } }
+    => { ?a rg:voorwaardeBegonnen ?v } .
+{ ?a rg:regeling ?r ; rg:peildatum ?d .
+  ?g rg:regeling ?r ; rg:voorwaarde ?v ; rg:geldtTotEnMet ?e . ?d string:greaterThan ?e }
+    => { ?a rg:voorwaardeVervallen ?v } .
+
+# Welke vereisten (voorwaarde + toetsparameters) een aanvraag moet aantonen.
+{ ?a rg:ingediendDoor ?p ; rg:regeling ?r ; rg:regelingBegonnen true .
+  ?SCOPE log:notIncludes { ?a rg:regelingVervallen true } .
+  ?x rg:regeling ?r ; rg:voorwaarde ?v .
+  ?a rg:voorwaardeBegonnen ?v .
+  ?SCOPE log:notIncludes { ?a rg:voorwaardeVervallen ?v } }
+    => { ?a rg:moet ?x } .
+
+# --- Wat het dossier over een bewijsstuk zegt -----------------------------------
+# Metadata telt enkel uit de standaardgraaf; die lees je in N3 rechtstreeks. Zegt
+# een named graph zelf iets wat in de standaardgraaf thuishoort, dan is het
+# bewijsstuk ongeldig, ook als de standaardgraaf hetzelfde zegt (spec, "De standaardgraaf").
+
+regels:soort rg:isMetadata true .
+regels:afkomstigVan rg:isMetadata true .
+regels:verkregenVia rg:isMetadata true .
+regels:verkregenOp rg:isMetadata true .
+regels:integriteitsbewijs rg:isMetadata true .
+regels:controleur rg:isMetadata true .
+
+{ ?b graph:content ?f . ?f log:includes { ?s ?m ?o } . ?m rg:isMetadata true }
+    => { ?b rg:ongeldig true } .
+
+{ ?b regels:soort ?s ; graph:content ?f . ?SCOPE log:notIncludes { ?b rg:ongeldig true } }
+    => { ?b rg:geldigeSoort ?s } .
+
+# --- Een RDF-lijst in een bewijsstuk vergelijken met een verwachte lijst ----------
+# In een named graph blijft een lijst rdf:first/rdf:rest-cellen; dit vergelijkt ze
+# element voor element met een lijst uit de regel.
+
+{ (?f ?c ?L) rg:overeen true } <= {
+    ?f log:includes { ?c rdf:first ?x . ?c rdf:rest ?r } .
+    ?L rdf:first ?x . ?L rdf:rest ?R .
+    (?f ?r ?R) rg:overeen true } .
+{ (?f ?c ?L) rg:overeen true } <= { ?c log:equalTo rdf:nil . ?L log:equalTo () } .
+
+# --- Route 2: een bevestiging van een toegelaten controleur ----------------------
+# De bevestiging is een named graph die zichzelf beschrijft; de controleur staat in
+# de standaardgraaf. Ze telt enkel als bewijs, persoon, aanvraag, deelconditie en
+# toetsparameters overeenkomen.
+
+{ ?a rg:moet ?x . ?x rg:voorwaarde ?v ; rg:toetsparameters ?par .
+  ?a rg:regeling ?r ; rg:ingediendDoor ?p ; rg:dientIn ?bewijs .
+  ?bev regels:controleur ?c ; graph:content ?f .
+  ?SCOPE log:notIncludes { ?bev rg:ongeldig true } .
+  ?t rg:controleur ?c ; rg:regeling ?r ; rg:voorwaarde ?v .
+  ?f log:includes { ?bev regels:bevestigt ?bewijs ; regels:betrokkene ?p ; regels:aanvraag ?a ;
+                    regels:levert ?dc ; regels:toetsparameters ?l } .
+  ?dc rg:isDeelvoorwaarde ?v .
+  (?f ?l ?par) rg:overeen true }
+    => { ?a rg:toontAan ?v . ?a rg:onderbouwing (?v ?bewijs) } .
+
+# --- Status per geldende voorwaarde ----------------------------------------------
+
+{ ?a rg:moet ?x . ?x rg:voorwaarde ?v . ?a rg:toontAan ?v .
+  ?SCOPE log:notIncludes { ?a rg:weerlegt ?v } }
+    => { ?a rg:aangetoond ?v } .
+{ ?a rg:moet ?x . ?x rg:voorwaarde ?v . ?a rg:weerlegt ?v .
+  ?SCOPE log:notIncludes { ?a rg:toontAan ?v } }
+    => { ?a rg:weerlegd ?v } .
+{ ?a rg:moet ?x . ?x rg:voorwaarde ?v . ?a rg:toontAan ?v . ?a rg:weerlegt ?v }
+    => { ?a rg:tegenstrijdig ?v } .
+{ ?a rg:moet ?x . ?x rg:voorwaarde ?v .
+  ?SCOPE log:notIncludes { ?a rg:toontAan ?v } .
+  ?SCOPE log:notIncludes { ?a rg:weerlegt ?v } }
+    => { ?a rg:open ?v } .
+
+{ ?a rg:moet ?x . ?x rg:voorwaarde ?v . ?SCOPE log:notIncludes { ?a rg:aangetoond ?v } }
+    => { ?a rg:heeftNietAangetoond true } .
+{ ?a rg:moet ?x . ?x rg:voorwaarde ?v . ?SCOPE log:notIncludes { ?a rg:weerlegd ?v } }
+    => { ?a rg:heeftNietWeerlegd true } .
+
+# --- Uitkomst: hoe de voorwaarden samen tellen, staat bij de regeling -------------
+
+{ ?a rg:regeling ?r . ?r rg:combineert rg:minstens-een . ?a rg:aangetoond ?v }
+    => { ?a rg:toegekend true } .
+{ ?a rg:regeling ?r ; rg:moet ?x . ?r rg:combineert rg:minstens-een .
+  ?SCOPE log:notIncludes { ?a rg:heeftNietWeerlegd true } }
+    => { ?a rg:geweigerd true } .
+{ ?a rg:regeling ?r ; rg:moet ?x . ?r rg:combineert rg:alle .
+  ?SCOPE log:notIncludes { ?a rg:heeftNietAangetoond true } }
+    => { ?a rg:toegekend true } .
+{ ?a rg:regeling ?r . ?r rg:combineert rg:alle . ?a rg:weerlegd ?v }
+    => { ?a rg:geweigerd true } .
+
+{ ?a rg:toegekend true } => { ?a rg:uitkomst rg:toegekend } .
+{ ?a rg:geweigerd true } => { ?a rg:uitkomst rg:geweigerd } .
+{ ?a rg:moet ?x .
+  ?SCOPE log:notIncludes { ?a rg:toegekend true } .
+  ?SCOPE log:notIncludes { ?a rg:geweigerd true } }
+    => { ?a rg:uitkomst rg:onvoldoende-bewijs } .

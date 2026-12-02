@@ -41,13 +41,13 @@ Bij een weigering zegt de vraag `ontbrekend` welke deelcondities niet aangetoond
 | [terms.ttl](terms.ttl) | Vocabularium (RDFS, nl/en labels) + codelijsten |
 | [alignments.ttl](alignments.ttl) | Aligneringen |
 | [voorbeeld.ttl](voorbeeld.ttl) | Casus "Heeft een persoon een handicap?": parkeerkaart, Europese Handicapkaart, twee beslissingen |
-| [regels/](regels/) | Uitvoerbare regels (`*.ln`) en testgevallen (`*.test.ln`) |
+| [regels/](regels/) | Uitvoerbare regels in Logisch Nederlands (`*.ln`) met testgevallen (`*.test.ln`), dezelfde regels in Notation3 (`*.n3`, met `gemeenschappelijk.n3`) en een RegelSpraak-ontwerp (`*.rgs`) |
 | [beslissingen/](beslissingen/) | Dossier, bewijs en uitleg van twee voorbeeldbeslissingen |
 | [spec.bs](spec.bs) | Specificatie (Bikeshed): hoe alles werkt en hoe regels geschreven worden |
 | [assets/regels-overzicht.puml](assets/regels-overzicht.puml) | UML-klassediagram van het vocabularium (PlantUML) |
-| [playground/](playground/) | Playground die stap voor stap door de voorbeelden leidt; eyemind draait in de browser |
+| [playground/](playground/) | Playground die stap voor stap door de voorbeelden leidt; eyemind draait in de browser. De regel staat in tabbladen (Logisch Nederlands, Notation3, de gedeelde N3-logica en de RDF-beschrijving), en elke beslissing wordt ook met de N3-versie nagegaan |
 | [voorbeelden/](voorbeelden/) | Voorbeelden van de playground ([voorbeelden.json](voorbeelden/voorbeelden.json)), met verwachte uitkomst |
-| [scripts/](scripts/) | `test-regels.js` (npm test), `valideer-dossier.js` (validatie vóór de uitvoering) en `build-playground.js` (npm run build) |
+| [scripts/](scripts/) | `test-regels.js` (npm test), `valideer-dossier.js` (validatie vóór de uitvoering), `vergelijk-n3.js` (LN en N3 op dezelfde aanvragen) en `build-playground.js` (npm run build) |
 | [.github/workflows/](.github/workflows/) | Bouwt diagram, specificatie en playground, en publiceert ze op GitHub Pages |
 
 ## Site: specificatie en playground
@@ -80,6 +80,9 @@ eyemind regels/europese-handicapkaart.ln regels/europese-handicapkaart.test.ln r
 
 # het dossier valideren (schrijft met --uit een dossier zonder geweerde bewijsstukken)
 node scripts/valideer-dossier.js https://example.org/regel-parkeerkaart beslissingen/aanvraag-bart.trig https://example.org/Bart
+
+# dezelfde regels in Notation3, vergeleken met Logisch Nederlands op alle aanvragen
+node scripts/vergelijk-n3.js
 
 # een beslissing nemen, uitleggen, bewijzen en controleren
 # (aanvraag-an: berekend uit een MAGDA-bewijsstuk; aanvraag-bart: bevestiging van een zero-knowledge-bewijs; beide in een .trig-dossier)

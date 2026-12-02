@@ -43,21 +43,31 @@ ex:regel-parkeerkaart a regels:Regel ;
     regels:juridischeBasis <https://www.ejustice.just.fgov.be/eli/besluit/1999/05/07/1999022429/justel> ;
     regels:geldigVanaf "2000-01-01"^^xsd:date ;   # inwerkingtreding MB (art. 9)
     regels:ingevoerdDoor <https://www.ejustice.just.fgov.be/eli/besluit/1999/05/07/1999022429/justel> ;
-    regels:uitdrukking [
-        a regels:Uitdrukking ;
-        regels:regeltaal regels:LogischNederlands ;
-        regels:bestand <regels/parkeerkaart.ln>
-    ] , [
-        # Dezelfde regel in RegelSpraak, naast de LN-versie. De namen hieronder
-        # (regels:naamInUitdrukking) verwijzen nog naar parkeerkaart.ln.
-        a regels:Uitdrukking ;
-        regels:regeltaal regels:RegelSpraak ;
-        regels:bestand <regels/parkeerkaart.rgs>
-    ] ;
+    regels:uitdrukking ex:parkeerkaart-ln , ex:parkeerkaart-n3 , ex:parkeerkaart-rgs ;
     regels:invoer ex:invoer-invaliditeit , ex:invoer-ondersteLedematen , ex:invoer-verlamming , ex:invoer-zelfredzaamheid , ex:invoer-verplaatsing , ex:invoer-oorlogsinvaliditeit , ex:invoer-kindMobiliteit , ex:invoer-kindVerplaatsing , ex:invoer-pensioenleeftijd , ex:invoer-belraiAdl , ex:invoer-belraiIadlVervoer ;
     regels:deelconditie ex:dc-invaliditeit , ex:dc-ondersteLedematen , ex:dc-verlamming , ex:dc-zelfredzaamheid , ex:dc-verplaatsing , ex:dc-oorlogsinvaliditeit , ex:dc-kindMobiliteit , ex:dc-kindVerplaatsing , ex:dc-belrai ;
     dct:description "Toegekend als minstens één van de negen categorieën van art. 1, 1° aangetoond is zonder tegenspraak; geweigerd als toegelaten gegevens elke geldende categorie weerleggen; anders onvoldoende bewijs. De logica staat in de uitdrukking."@nl ;
     regels:uitvoer ex:uitvoer-parkeerkaart .
+
+# --- Uitdrukkingen ---
+# De namen in de RDF-beschrijving (regels:naamInUitdrukking) verwijzen naar de LN-versie.
+
+ex:parkeerkaart-ln a regels:Uitdrukking ;
+    regels:regeltaal regels:LogischNederlands ;
+    regels:bestand <regels/parkeerkaart.ln> ;
+    regels:equivalentMet ex:parkeerkaart-n3 .
+
+# Dezelfde regel in Notation3, uit twee bestanden die samen geladen worden. npm test
+# gaat na dat ze voor alle testgevallen dezelfde uitkomsten geeft als de LN-versie.
+ex:parkeerkaart-n3 a regels:Uitdrukking ;
+    regels:regeltaal regels:Notation3 ;
+    regels:bestand <regels/gemeenschappelijk.n3> , <regels/parkeerkaart.n3> .
+
+# Een ontwerp in RegelSpraak. Het is nog niet uitgevoerd en daarom NIET als
+# equivalent verklaard.
+ex:parkeerkaart-rgs a regels:Uitdrukking ;
+    regels:regeltaal regels:RegelSpraak ;
+    regels:bestand <regels/parkeerkaart.rgs> .
 
 # --- Invoer ---
 
@@ -261,11 +271,7 @@ ex:regel-europese-handicapkaart a regels:Regel ;
     regels:naamInUitdrukking "EHK-Vlaanderen" ;
     regels:beslissendeDienst cbb:01859826000017 ;   # VAPH
     regels:juridischeBasis <http://data.europa.eu/eli/dir/2024/2841/oj> ;
-    regels:uitdrukking [
-        a regels:Uitdrukking ;
-        regels:regeltaal regels:LogischNederlands ;
-        regels:bestand <regels/europese-handicapkaart.ln>
-    ] ;
+    regels:uitdrukking ex:europese-handicapkaart-ln , ex:europese-handicapkaart-n3 ;
     regels:invoer ex:invoer-erkenning-fod , ex:invoer-inschrijving-vaph , ex:invoer-zorgtoeslag ;
     regels:deelconditie ex:dc-erkenning-fod , ex:dc-inschrijving-vaph , ex:dc-zorgtoeslag ;
     dct:description "Toegekend als minstens één erkenning (FOD, VAPH of zorgtoeslag) aangetoond is zonder tegenspraak; geweigerd als toegelaten gegevens elke erkenning weerleggen; anders onvoldoende bewijs. De logica staat in de uitdrukking."@nl ;
@@ -274,6 +280,15 @@ ex:regel-europese-handicapkaart a regels:Regel ;
         regels:naamInUitdrukking "uitkomst" ;
         regels:shape ex:ToekenningShape
     ] .
+
+ex:europese-handicapkaart-ln a regels:Uitdrukking ;
+    regels:regeltaal regels:LogischNederlands ;
+    regels:bestand <regels/europese-handicapkaart.ln> ;
+    regels:equivalentMet ex:europese-handicapkaart-n3 .
+
+ex:europese-handicapkaart-n3 a regels:Uitdrukking ;
+    regels:regeltaal regels:Notation3 ;
+    regels:bestand <regels/gemeenschappelijk.n3> , <regels/europese-handicapkaart.n3> .
 
 ex:invoer-erkenning-fod a regels:Invoer ;
     regels:naamInUitdrukking "*een persoon* is door de FOD erkend met een handicap met antwoord *een antwoord* in *een bewijsstuk*" ;

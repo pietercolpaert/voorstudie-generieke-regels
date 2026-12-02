@@ -43,26 +43,44 @@
   <section class="panel step" aria-labelledby="regel-title">
     <h2 id="regel-title"><span class="step-number">1</span> de regel <span class="hint" id="regel-hint"></span></h2>
     <p class="explain">
-      Een beslissende dienst publiceert de regel in twee delen: een <a href="../voorbeeld.ttl">beschrijving in RDF</a>
-      (juridische basis, geldigheid, invoer, deelcondities en welke bewijsstukken ze aanvaardt) en een uitvoerbare
-      uitdrukking in Logisch Nederlands. Elke deelconditie heeft een eigen geldigheid en toetsparameters; een
-      deelconditie kan berekend worden uit gegevens, of bewezen met een bevestiging. Zie de <a href="../">specificatie</a>.
+      Een beslissende dienst publiceert de regel als een beschrijving in RDF (juridische basis, geldigheid, invoer,
+      deelcondities en welke bewijsstukken ze aanvaardt) en een of meer uitvoerbare uitdrukkingen. Deze regel bestaat in
+      Logisch Nederlands en in Notation3; de RDF verklaart ze equivalent (<code>regels:equivalentMet</code>) en de tests
+      gaan na dat ze dezelfde uitkomsten geven. Zie de <a href="../">specificatie</a>.
     </p>
-    <details class="producer-context">
-      <summary>» uitdrukking in Logisch Nederlands <span class="hint" id="regel-file">(alleen lezen)</span></summary>
-      <pre id="regel-code" class="code-block cm-s-pietercolpaert"><code></code></pre>
-    </details>
+    <div class="tabs" role="tablist" aria-label="Uitdrukkingen van de regel">
+      <button type="button" role="tab" class="tab" id="tab-ln" aria-controls="paneel-ln" aria-selected="true">Logisch Nederlands</button>
+      <button type="button" role="tab" class="tab" id="tab-n3" aria-controls="paneel-n3" aria-selected="false" tabindex="-1">Notation3</button>
+      <button type="button" role="tab" class="tab" id="tab-n3-gedeeld" aria-controls="paneel-n3-gedeeld" aria-selected="false" tabindex="-1">Notation3: gemeenschappelijk</button>
+      <button type="button" role="tab" class="tab" id="tab-rdf" aria-controls="paneel-rdf" aria-selected="false" tabindex="-1">Beschrijving (RDF)</button>
+    </div>
+    <div class="tab-panel" role="tabpanel" id="paneel-ln" aria-labelledby="tab-ln">
+      <p class="tab-note"><a id="link-ln" href="#"></a> · leesbaar als Nederlandse zinnen; met uitleg (<code>--explain</code>) en juridische basis per regel</p>
+      <div id="ln-editor" class="editor rule-editor"></div>
+    </div>
+    <div class="tab-panel" role="tabpanel" id="paneel-n3" aria-labelledby="tab-n3" hidden>
+      <p class="tab-note"><a id="link-n3" href="#"></a> · wordt samen met <code>gemeenschappelijk.n3</code> geladen; named graphs zijn geciteerde formules (<code>graph:content</code>)</p>
+      <div id="n3-editor" class="editor rule-editor"></div>
+    </div>
+    <div class="tab-panel" role="tabpanel" id="paneel-n3-gedeeld" aria-labelledby="tab-n3-gedeeld" hidden>
+      <p class="tab-note"><a href="../regels/gemeenschappelijk.n3">gemeenschappelijk.n3</a> · de logica die elke regel deelt: geldigheid, de standaardgraaf, bevestigingen, status en uitkomst</p>
+      <div id="n3-gedeeld-editor" class="editor rule-editor"></div>
+    </div>
+    <div class="tab-panel" role="tabpanel" id="paneel-rdf" aria-labelledby="tab-rdf" hidden>
+      <p class="tab-note"><a href="../voorbeeld.ttl">voorbeeld.ttl</a> · beschrijft beide regels van de voorbeelden, hun uitdrukkingen en twee beslissingen</p>
+      <div id="rdf-editor" class="editor rule-editor"></div>
+    </div>
   </section>
 
   <section class="panel step" aria-labelledby="dossier-title">
-    <h2 id="dossier-title"><span class="step-number">2</span> het dossier <span class="hint">TriG; pas gerust aan</span></h2>
+    <h2 id="dossier-title"><span class="step-number">2</span> het dossier <span class="hint"><a id="link-dossier" href="#"></a>, TriG; pas gerust aan</span></h2>
     <p class="explain">
       Elk bewijsstuk is een named graph met een blank node als naam: de gegevens gelden alleen binnen deze uitwisseling.
       De standaardgraaf zegt van welke soort elk bewijsstuk is (<code>regels:soort</code>) en welke controleur een
       bevestiging leverde (<code>regels:controleur</code>). Alleen wat daar staat, telt.
     </p>
     <p class="step-note" id="note-dossier"></p>
-    <div id="dossier-editor" class="editor input-editor"></div>
+    <div id="dossier-editor" class="editor fit-editor"></div>
   </section>
 
   <section class="panel step" aria-labelledby="aanvraag-title">
@@ -72,13 +90,14 @@
       De peildatum bepaalt welke regel en welke deelcondities van kracht zijn.
     </p>
     <p class="step-note" id="note-aanvraag"></p>
-    <div id="aanvraag-editor" class="editor output-editor"></div>
+    <div id="aanvraag-editor" class="editor fit-editor"></div>
   </section>
 
   <section class="panel step" aria-labelledby="beslissing-title">
     <h2 id="beslissing-title"><span class="step-number">4</span> de beslissing <span class="hint" id="beslissing-hint"></span></h2>
     <p class="step-note" id="note-beslissing"></p>
     <div class="outcome" id="outcome"></div>
+    <div class="outcome" id="n3-outcome"></div>
     <div id="beslissing-editor" class="editor output-editor"></div>
   </section>
 

@@ -17,6 +17,8 @@ function voorbeelden() {
   return lijst.map((v) => ({
     ...v,
     regelTekst: read(v.regel),
+    n3: v.regel.replace(/\.ln$/, '.n3'),
+    n3Tekst: read(v.regel.replace(/\.ln$/, '.n3')),
     aanvraagTekst: read(v.aanvraag),
     dossierTekst: read(v.dossier),
   }));
@@ -27,7 +29,11 @@ const manifest = {
   setup(build) {
     build.onResolve({ filter: /^regels:voorbeelden$/ }, (args) => ({ path: args.path, namespace: 'voorbeelden' }));
     build.onLoad({ filter: /.*/, namespace: 'voorbeelden' }, () => ({
-      contents: JSON.stringify({ voorbeelden: voorbeelden() }),
+      contents: JSON.stringify({
+        voorbeelden: voorbeelden(),
+        gemeenschappelijkN3: read('regels/gemeenschappelijk.n3'),
+        beschrijving: read('voorbeeld.ttl'),
+      }),
       loader: 'json',
     }));
   },

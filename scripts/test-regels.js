@@ -4,13 +4,15 @@
 //  3. elk voorbeeld van de playground geeft de verwachte antwoorden;
 //  4. het bewijs van elke voorbeeldbeslissing in beslissingen/ klopt;
 //  5. de validatie vóór de uitvoering weert precies de verwachte bewijsstukken;
-//  6. de digests in voorbeeld.ttl horen bij de bestanden waarop de beslissingen steunen.
+//  6. de digests in voorbeeld.ttl horen bij de bestanden waarop de beslissingen steunen;
+//  7. de N3-versie van elke regel geeft dezelfde uitkomsten en statussen als de LN-versie.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { valideer } from './valideer-dossier.js';
+import { vergelijk } from './vergelijk-n3.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const eyemind = path.join(root, 'node_modules', 'eyemind', 'bin', 'eyemind.js');
@@ -93,6 +95,12 @@ check('digests in voorbeeld.ttl gevonden', digests.length > 0);
 for (const [, bestand, digest] of digests) {
   const echt = `sha256-${createHash('sha256').update(readFileSync(path.join(root, bestand))).digest('base64')}`;
   check(`digest ${bestand}`, echt === digest, `verwacht ${echt}, in voorbeeld.ttl ${digest}`);
+}
+
+// 7: Logisch Nederlands en Notation3 op dezelfde aanvragen.
+for (const v of vergelijk()) {
+  check(`N3 = LN: ${v.naam}`, !v.enkelLn.length && !v.enkelN3.length,
+    [...v.enkelLn.map((x) => `enkel LN: ${x}`), ...v.enkelN3.map((x) => `enkel N3: ${x}`)].join('\n'));
 }
 
 if (failures) {

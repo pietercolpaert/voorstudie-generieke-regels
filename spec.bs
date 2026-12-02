@@ -144,15 +144,20 @@ ex:regel-parkeerkaart a regels:Regel ;
     regels:juridischeBasis &lt;https://www.ejustice.just.fgov.be/eli/besluit/1999/05/07/1999022429/justel> ;
     regels:geldigVanaf "2000-01-01"^^xsd:date ;
     regels:ingevoerdDoor &lt;https://www.ejustice.just.fgov.be/eli/besluit/1999/05/07/1999022429/justel> ;
-    regels:uitdrukking [
-        a regels:Uitdrukking ;
-        regels:regeltaal regels:LogischNederlands ;
-        regels:bestand &lt;regels/parkeerkaart.ln>
-    ] ;
+    regels:uitdrukking ex:parkeerkaart-ln , ex:parkeerkaart-n3 ;
     regels:invoer ex:invoer-invaliditeit , ... ;
     regels:deelconditie ex:dc-invaliditeit , ... ;
     dct:description "Toegekend als minstens één van de negen categorieën van art. 1, 1° aangetoond is zonder tegenspraak; ..."@nl ;
     regels:uitvoer ex:uitvoer-parkeerkaart .
+
+ex:parkeerkaart-ln a regels:Uitdrukking ;
+    regels:regeltaal regels:LogischNederlands ;
+    regels:bestand &lt;regels/parkeerkaart.ln> ;
+    regels:equivalentMet ex:parkeerkaart-n3 .
+
+ex:parkeerkaart-n3 a regels:Uitdrukking ;
+    regels:regeltaal regels:Notation3 ;
+    regels:bestand &lt;regels/gemeenschappelijk.n3> , &lt;regels/parkeerkaart.n3> .
 </pre>
 </div>
 
@@ -164,7 +169,18 @@ regels samengesteld zonder dat de ene regel de andere opnieuw uitrekent.
 
 Een `regels:Uitdrukking` verwijst met `regels:bestand` naar een uitvoerbaar bestand en zegt met
 `regels:regeltaal` in welke taal het geschreven is (een begrip uit de codelijst
-`regels:Regeltaal`, bijvoorbeeld `regels:LogischNederlands` of `regels:RegelSpraak`).
+`regels:Regeltaal`, bijvoorbeeld `regels:LogischNederlands`, `regels:Notation3` of
+`regels:RegelSpraak`). Een uitdrukking **MAG** meerdere bestanden hebben, die samen geladen
+worden. Een uitdrukking **ZOU** een IRI **MOETEN** hebben, zodat een beslissing
+(`regels:volgensUitdrukking`) en andere uitdrukkingen ernaar kunnen verwijzen.
+
+Heeft een regel meerdere uitdrukkingen, dan **MOETEN** ze dezelfde beslissing opleveren voor
+dezelfde aanvraag. Een [=uitgever=] verklaart dat met `regels:equivalentMet` (symmetrisch en
+transitief): beide uitdrukkingen geven voor elke aanvraag dezelfde uitkomst en dezelfde status per
+deelconditie. De uitgever **MOET NIET** equivalentie verklaren voor een uitdrukking die niet
+nagegaan is, en **MOET** het minstens op alle testgevallen van de regel nagaan, zoals
+`scripts/vergelijk-n3.js` doet. Testgevallen tonen geen gelijkheid voor *alle* mogelijke invoer;
+de verklaring is een belofte van de uitgever, die de testgevallen staven.
 
 Elementen van de RDF-beschrijving verwijzen op twee manieren naar de uitdrukking:
 
@@ -842,6 +858,89 @@ Een regel **MAG** meerdere uitdrukkingen hebben, in verschillende regeltalen. El
 **MOET** dezelfde beslissing opleveren voor dezelfde aanvraag. `regels/parkeerkaart.rgs` is een
 eerste versie van de parkeerkaart in RegelSpraak.
 
+## Notation3 ## {#n3}
+
+`regels/parkeerkaart.n3` en `regels/europese-handicapkaart.n3` drukken dezelfde regels uit in
+Notation3 (N3), samen met `regels/gemeenschappelijk.n3`, dat de logica bevat die voor elke regel
+gelijk is: geldigheid, wat het dossier over een bewijsstuk zegt, de bevestigingsroute, de status
+per deelconditie en de uitkomst. Een `regels:Uitdrukking` in N3 heeft daarom twee
+`regels:bestand`en, die samen geladen worden. De aanvraag is in N3 RDF (Turtle) in plaats van een
+LN-scenario:
+
+<pre>
+eyemind regels/gemeenschappelijk.n3 regels/parkeerkaart.n3 aanvraag-an.ttl beslissingen/aanvraag-an.trig
+eyemind -c regels/gemeenschappelijk.n3 regels/parkeerkaart.n3 aanvraag-an.ttl beslissingen/aanvraag-an.trig
+</pre>
+
+`scripts/vergelijk-n3.js` zet elk LN-scenario om naar Turtle, voert beide versies uit op hetzelfde
+dossier en vergelijkt per aanvraag de uitkomst en de status van elke geldende deelconditie. Voor
+alle testgevallen, beslissingen en voorbeelden zijn ze gelijk; `npm test` bewaakt dat.
+
+eyemind leest een TriG-dossier in N3 anders dan in LN. De standaardgraaf wordt gewone triples. Elke
+named graph wordt een *geciteerde formule*, bereikbaar als `_:b graph:content { … }`. Wat in een
+bewijsstuk staat, geldt dus niet als feit; een regel moet het uitdrukkelijk in de formule van een
+bewijsstuk opzoeken:
+
+<pre>
+{ ?a rg:moet ?x ; rg:ingediendDoor ?p . ?x rg:voorwaarde ?v ; rg:toetsparameters ?par . ?par rdf:first ?G .
+  ?v rg:gegeven ?eig ; rg:kader ?k .
+  ?b rg:toegelatenOnder ?k ; graph:content ?f . ?f log:includes { ?p ?eig ?w } .
+  ?w math:notLessThan ?G }
+    => { ?a rg:toontAan ?v } .
+</pre>
+
+<table class=data>
+<thead><tr><th>Aspect<th>Logisch Nederlands<th>Notation3</thead>
+<tbody>
+<tr><td>Standaardgraaf lezen
+    <td>Niet rechtstreeks: "geldt over alle grafen en staat in geen enkele named graph"
+        ([[#ln-kaders]]).
+    <td>Rechtstreeks: de triples van de standaardgraaf zijn de enige feiten. Een bewijsstuk dat
+        zelf metadata geeft, wordt met één regel ongeldig verklaard.
+<tr><td>Gegevens uit een bewijsstuk
+    <td>Sjabloon met drie plaatsen. Een sjabloon met twee plaatsen leest ook named graphs en omzeilt
+        zo de vertrouwenscontrole.
+    <td>Alleen via `graph:content` en `log:includes`. Wat in een named graph staat, wordt nooit
+        per ongeluk een feit.
+<tr><td>Hergebruik
+    <td>Elke regel herhaalt de generieke logica. Elke eigenschap heeft een eigen sjabloon, dus een
+        eigen regel per deelconditie.
+    <td>Een gedeeld bestand. Een eigenschap kan een variabele zijn, zodat één regel alle
+        deelcondities met één drempel dekt (`rg:gegeven`, `rg:kader`).
+<tr><td>Omvang (regels zonder commentaar)
+    <td>parkeerkaart 346, handicapkaart 188
+    <td>gedeeld 84, parkeerkaart 98, handicapkaart 22
+<tr><td>Datums
+    <td>Datums zijn waarden, met "valt op of na".
+    <td>`string:`-vergelijking van de lexicale vorm; klopt voor `xsd:date` zonder tijdzone.
+<tr><td>RDF-lijsten in een bewijsstuk
+    <td>Omgezet naar een LN-lijst met een recursieve regel.
+    <td>Vergeleken met een recursieve achterwaartse regel; in de regel zelf zijn lijsten gewone
+        N3-lijsten.
+<tr><td>Juridische basis
+    <td>Per regel (`regel ... met herkomst ...`), ook in de uitleg.
+    <td>Alleen als data (`rg:herkomst`); niet per regel en niet in het bewijs.
+<tr><td>Uitleg
+    <td>`--explain` geeft een uitleg in het Nederlands.
+    <td>Geen leesbare uitleg; enkel afgeleide triples.
+<tr><td>Bewijs
+    <td colspan=2>Beide: `--proof` en `-c` geven een bewijs dat `--check-proof` nagaat.
+<tr><td>Testgevallen
+    <td>Ingebouwd (`verwacht antwoorden`).
+    <td>Niet ingebouwd; de vergelijking met LN dient als test.
+<tr><td>Lezer
+    <td>Juristen en beleidsmedewerkers: de regel leest als Nederlandse zinnen.
+    <td>Ontwikkelaars die RDF kennen.
+</tbody>
+</table>
+
+Beide versies voeren dezelfde regel uit. N3 is compacter, dwingt de grens tussen standaardgraaf en
+bewijsstukken beter af en maakt hergebruik eenvoudig. LN is leesbaar voor wie de regeling kent en
+geeft per stap een uitleg met de juridische basis. Een uitgever **MAG** beide publiceren; de
+vergelijking op dezelfde testgevallen maakt dan zichtbaar of ze uit elkaar lopen.
+
+## RegelSpraak ## {#regelspraak}
+
 Issue: De RegelSpraak-versie is nog niet uitgevoerd. RegelSpraak kent geldigheid per regel en
 eenheden, maar geen bron per gegeven en geen bevestigingsroute. De vertrouwenscontrole moet dan
 buiten de regel gebeuren. De normatieve RegelSpraak-specificatie is © Belastingdienst, "alle
@@ -936,7 +1035,9 @@ Een informatieve mapping naar IBM ODM staat als commentaar in hetzelfde bestand.
 * Een naam per uitdrukking, wanneer een regel in meerdere regeltalen bestaat ([[#uitdrukking]]).
 * De aanvraag in RDF in plaats van als LN-scenario ([[#aanvraag]]).
 * De logica voor standaardgraaf, RDF-lijsten en bevestigingen in een gedeeld LN-bestand, in
-    plaats van in elke regel.
+    plaats van in elke regel. In N3 gebeurt dat al (`regels/gemeenschappelijk.n3`).
+* De N3-versie gebruikt eigen namen (`rg:`); `regels:naamInUitdrukking` verwijst nu enkel naar
+    de LN-versie.
 * Een structurele vertaling van `regels:vertrouwensbasis` naar
     `cccev:hasEvidenceTypeList`/`cccev:specifiesEvidenceType`.
 * OSLO-termen voor de domeineigenschappen in de voorbeelden, die nu onder `ex:` staan.

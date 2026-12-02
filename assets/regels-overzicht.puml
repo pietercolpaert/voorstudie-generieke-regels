@@ -28,6 +28,7 @@ skinparam class {
     regels:bestand : IRI
     regels:digest [0..1]
     regels:versie [0..1]
+    regels:equivalentMet : regels:Uitdrukking [*]
   }
   class "regels:Invoer" as Invoer {
     regels:naamInUitdrukking
