@@ -1,0 +1,80 @@
+% Testgevallen voor de samenhang van deelvoorwaarden in parkeerkaart.ln, met het
+% testdossier parkeerkaart.test.trig. Apart van parkeerkaart.test.ln, zodat elke
+% run binnen de standaardlimiet van eyemind blijft. Uitvoeren met:
+%   eyemind parkeerkaart.ln parkeerkaart.samenhang.test.ln parkeerkaart.test.trig
+
+% ---------------------------------------------------------------------------
+% Samenhang: hoe deelvoorwaarden samen een beslissing vormen, met drie
+% uitkomsten (toegekend, geweigerd, onvoldoende-bewijs). Twee HYPOTHETISCHE
+% proefregelingen met dezelfde twee deelvoorwaarden: een waarvoor alle
+% deelvoorwaarden nodig zijn en een waarvoor er een volstaat.
+% ---------------------------------------------------------------------------
+scenario samenhang is:
+
+    Proef-alle geldt vanaf 2000-01-01.
+    Proef-alle combineert haar voorwaarden als alle.
+    Proef-alle vereist invaliditeit-minstens met toetsparameters [80].
+    Proef-alle vereist zelfredzaamheid-minstens met toetsparameters [12].
+    invaliditeit-minstens geldt onder Proef-alle vanaf 2000-01-01.
+    zelfredzaamheid-minstens geldt onder Proef-alle vanaf 2000-01-01.
+
+    Proef-een geldt vanaf 2000-01-01.
+    Proef-een combineert haar voorwaarden als minstens-een.
+    Proef-een vereist invaliditeit-minstens met toetsparameters [80].
+    Proef-een vereist zelfredzaamheid-minstens met toetsparameters [12].
+    invaliditeit-minstens geldt onder Proef-een vanaf 2000-01-01.
+    zelfredzaamheid-minstens geldt onder Proef-een vanaf 2000-01-01.
+
+    % Tom: twee toegelaten bronnen spreken elkaar tegen: tegenstrijdig, onvoldoende bewijs.
+    ex:aanvraag-Tom is ingediend door ex:Tom voor Parkeerkaart-1999.
+    ex:aanvraag-Tom heeft als peildatum 2026-12-01.
+    % Ula: twee toegelaten bronnen met verschillende waarden, beide boven de drempel.
+    ex:aanvraag-Ula is ingediend door ex:Ula voor Parkeerkaart-1999.
+    ex:aanvraag-Ula heeft als peildatum 2026-12-01.
+    % Jo: dezelfde soort-triple in de standaardgraaf en in de named graph: telt niet.
+    ex:aanvraag-Jo is ingediend door ex:Jo voor Parkeerkaart-1999.
+    ex:aanvraag-Jo heeft als peildatum 2026-12-01.
+    % Vic: beide voorwaarden aangetoond.
+    ex:aanvraag-Vic-alle is ingediend door ex:Vic voor Proef-alle.
+    ex:aanvraag-Vic-alle heeft als peildatum 2026-12-01.
+    ex:aanvraag-Vic-een is ingediend door ex:Vic voor Proef-een.
+    ex:aanvraag-Vic-een heeft als peildatum 2026-12-01.
+    % Wim: invaliditeit aangetoond, zelfredzaamheid weerlegd.
+    ex:aanvraag-Wim-alle is ingediend door ex:Wim voor Proef-alle.
+    ex:aanvraag-Wim-alle heeft als peildatum 2026-12-01.
+    ex:aanvraag-Wim-een is ingediend door ex:Wim voor Proef-een.
+    ex:aanvraag-Wim-een heeft als peildatum 2026-12-01.
+    % Yara: beide weerlegd.
+    ex:aanvraag-Yara-alle is ingediend door ex:Yara voor Proef-alle.
+    ex:aanvraag-Yara-alle heeft als peildatum 2026-12-01.
+    ex:aanvraag-Yara-een is ingediend door ex:Yara voor Proef-een.
+    ex:aanvraag-Yara-een heeft als peildatum 2026-12-01.
+    % Zeno: invaliditeit aangetoond, zelfredzaamheid open.
+    ex:aanvraag-Zeno-alle is ingediend door ex:Zeno voor Proef-alle.
+    ex:aanvraag-Zeno-alle heeft als peildatum 2026-12-01.
+    ex:aanvraag-Zeno-een is ingediend door ex:Zeno voor Proef-een.
+    ex:aanvraag-Zeno-een heeft als peildatum 2026-12-01.
+    % Quinten: invaliditeit weerlegd, zelfredzaamheid open.
+    ex:aanvraag-Quinten-alle is ingediend door ex:Quinten voor Proef-alle.
+    ex:aanvraag-Quinten-alle heeft als peildatum 2026-12-01.
+    ex:aanvraag-Quinten-een is ingediend door ex:Quinten voor Proef-een.
+    ex:aanvraag-Quinten-een heeft als peildatum 2026-12-01.
+
+    uitkomst verwacht antwoorden [
+        "ex:aanvraag-Tom van ex:Tom onder Parkeerkaart-1999 heeft als uitkomst onvoldoende-bewijs",
+        "ex:aanvraag-Ula van ex:Ula onder Parkeerkaart-1999 heeft als uitkomst toegekend",
+        "ex:aanvraag-Jo van ex:Jo onder Parkeerkaart-1999 heeft als uitkomst onvoldoende-bewijs",
+        "ex:aanvraag-Vic-alle van ex:Vic onder Proef-alle heeft als uitkomst toegekend",
+        "ex:aanvraag-Vic-een van ex:Vic onder Proef-een heeft als uitkomst toegekend",
+        "ex:aanvraag-Wim-alle van ex:Wim onder Proef-alle heeft als uitkomst geweigerd",
+        "ex:aanvraag-Wim-een van ex:Wim onder Proef-een heeft als uitkomst toegekend",
+        "ex:aanvraag-Yara-alle van ex:Yara onder Proef-alle heeft als uitkomst geweigerd",
+        "ex:aanvraag-Yara-een van ex:Yara onder Proef-een heeft als uitkomst geweigerd",
+        "ex:aanvraag-Zeno-alle van ex:Zeno onder Proef-alle heeft als uitkomst onvoldoende-bewijs",
+        "ex:aanvraag-Zeno-een van ex:Zeno onder Proef-een heeft als uitkomst toegekend",
+        "ex:aanvraag-Quinten-alle van ex:Quinten onder Proef-alle heeft als uitkomst geweigerd",
+        "ex:aanvraag-Quinten-een van ex:Quinten onder Proef-een heeft als uitkomst onvoldoende-bewijs"].
+
+    % Bij Tom staat de tegenspraak in de status van de deelvoorwaarde.
+    parkeerkaart verwacht antwoorden [
+        "ex:aanvraag-Ula van ex:Ula komt in aanmerking voor de parkeerkaart"].
