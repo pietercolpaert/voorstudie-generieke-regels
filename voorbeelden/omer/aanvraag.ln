@@ -1,0 +1,6 @@
+scenario aanvragen-omer is:
+    % Dezelfde gegevens, twee peildata rond de inwerkingtreding van categorie i).
+    ex:aanvraag-Omer-oktober-14 is ingediend door ex:Omer voor Parkeerkaart-1999.
+    ex:aanvraag-Omer-oktober-14 heeft als peildatum 2026-10-14.
+    ex:aanvraag-Omer-oktober-15 is ingediend door ex:Omer voor Parkeerkaart-1999.
+    ex:aanvraag-Omer-oktober-15 heeft als peildatum 2026-10-15.

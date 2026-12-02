@@ -1,0 +1,14 @@
+@prefix ex:     <https://example.org/> .
+@prefix regels: <https://data.vlaanderen.be/ns/regels#> .
+
+# De Attestcontroleur bevestigt een bewijs, maar voor een drempel van 10 punten.
+# De regel vraagt 12: de toetsparameters komen niet overeen.
+_:bevestiging-attestcontroleur-1 regels:controleur ex:attestcontroleur .
+
+_:bevestiging-attestcontroleur-1 {
+    _:bevestiging-attestcontroleur-1 regels:bevestigt ex:zkp-Evi ;
+        regels:betrokkene ex:Evi ;
+        regels:aanvraag ex:aanvraag-Evi ;
+        regels:levert ex:dc-zelfredzaamheid ;
+        regels:toetsparameters ( 10 ) .
+}

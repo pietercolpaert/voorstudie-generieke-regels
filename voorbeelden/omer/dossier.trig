@@ -1,0 +1,12 @@
+@prefix ex:     <https://example.org/> .
+@prefix regels: <https://data.vlaanderen.be/ns/regels#> .
+
+# Twee bewijsstukken: de pensioendienst en de BelRAI Screener.
+_:magda-pensioendienst-1 regels:soort ex:vb-magda-pensioendienst .
+_:magda-belrai-1         regels:soort ex:vb-magda-belrai .
+
+_:magda-pensioendienst-1 { ex:Omer a ex:PersoonOpWettelijkePensioenleeftijd . }
+_:magda-belrai-1 {
+    ex:Omer ex:belraiAdlScore 3 ;
+            ex:belraiIadlVervoerHulpcode 5 .
+}

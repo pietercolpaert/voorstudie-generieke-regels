@@ -1,0 +1,678 @@
+<pre class=metadata>
+Title: OSLO Regels: beslissingsregels publiceren, uitvoeren en bewijzen
+Shortname: OSLO-RL
+Level: none
+Status: LS
+URL: https://www.pieter.pm/voorstudie-generieke-regels/
+Markup Shorthands: markdown yes
+Image Auto Size: false
+Boilerplate: conformance no
+Editor: Pieter Colpaert, IDLab – Universiteit Gent – imec
+Abstract: Deze specificatie beschrijft hoe een beslissende dienst een beslissingsregel publiceert, zodat iedereen kan nagaan hoe ze beslist.
+Abstract: Een regel wordt beschreven in RDF met een eigen vocabularium, uitgedrukt in een uitvoerbare regeltaal (Logisch Nederlands), en toegepast op een dossier waarin elk gegeven een vertrouwensbasis heeft.
+Abstract: Elke beslissing gaat vergezeld van een bewijs dat een derde kan controleren.
+</pre>
+
+<div class=note>
+Dit is een eerste ontwerp, geschreven tijdens een voorstudie. De voorbeelden komen uit de casus
+"Heeft een persoon een handicap?" (de parkeerkaart en de Europese Handicapkaart) en staan in de
+bestanden van deze repository; het vocabularium zelf is niet aan die casus gebonden.
+</div>
+
+
+# Inleiding # {#inleiding}
+
+Een overheid neemt dagelijks beslissingen volgens regels: komt iemand in aanmerking voor een
+voorziening, welk bedrag krijgt iemand, wordt een aanvraag aanvaard. Die regels zitten vandaag
+meestal verborgen in software. Deze specificatie maakt het mogelijk dat een
+<dfn export>beslissende dienst</dfn> haar regels publiceert, zodat burgers, andere diensten en
+controleurs kunnen nagaan *hoe* ze beslist, en *dat* een concrete beslissing uit die regel volgt.
+
+Een gepubliceerde regel bestaat uit drie lagen:
+
+1. Een **beschrijving in RDF** met het vocabularium `regels:` (namespace
+    `https://data.vlaanderen.be/ns/regels#`): de juridische basis, de geldigheid, de invoer, de
+    deelcondities, de vertrouwensbasis van elk gegeven en de uitvoer.
+2. Een **uitdrukking** in een uitvoerbare regeltaal, in een apart bestand. Deze specificatie
+    beschrijft [[#logisch-nederlands|Logisch Nederlands]] (LN), uitgevoerd met
+    [eyemind](https://github.com/eyereasoner/eyemind).
+3. Een **dossier** per aanvraag in TriG, waarin elk gegeven in een named graph staat die zegt
+    waar het vandaan komt.
+
+Wie de regel toepast op een dossier, krijgt een <dfn export>beslissing</dfn>, een uitleg in het
+Nederlands en een <dfn export>bewijs</dfn> dat een aparte controleur zonder de engine kan nagaan.
+
+## Ontwerpprincipes ## {#principes}
+
+: Eigen termen, later aligneren
+:: Het vocabularium gebruikt eigen termen en hergebruikt geen klassen of eigenschappen van
+    CCCEV of FnO-steps. De brug naar die vocabularia staat in een apart bestand met aligneringen
+    (<i>eventual interoperability</i>, zie [[#aligneringen]]).
+: De RDF beschrijft, de uitdrukking voert uit
+:: RDF zegt *wat* een regel nodig heeft en *waarop* ze steunt. De logica staat in een
+    uitvoerbaar bestand waarnaar de RDF verwijst. Eén regel kan meerdere uitdrukkingen hebben, in
+    verschillende regeltalen.
+: Vertrouwen is deel van de regel
+:: Voor elk gegeven zegt de regel welke soorten bewijsstukken ze aanvaardt. De uitvoering dwingt
+    dat af: een gegeven uit een niet-toegelaten bron telt niet mee.
+: Bewezen of berekend
+:: Een deelconditie kan berekend worden uit gegevens, of rechtstreeks bewezen worden met een
+    bevestigd bewijs (bijvoorbeeld een zero-knowledge-bewijs), zonder dat de onderliggende
+    gegevens gedeeld worden.
+: Elke beslissing is controleerbaar
+:: De uitvoer is een beslissing met een machinaal controleerbaar bewijs en een uitleg die per
+    stap de juridische basis kan noemen.
+: Geldigheid in de tijd
+:: Een regel en elke deelconditie hebben een eigen geldigheid, gekoppeld aan de rechtsakte die
+    ze invoert of opheft. De peildatum van een aanvraag bepaalt wat van kracht is.
+
+
+# Conformiteit # {#conformiteit}
+
+De sleutelwoorden **MOET**, **MOET NIET**, **ZOU MOETEN**, **ZOU NIET MOETEN** en **MAG** in
+deze specificatie hebben de betekenis van respectievelijk MUST, MUST NOT, SHOULD, SHOULD NOT en
+MAY in [[!RFC2119]]. Voorbeelden en noten zijn niet normatief.
+
+Deze specificatie onderscheidt de volgende rollen:
+
+: <dfn export>uitgever</dfn>
+:: De beslissende dienst die een regel beschrijft en publiceert ([[#regel-publiceren]]).
+: <dfn export>auteur</dfn>
+:: Wie de uitdrukking van een regel schrijft ([[#logisch-nederlands]]).
+: <dfn export>samensteller</dfn>
+:: Wie het dossier van een aanvraag samenstelt, meestal de beslissende dienst zelf na het
+    raadplegen van authentieke bronnen ([[#het-dossier]]).
+: <dfn export>controleur</dfn>
+:: Wie een bewijs van de aanvrager (bijvoorbeeld een verifieerbare verklaring) cryptografisch
+    nagaat en het resultaat als bevestiging aanlevert ([[#bevestigingen]]).
+: <dfn export>uitvoerder</dfn>
+:: De software die een uitdrukking op een dossier toepast en een beslissing met bewijs oplevert
+    ([[#beslissen]]).
+
+
+# Overzicht van het model # {#overzicht}
+
+<figure>
+  <img src="assets/regels-overzicht.svg" alt="UML-klassediagram van het regels-vocabularium: de regel met uitdrukking, invoer, deelcondities en uitvoer; de vertrouwensbases; en de beslissing met bewijs, bewijsstukken, bewijsreferenties en bevestigingen.">
+  <figcaption>Overzicht van het vocabularium. Het diagram wordt gebouwd uit <code>assets/regels-overzicht.puml</code> (PlantUML).</figcaption>
+</figure>
+
+Het volledige vocabularium staat in `terms.ttl`; [[#vocabularium]] vat het samen.
+
+
+# Een regel publiceren # {#regel-publiceren}
+
+## De regel ## {#de-regel}
+
+Een <dfn export>regel</dfn> is een `regels:Regel`. De [=uitgever=]:
+
+* **MOET** de regel een `regels:beslissendeDienst` geven: de organisatie die volgens de regel
+    beslist.
+* **MOET** een `regels:juridischeBasis` geven, bij voorkeur een ELI van de (geconsolideerde)
+    rechtsakte.
+* **MOET** `regels:geldigVanaf` geven: de eerste dag waarop de regel van kracht is, meestal de
+    inwerkingtreding van de rechtsakte (`regels:ingevoerdDoor`). Bij opheffing **MOET**
+    `regels:geldigTot` de laatste dag van geldigheid geven; de regel **MOET NIET** verwijderd
+    worden, zodat oudere beslissingen reproduceerbaar blijven.
+* **MOET** minstens één `regels:uitdrukking` geven (zie [[#uitdrukking]]).
+* **MOET** elke invoer, deelconditie en uitvoer beschrijven ([[#invoer]], [[#deelcondities]],
+    [[#uitvoer]]).
+
+<div class=example>
+De parkeerkaart (uit `voorbeeld.ttl`, ingekort):
+
+<pre highlight=turtle>
+ex:regel-parkeerkaart a regels:Regel ;
+    dct:title "Toekenning van de parkeerkaart voor personen met een handicap"@nl ;
+    regels:naamInUitdrukking "Parkeerkaart-1999" ;
+    regels:beslissendeDienst ex:fod-sociale-zekerheid ;
+    regels:juridischeBasis &lt;https://www.ejustice.just.fgov.be/eli/besluit/1999/05/07/1999022429/justel> ;
+    regels:geldigVanaf "2000-01-01"^^xsd:date ;
+    regels:ingevoerdDoor &lt;https://www.ejustice.just.fgov.be/eli/besluit/1999/05/07/1999022429/justel> ;
+    regels:uitdrukking [
+        a regels:Uitdrukking ;
+        regels:regeltaal regels:LogischNederlands ;
+        regels:bestand &lt;regels/parkeerkaart.ln>
+    ] ;
+    regels:invoer ex:invoer-invaliditeit , ... ;
+    regels:deelconditie ex:dc-invaliditeit , ... ;
+    regels:uitvoer ex:uitvoer-parkeerkaart .
+</pre>
+</div>
+
+Een regel **MAG** de beslissing van een andere regel als invoer gebruiken. De vertrouwensbasis
+van die invoer verwijst dan met `regels:levertBeslissingVan` naar die andere regel. Zo worden
+regels samengesteld zonder dat de ene regel de andere opnieuw uitrekent.
+
+## De uitdrukking ## {#uitdrukking}
+
+Een `regels:Uitdrukking` verwijst met `regels:bestand` naar een uitvoerbaar bestand en zegt met
+`regels:regeltaal` in welke taal het geschreven is (een begrip uit de codelijst
+`regels:Regeltaal`, bijvoorbeeld `regels:LogischNederlands` of `regels:RegelSpraak`).
+
+Elementen van de RDF-beschrijving verwijzen op twee manieren naar de uitdrukking:
+
+* met `regels:naamInUitdrukking`: de naam van de regeling, het sjabloon van een invoer, de naam
+    van een deelconditie of de vraag die de uitvoer oplevert;
+* met hun **IRI**: vertrouwensbases, controleurs, klassen en eigenschappen noemt de uitdrukking
+    rechtstreeks bij hun IRI.
+
+Elke `regels:naamInUitdrukking` en elke IRI die de RDF en de uitdrukking delen, **MOET** in de
+uitdrukking voorkomen. Een [=uitgever=] **ZOU MOETEN** dat automatisch nagaan.
+
+Issue: `regels:naamInUitdrukking` veronderstelt één uitdrukking. Wanneer een regel ook in
+RegelSpraak wordt uitgedrukt, verschillen de namen per taal. Een mogelijke oplossing is een naam
+per uitdrukking: `regels:naamInUitdrukking [ regels:uitdrukking … ; regels:naam "…" ]`.
+
+## Invoer ## {#invoer}
+
+Een `regels:Invoer` beschrijft gegevens die de regel nodig heeft.
+
+* Een invoer **MOET** een `regels:shape` hebben: een SHACL-shape over OSLO-klassen en
+    -eigenschappen die de gegevens beschrijft.
+* Een invoer **MOET** minstens één `regels:vertrouwensbasis` hebben: de soorten bewijsstukken
+    waarlangs de gegevens aanvaard worden.
+* Een ja/nee-gegeven **ZOU MOETEN** als klasse-lidmaatschap uitgedrukt worden
+    (`ex:An a ex:PersoonOpWettelijkePensioenleeftijd`) en niet als `xsd:boolean`, omdat
+    Logisch Nederlands booleans uit RDF niet omzet.
+
+<div class=example>
+<pre highlight=turtle>
+ex:invoer-invaliditeit a regels:Invoer ;
+    regels:naamInUitdrukking "*een persoon* heeft een blijvende invaliditeit van *een percentage* procent in *een bewijsstuk*" ;
+    regels:shape ex:InvaliditeitShape ;
+    regels:vertrouwensbasis ex:vb-magda-fod-handicap .
+
+ex:InvaliditeitShape a sh:NodeShape ;
+    sh:targetClass person:Person ;
+    sh:property [ sh:path ex:blijvendeInvaliditeit ; sh:datatype xsd:integer ;
+                  sh:minInclusive 0 ; sh:maxInclusive 100 ; sh:maxCount 1 ] .
+</pre>
+</div>
+
+## Deelcondities ## {#deelcondities}
+
+Een <dfn export>deelconditie</dfn> (`regels:Deelconditie`) is een afzonderlijk adresseerbare voorwaarde
+van een regel. Een deelconditie:
+
+* **MOET** een stabiele naam hebben (`regels:naamInUitdrukking`), die niet afhangt van het
+    nummer of de letter in de wettekst. Die verschuiven tussen versies van een rechtsakte.
+* **MOET** haar parameters als data geven met `regels:toetsparameters`: een geordende lijst,
+    bijvoorbeeld `( 80 )` voor een drempel of `( 3 5 )` voor twee drempels. Parameters
+    **MOETEN NIET** alleen in de naam of de tekst van de regel staan.
+* **MOET** een eigen `regels:juridischeBasis` hebben, tot op het artikel of punt. Waar het
+    Staatsblad of EUR-Lex geen ELI per punt uitgeeft, **ZOU** een blanco knoop
+    `[ a eli:LegalResourceSubdivision ; eli:is_part_of <ELI> ; eli:number "art. 1, 1°, a)" ]`
+    gebruikt **MOETEN** worden.
+* **MOET** een eigen `regels:geldigVanaf` hebben, met `regels:ingevoerdDoor` de rechtsakte die
+    ze invoerde (een wijzigingsbesluit kan een deelconditie aan een bestaand artikel toevoegen).
+* **MOET** minstens één route hebben: `regels:berekendUit` een invoer (met het
+    `regels:vertrouwenskader` waaronder die invoer moet binnenkomen), en/of
+    `regels:bewijsbaarDoor` een vertrouwensbasis waarmee de deelconditie rechtstreeks bewezen
+    kan worden.
+
+<div class=example>
+<pre highlight=turtle>
+ex:dc-invaliditeit a regels:Deelconditie ;
+    regels:naamInUitdrukking "invaliditeit-minstens" ;
+    regels:toetsparameters ( 80 ) ;
+    regels:juridischeBasis [ a eli:LegalResourceSubdivision ;
+        eli:is_part_of &lt;https://www.ejustice.just.fgov.be/eli/besluit/1999/05/07/1999022429/justel> ;
+        eli:number "art. 1, 1°, a)" ] ;
+    regels:geldigVanaf "2000-01-01"^^xsd:date ;
+    regels:ingevoerdDoor &lt;https://www.ejustice.just.fgov.be/eli/besluit/1999/05/07/1999022429/justel> ;
+    regels:berekendUit ex:invoer-invaliditeit ;
+    regels:vertrouwenskader "attest-handicap" ;
+    regels:bewijsbaarDoor ex:vb-vc-attest-handicap .
+</pre>
+</div>
+
+## Uitvoer ## {#uitvoer}
+
+Een `regels:Uitvoer` noemt met `regels:naamInUitdrukking` de vraag in de uitdrukking die de
+beslissing oplevert, en beschrijft met `regels:shape` de vorm van de `regels:Beslissing`.
+Die shape **ZOU MOETEN** minstens `regels:aanvraag`, `regels:peildatum`, `regels:uitkomst`
+en `regels:bewijs` vereisen.
+
+
+# Vertrouwen # {#vertrouwen}
+
+## Vertrouwensbases ## {#vertrouwensbases}
+
+Een <dfn export>vertrouwensbasis</dfn> (`regels:Vertrouwensbasis`) is een soort bewijsstuk dat een regel
+aanvaardt. Deze specificatie definieert twee subklassen:
+
+: `regels:Bronraadpleging`
+:: De beslissende dienst vraagt de gegevens zelf op bij een authentieke bron, via een dienst
+    (`regels:dienst`, bijvoorbeeld een MAGDA-dienst; `regels:authentiekeBron`).
+: `regels:VerifieerbareVerklaring`
+:: De aanvrager levert een verifieerbare verklaring aan, of een afgeleide presentatie ervan.
+    `regels:verklaringstype` en `regels:vertrouwdeUitgever` zeggen welke verklaringen aanvaard
+    worden; `regels:toegelatenControleur` zegt wie ze mag nagaan; `regels:onthulling` zegt hoeveel
+    de aanvrager moet tonen (volledig, selectief, of enkel een bewezen predicaat).
+
+## Twee routes per deelconditie ## {#routes}
+
+Een deelconditie kan langs twee routes aangetoond worden:
+
+1. **Berekend.** De uitdrukking rekent de deelconditie uit met gegevens uit het dossier. Een
+    gegeven telt alleen als het bewijsstuk waarin het staat *toegelaten* is onder het
+    vertrouwenskader van de deelconditie, en dat hangt af van de soort van het bewijsstuk.
+2. **Bevestigd.** De aanvrager dient een <dfn export>bewijsreferentie</dfn> in, bijvoorbeeld een
+    zero-knowledge-bewijs dat een drempel gehaald is zonder de score te tonen. Een toegelaten
+    [=controleur=] gaat het cryptografisch na, *buiten* de regel, en levert een
+    <dfn export>bevestiging</dfn>. Die telt alleen als ze dezelfde bewijsreferentie, persoon, aanvraag,
+    deelconditie en toetsparameters noemt.
+
+Dit patroon volgt het eyemind-voorbeeld
+[deelvoorwaarden-bewijs-ln](https://eyereasoner.github.io/eyemind/examples/deck/deelvoorwaarden-bewijs-ln).
+Zo blijven de cryptografische verificatie en de logische afleiding elk apart controleerbaar.
+
+
+# Het dossier # {#het-dossier}
+
+Een <dfn export>dossier</dfn> bevat de gegevens van één uitwisseling: één aanvraag, of een reeks
+testgevallen. Het is een TriG-bestand.
+
+## Bewijsstukken als named graphs ## {#named-graphs}
+
+* Elk <dfn export>bewijsstuk</dfn> (een antwoord van een authentieke bron, een bevestiging, een eigen
+    verklaring) **MOET** een eigen named graph zijn, met daarin alleen de gegevens die het
+    aanlevert.
+* De naam van die graaf **ZOU MOETEN** een blank node zijn. Dan gelden de triples alleen binnen
+    deze uitwisseling, en kan niemand er van buitenaf naar verwijzen.
+* Het label van die blank node **ZOU MOETEN** leesbaar zijn volgens het patroon
+    `_:<soort bewijsstuk>-<volgnummer>`, bijvoorbeeld `_:magda-fod-handicap-1` of
+    `_:bevestiging-attestcontroleur-1`. Het label **MOET NIET** persoonsgegevens bevatten: het
+    verschijnt in elke uitleg. Een uitvoerder **MOET NIET** betekenis aan het label hechten.
+* Een blank node geldt binnen één bestand. Een graaf en alles wat de standaardgraaf erover zegt,
+    **MOETEN** daarom in hetzelfde bestand staan.
+
+## De standaardgraaf ## {#standaardgraaf}
+
+De standaardgraaf bevat wat de [=samensteller=] over de bewijsstukken zegt:
+
+* `regels:soort`: de vertrouwensbasis waartoe een bewijsstuk behoort;
+* `regels:controleur`: welke controleur een bevestiging leverde.
+
+Deze uitspraken tellen **alleen** als ze in de standaardgraaf staan. Een uitspraak over de soort
+of de controleur die in een named graph staat, **MOET** genegeerd worden of het bewijsstuk
+ongeldig maken. Anders zou een bewijsstuk zichzelf kunnen toelaten (zie [[#veiligheid]]).
+
+<div class=example>
+Het dossier bij de aanvraag van An (`beslissingen/aanvraag-an.trig`):
+
+<pre highlight=turtle>
+@prefix ex:     &lt;https://example.org/> .
+@prefix regels: &lt;https://data.vlaanderen.be/ns/regels#> .
+
+_:magda-fod-handicap-1 regels:soort ex:vb-magda-fod-handicap .
+
+_:magda-fod-handicap-1 { ex:An ex:blijvendeInvaliditeit 85 . }
+</pre>
+</div>
+
+## Bevestigingen ## {#bevestigingen}
+
+Een bevestiging **MOET** een named graph zijn die zichzelf beschrijft: de graafnaam is ook het
+onderwerp van de beschrijving. Ze **MOET** `regels:bevestigt` (de bewijsreferentie),
+`regels:betrokkene`, `regels:aanvraag`, `regels:levert` (de deelconditie) en
+`regels:toetsparameters` geven. Welke controleur ze leverde, staat in de standaardgraaf.
+
+<div class=example>
+De bevestiging bij de aanvraag van Bart (`beslissingen/aanvraag-bart.trig`):
+
+<pre highlight=turtle>
+_:bevestiging-attestcontroleur-1 regels:controleur ex:attestcontroleur .
+
+_:bevestiging-attestcontroleur-1 {
+    _:bevestiging-attestcontroleur-1 regels:bevestigt ex:zkp-Bart-zelfredzaamheid ;
+        regels:betrokkene ex:Bart ;
+        regels:aanvraag ex:aanvraag-Bart ;
+        regels:levert ex:dc-zelfredzaamheid ;
+        regels:toetsparameters ( 12 ) .
+}
+</pre>
+</div>
+
+Aanvragen en bewijsreferenties **MOETEN** IRI's hebben, zodat een bevestiging ernaar kan
+verwijzen.
+
+## De aanvraag ## {#aanvraag}
+
+De aanvraag zelf (wie, voor welke regeling, op welke peildatum, welke bewijsreferenties) staat
+in de huidige uitvoering als LN-scenario naast het dossier (zie [[#ln-testen]]).
+
+Issue: De aanvraag kan ook in RDF, in de standaardgraaf van het dossier. Dan is het dossier
+volledig RDF.
+
+
+# Regels schrijven in Logisch Nederlands # {#logisch-nederlands}
+
+Deze sectie beschrijft hoe een [=auteur=] een regel in Logisch Nederlands schrijft zodat ze aan
+deze specificatie voldoet. De taal zelf is beschreven in de
+[LN-specificatie](https://eyereasoner.github.io/eyemind/LN-SPEC). Deze sectie vereist
+eyemind 0.9.45 of later.
+
+## Opbouw van het bestand ## {#ln-opbouw}
+
+Een regelbestand bevat, in deze volgorde:
+
+1. een commentaarblok met de juridische basis (ELI), de geldigheid per deelconditie en wat
+    vereenvoudigd of fictief is;
+2. `de sjablonen zijn:`;
+3. `de prefixen zijn:` en `de RDF-eigenschappen zijn:`: de koppeling met het dossier;
+4. `de kennisbank NAAM bevat:` met, in deze volgorde: de juridische bronnen, de geldigheid, de
+    deelcondities en hun toetsparameters, de tijdslogica, de regels voor de standaardgraaf, de
+    koppeltabel met deelcondities, de vertrouwenskaders, de deelcondities per route, de
+    beslissing en de feedback;
+5. de vragen die de uitvoer opleveren.
+
+Testgevallen staan in aparte bestanden (zie [[#ln-testen]]), zodat een echte beslissing alleen
+regel en dossier bevat.
+
+## Juridische basis per regel ## {#ln-herkomst}
+
+Elke LN-regel die een deelconditie of de beslissing afleidt, **ZOU** een herkomst **MOETEN**
+krijgen. De publicatieplaats van elke bron **ZOU** ook in het bestand **MOETEN** staan. Herkomst
+en publicatieplaats veranderen niets aan het bewijs.
+
+<pre>
+mb-1999-parkeerkaart-art-1 is gepubliceerd op "https://www.ejustice.just.fgov.be/eli/besluit/1999/05/07/1999022429/justel#Art.1".
+
+regel deelvoorwaarde-invaliditeit met herkomst mb-1999-parkeerkaart-art-1, vergelijk "art. 1, 1°, a)":
+...
+</pre>
+
+## Deelcondities en toetsparameters ## {#ln-deelcondities}
+
+De regeling noemt haar deelcondities met hun toetsparameters als feiten. Een
+deelconditievoorwaarde leest haar drempel uit die lijst, nooit uit een getal in de regel:
+
+<pre>
+Parkeerkaart-1999 vereist invaliditeit-minstens met toetsparameters [80].
+invaliditeit-minstens geldt onder Parkeerkaart-1999 vanaf 2000-01-01.
+</pre>
+
+Een koppeltabel verbindt de IRI van elke deelconditie uit de RDF-beschrijving met haar naam in
+de uitdrukking. Die tabel **MOET** overeenkomen met `regels:naamInUitdrukking`:
+
+<pre>
+ex:dc-invaliditeit is de deelvoorwaarde invaliditeit-minstens.
+</pre>
+
+## Geldigheid ## {#ln-geldigheid}
+
+De tijdslogica **MOET** op één plaats staan. Een deelconditie mag alleen aangetoond worden als
+zowel de regeling als de deelconditie van kracht is op de peildatum van de aanvraag. "Geldt tot
+en met" geeft de laatste dag; zonder einddatum blijft iets van kracht.
+
+<pre>
+een regeling is van kracht op een datum
+    als de regeling geldt vanaf een begin
+    en de datum valt op of na het begin
+    en het is niet zo dat
+        de regeling geldt tot en met een einde
+        en de datum valt na het einde.
+
+een aanvraag van een persoon onder een regeling moet een voorwaarde aantonen met toetsparameters een parameters
+    als de aanvraag is ingediend door de persoon voor de regeling
+    en de aanvraag heeft als peildatum een peildatum
+    en de regeling is van kracht op de peildatum
+    en de regeling vereist de voorwaarde met toetsparameters de parameters
+    en de voorwaarde is onder de regeling van kracht op de peildatum.
+</pre>
+
+## Invoer lezen uit het dossier ## {#ln-invoer}
+
+Een sjabloon met **drie** plaatsen leest alleen uit named graphs en zet de graafnaam op de
+laatste plaats. Een sjabloon met **twee** plaatsen leest uit alle grafen, de standaardgraaf
+inbegrepen.
+
+* Invoer met een vertrouwensbasis **MOET** gelezen worden met een sjabloon dat het bewijsstuk
+    als laatste plaats heeft. Een sjabloon met twee plaatsen voor zo'n eigenschap
+    **MOET NIET** gebruikt worden in een deelconditie: het omzeilt de vertrouwenscontrole.
+* Gebruikt een deelconditie meerdere invoeren, dan **MOET** elk bewijsstuk een eigen variabele
+    krijgen ("een eerste bewijsstuk", "een tweede bewijsstuk"). In LN verwijst dezelfde
+    woordgroep binnen een regel naar dezelfde variabele.
+
+<pre>
+de RDF-eigenschappen zijn:
+    *een persoon* heeft een blijvende invaliditeit van *een percentage* procent in *een bewijsstuk* is ex:blijvendeInvaliditeit.
+</pre>
+
+## Vertrouwenskaders ## {#ln-kaders}
+
+De soort van een bewijsstuk telt alleen als ze in de standaardgraaf staat. Dat wordt uitgedrukt
+als: de uitspraak geldt over alle grafen, maar staat in geen enkele named graph.
+
+<pre>
+een bewijsstuk heeft volgens het dossier de soort een soort
+    als het bewijsstuk is van de soort de soort
+    en het is niet zo dat het bewijsstuk is van de soort de soort in een graaf.
+
+een bewijsstuk is toegelaten onder attest-handicap
+    als het bewijsstuk heeft volgens het dossier de soort ex:vb-magda-fod-handicap.
+</pre>
+
+Een berekende deelconditie gebruikt dan het kader:
+
+<pre>
+regel deelvoorwaarde-invaliditeit met herkomst mb-1999-parkeerkaart-art-1, vergelijk "art. 1, 1°, a)":
+een aanvraag van een persoon onder een regeling toont invaliditeit-minstens aan via attestgegevens
+    als de aanvraag van de persoon onder de regeling moet invaliditeit-minstens aantonen met toetsparameters &bs[;G]
+    en de persoon heeft een blijvende invaliditeit van een percentage procent in een bewijsstuk
+    en het bewijsstuk is toegelaten onder attest-handicap
+    en het percentage is groter dan of gelijk aan G.
+</pre>
+
+## De bevestigingsroute ## {#ln-bevestiging}
+
+Eén regel dekt de bevestigingsroute voor alle deelcondities. Hij vergelijkt elk onderdeel van de
+bevestiging met de aanvraag, en zet de RDF-lijst met toetsparameters om naar een LN-lijst (RDF
+lijsten komen in LN binnen als `rdf:first`/`rdf:rest`-cellen):
+
+<pre>
+rdf:nil stelt in een graaf de lijst [] voor.
+
+een cel stelt in een graaf de lijst L voor
+    als de cel heeft als eerste een waarde in de graaf
+    en de cel heeft als rest een volgende cel in de graaf
+    en de volgende cel stelt in de graaf de lijst R voor
+    en L heeft de waarde als eerste element en R als rest.
+
+een aanvraag van een persoon onder een regeling toont een voorwaarde aan via een bewijs
+    als de aanvraag van de persoon onder de regeling moet de voorwaarde aantonen met toetsparameters een parameters
+    en de aanvraag dient het bewijs in
+    en een bevestiging bevestigt het bewijs in de bevestiging
+    en de bevestiging heeft volgens het dossier als controleur een controleur
+    en de controleur is onder de regeling toegelaten voor de voorwaarde
+    en de bevestiging betreft de persoon de persoon in de bevestiging
+    en de bevestiging betreft de aanvraag de aanvraag in de bevestiging
+    en de bevestiging levert een deelconditie in de bevestiging
+    en de deelconditie is de deelvoorwaarde de voorwaarde
+    en de bevestiging heeft toetsparameters een rdf-lijst in de bevestiging
+    en de rdf-lijst stelt in de bevestiging de lijst de parameters voor.
+</pre>
+
+## Beslissing en feedback ## {#ln-beslissing}
+
+De beslissing volgt uit de deelcondities. Daarnaast **ZOU** een regel een vraag **MOETEN**
+hebben die bij een weigering zegt welke deelcondities die op de peildatum van kracht waren, niet
+aangetoond zijn. Elke vraag die de uitvoer oplevert, **MOET** de naam dragen die
+`regels:Uitvoer` noemt.
+
+<pre>
+een aanvraag van een persoon komt in aanmerking voor de parkeerkaart
+    als de aanvraag van de persoon onder Parkeerkaart-1999 toont een voorwaarde aan via een onderbouwing.
+
+vraag parkeerkaart is:
+    welke aanvraag van welke persoon komt in aanmerking voor de parkeerkaart.
+
+vraag ontbrekend is:
+    welke aanvraag van welke persoon onder welke regeling mist onderbouwing voor welke voorwaarde.
+</pre>
+
+## Rekenen ## {#ln-rekenen}
+
+Vanaf eyemind 0.9.45 rekent Logisch Nederlands met getallen met een komma en met `xsd:decimal`
+exact decimaal; `round` rondt een halve stap van nul weg af. Een regel die anders moet afronden,
+**MOET** dat uitdrukkelijk zeggen, bijvoorbeeld `round(X, 2, half_even)`. Bedragen **ZOUDEN**
+in één eenheid **MOETEN** staan; de eenheid **ZOU** in de SHACL-shape van de invoer genoemd
+**MOETEN** worden.
+
+## Testgevallen ## {#ln-testen}
+
+Elke regel **MOET** testgevallen hebben als LN-scenario's met verwachte antwoorden
+(`NAAM verwacht antwoorden [...]`), samen met een testdossier in TriG. De testgevallen
+**ZOUDEN** minstens deze gevallen **MOETEN** dekken:
+
+* elke deelconditie, ook precies op de drempel;
+* een gegeven uit een niet-toegelaten soort bewijsstuk, en uit een bewijsstuk zonder soort;
+* een bewijsstuk dat zichzelf een soort geeft, en een bevestiging die zichzelf een controleur
+    geeft;
+* een bevestiging voor een andere aanvraag, een andere persoon, andere toetsparameters, en van
+    een niet-toegelaten controleur;
+* de dag vóór en de dag van elke inwerkingtreding, en (eventueel hypothetisch) van een
+    opheffing.
+
+<pre>
+eyemind regels/parkeerkaart.ln regels/parkeerkaart.test.ln regels/parkeerkaart.test.trig
+</pre>
+
+Een testrun slaagt als er geen regel `% afwijking:` in de uitvoer staat.
+
+
+# Een beslissing nemen en bewijzen # {#beslissen}
+
+Een [=uitvoerder=] neemt een beslissing door de uitdrukking toe te passen op het dossier en de
+aanvraag:
+
+<pre>
+eyemind           regels/parkeerkaart.ln beslissingen/aanvraag-an.ln beslissingen/aanvraag-an.trig
+eyemind --explain regels/parkeerkaart.ln beslissingen/aanvraag-an.ln beslissingen/aanvraag-an.trig
+eyemind --proof   regels/parkeerkaart.ln beslissingen/aanvraag-an.ln beslissingen/aanvraag-an.trig > aanvraag-an.proof.js
+</pre>
+
+Een derde controleert het bewijs met dezelfde invoer:
+
+<pre>
+eyemind --check-proof aanvraag-an.proof.js regels/parkeerkaart.ln beslissingen/aanvraag-an.ln beslissingen/aanvraag-an.trig
+</pre>
+
+Het controlerapport eindigt met `verdict('checked')` als het bewijs klopt. Het bewijs zegt dat
+de beslissing volgt uit de uitdrukking en het dossier. Of de uitdrukking de wet correct
+weergeeft, zegt het niet.
+
+De beslissing wordt in RDF beschreven als `regels:Beslissing`:
+
+* `regels:volgensRegel`, `regels:aanvraag`, `regels:betrokkene`, `regels:uitkomst`;
+* `regels:peildatum`: de datum waarop de regel toegepast werd; die bepaalt wat van kracht was.
+    `regels:beslistOp` is het tijdstip van de beslissing;
+* `regels:bewijs` met `regels:bewijsformaat` (bijvoorbeeld `regels:EyemindBewijs`) en
+    `regels:bestand`;
+* `regels:steuntOp` per gebruikt bewijsstuk, met `regels:soort` en `regels:aanvaardVolgens`.
+
+Wordt de beslissing in dezelfde uitwisseling gepubliceerd als het dossier, dan verwijst
+`regels:steuntOp` naar de blank node van het bewijsstuk. Daarbuiten kan dat niet.
+
+
+# Andere regeltalen # {#andere-talen}
+
+Een regel **MAG** meerdere uitdrukkingen hebben, in verschillende regeltalen. Elke uitdrukking
+**MOET** dezelfde beslissing opleveren voor dezelfde aanvraag. `regels/parkeerkaart.rgs` is een
+eerste versie van de parkeerkaart in RegelSpraak.
+
+Issue: De RegelSpraak-versie is nog niet uitgevoerd. RegelSpraak kent geldigheid per regel en
+eenheden, maar geen bron per gegeven en geen bevestigingsroute. De vertrouwenscontrole moet dan
+buiten de regel gebeuren. De normatieve RegelSpraak-specificatie is © Belastingdienst, "alle
+rechten voorbehouden".
+
+
+# Aligneringen # {#aligneringen}
+
+`alignments.ttl` legt `rdfs:subClassOf`- en `rdfs:subPropertyOf`-relaties naar:
+
+* **CCCEV 2.2.0**: `regels:Regel` ⊑ `cccev:Requirement`, `regels:Deelconditie` ⊑
+    `cccev:Criterion`, `regels:Invoer` ⊑ `cccev:InformationRequirement`,
+    `regels:Vertrouwensbasis` ⊑ `cccev:EvidenceType`, `regels:Bewijsstuk` ⊑ `cccev:Evidence`;
+* **FnO-steps**: een regel is een `fno-steps:Step` die de invoer als toestand vereist en de
+    uitvoer als toestand oplevert, zodat een latere proceslaag regels als stappen kan inplannen;
+* **PROV-O** en **Dublin Core** voor de herkomst van een beslissing.
+
+Een informatieve mapping naar IBM ODM staat als commentaar in hetzelfde bestand. Wie
+`alignments.ttl` niet laadt, verliest niets aan de eigen betekenis van het vocabularium.
+
+
+# Beveiligingsoverwegingen # {#veiligheid}
+
+: Zelfverklaarde soort of controleur
+:: Een bewijsstuk dat in zijn eigen graaf zegt dat het een MAGDA-antwoord is, of een bevestiging
+    die zelf haar controleur noemt, mag niets toelaten. Daarom tellen `regels:soort` en
+    `regels:controleur` alleen uit de standaardgraaf ([[#standaardgraaf]]). De testgevallen Zoe
+    en Xan bewaken dit.
+: Sjablonen met twee plaatsen
+:: Een LN-sjabloon met twee plaatsen leest ook uit named graphs. Gebruikt voor invoer met een
+    vertrouwensbasis, omzeilt het de vertrouwenscontrole ([[#ln-invoer]]).
+: De standaardgraaf is het vertrouwde kanaal
+:: Wat de standaardgraaf zegt, wordt niet nagegaan. De [=samensteller=] **MOET** daarom een
+    partij zijn die de regel vertrouwt, meestal de beslissende dienst zelf, en **MOET** het
+    dossier opbouwen uit wat ze zelf raadpleegde en uit bevestigingen van toegelaten controleurs.
+: Cryptografie buiten de regel
+:: De uitdrukking voert geen cryptografische verificatie uit. Een bevestiging is zo betrouwbaar
+    als de controleur die ze levert.
+: Hergebruik van bewijzen
+:: Een bevestiging is gebonden aan één aanvraag, persoon, deelconditie en lijst toetsparameters,
+    zodat ze niet hergebruikt kan worden voor een andere aanvraag, persoon of drempel.
+
+
+# Privacyoverwegingen # {#privacy}
+
+* Labels van blank nodes verschijnen in uitleg en bewijs, en **MOETEN NIET** persoonsgegevens
+    bevatten.
+* Wie een bewijs controleert, heeft het dossier nodig, en dat bevat persoonsgegevens. Een
+    [=uitgever=] **ZOU MOETEN** bepalen wie een bewijs mag controleren.
+* De bevestigingsroute laat een aanvrager een deelconditie aantonen zonder de onderliggende
+    gegevens te delen (dataminimalisatie). Een regel **ZOU** die route **MOETEN** aanbieden waar
+    een geschikte verifieerbare verklaring bestaat.
+
+
+# Samenvatting van het vocabularium # {#vocabularium}
+
+<table class=data>
+<thead><tr><th>Term<th>Soort<th>Betekenis</thead>
+<tbody>
+<tr><td>`regels:Regel`<td>klasse<td>Een gepubliceerde beslissingsregel.
+<tr><td>`regels:Uitdrukking`<td>klasse<td>Uitvoerbare formulering in een regeltaal, in een apart bestand.
+<tr><td>`regels:Invoer`<td>klasse<td>Gegevens die de regel nodig heeft, met SHACL-shape en vertrouwensbasis.
+<tr><td>`regels:Deelconditie`<td>klasse<td>Adresseerbare voorwaarde, berekend of bewezen.
+<tr><td>`regels:Uitvoer`<td>klasse<td>Beschrijving van de beslissing.
+<tr><td>`regels:Vertrouwensbasis`<td>klasse<td>Soort bewijsstuk dat aanvaard wordt.
+<tr><td>`regels:Bronraadpleging`<td>klasse<td>Gegevens opgevraagd bij een authentieke bron.
+<tr><td>`regels:VerifieerbareVerklaring`<td>klasse<td>Gegevens aangeleverd als verifieerbare verklaring.
+<tr><td>`regels:Beslissing`<td>klasse<td>Uitkomst van een regel voor een aanvraag, met bewijs.
+<tr><td>`regels:Bewijs`<td>klasse<td>Machinaal controleerbaar bewijs van een beslissing.
+<tr><td>`regels:Bewijsstuk`<td>klasse<td>Concreet stuk dat bij een beslissing gebruikt werd; in een dossier een named graph.
+<tr><td>`regels:Bewijsreferentie`<td>klasse<td>Bewijs dat de aanvrager indient; telt pas na bevestiging.
+<tr><td>`regels:Bevestiging`<td>klasse<td>Resultaat van een toegelaten controleur.
+<tr><td>`regels:beslissendeDienst`, `regels:juridischeBasis`, `regels:geldigVanaf`, `regels:geldigTot`, `regels:ingevoerdDoor`, `regels:opgehevenDoor`<td>eigenschappen<td>Wie beslist, op welke basis en wanneer.
+<tr><td>`regels:uitdrukking`, `regels:regeltaal`, `regels:bestand`, `regels:naamInUitdrukking`<td>eigenschappen<td>Koppeling met de uitvoerbare uitdrukking.
+<tr><td>`regels:invoer`, `regels:deelconditie`, `regels:uitvoer`, `regels:shape`<td>eigenschappen<td>Structuur van de regel.
+<tr><td>`regels:toetsparameters`, `regels:berekendUit`, `regels:bewijsbaarDoor`, `regels:vertrouwenskader`, `regels:vertrouwensbasis`<td>eigenschappen<td>Hoe een deelconditie aangetoond wordt.
+<tr><td>`regels:dienst`, `regels:authentiekeBron`, `regels:verklaringstype`, `regels:vertrouwdeUitgever`, `regels:toegelatenControleur`, `regels:onthulling`, `regels:levertBeslissingVan`<td>eigenschappen<td>Beschrijving van een vertrouwensbasis.
+<tr><td>`regels:volgensRegel`, `regels:aanvraag`, `regels:betrokkene`, `regels:uitkomst`, `regels:peildatum`, `regels:beslistOp`, `regels:bewijs`, `regels:bewijsformaat`, `regels:steuntOp`<td>eigenschappen<td>Beschrijving van een beslissing.
+<tr><td>`regels:soort`, `regels:aanvaardVolgens`, `regels:levert`, `regels:bevestigt`, `regels:controleur`<td>eigenschappen<td>Bewijsstukken en bevestigingen.
+<tr><td>`regels:Regeltaal`, `regels:Onthulling`, `regels:Bewijsformaat`<td>codelijsten<td>Regeltalen, onthullingswijzen en bewijsformaten.
+</tbody>
+</table>
+
+
+# Open punten # {#open-punten}
+
+* Een naam per uitdrukking, wanneer een regel in meerdere regeltalen bestaat ([[#uitdrukking]]).
+* De aanvraag in RDF in plaats van als LN-scenario ([[#aanvraag]]).
+* De logica voor standaardgraaf, RDF-lijsten en bevestigingen in een gedeeld LN-bestand, in
+    plaats van in elke regel.
+* Een structurele vertaling van `regels:vertrouwensbasis` naar
+    `cccev:hasEvidenceTypeList`/`cccev:specifiesEvidenceType`.
+* OSLO-termen voor de domeineigenschappen in de voorbeelden, die nu onder `ex:` staan.

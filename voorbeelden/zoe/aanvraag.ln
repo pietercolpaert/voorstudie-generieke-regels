@@ -1,0 +1,3 @@
+scenario aanvraag-zoe is:
+    ex:aanvraag-Zoe is ingediend door ex:Zoe voor Parkeerkaart-1999.
+    ex:aanvraag-Zoe heeft als peildatum 2026-12-01.

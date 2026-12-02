@@ -43,7 +43,28 @@ Bij een weigering zegt de vraag `ontbrekend` welke deelcondities niet aangetoond
 | [voorbeeld.ttl](voorbeeld.ttl) | Casus "Heeft een persoon een handicap?": parkeerkaart, Europese Handicapkaart, twee beslissingen |
 | [regels/](regels/) | Uitvoerbare regels (`*.ln`) en testgevallen (`*.test.ln`) |
 | [beslissingen/](beslissingen/) | Dossier, bewijs en uitleg van twee voorbeeldbeslissingen |
-| `spec.bs` | Specificatie (Bikeshed), nog leeg |
+| [spec.bs](spec.bs) | Specificatie (Bikeshed): hoe alles werkt en hoe regels geschreven worden |
+| [assets/regels-overzicht.puml](assets/regels-overzicht.puml) | UML-klassediagram van het vocabularium (PlantUML) |
+| [playground/](playground/) | Playground die stap voor stap door de voorbeelden leidt; eyemind draait in de browser |
+| [voorbeelden/](voorbeelden/) | Voorbeelden van de playground ([voorbeelden.json](voorbeelden/voorbeelden.json)), met verwachte uitkomst |
+| [scripts/](scripts/) | `test-regels.js` (npm test) en `build-playground.js` (npm run build) |
+| [.github/workflows/](.github/workflows/) | Bouwt diagram, specificatie en playground, en publiceert ze op GitHub Pages |
+
+## Site: specificatie en playground
+
+Gepubliceerd op <https://www.pieter.pm/voorstudie-generieke-regels/> (specificatie) en <https://www.pieter.pm/voorstudie-generieke-regels/playground/> (playground).
+
+Bij elke push naar `main` bouwt [pages.yml](.github/workflows/pages.yml) het diagram (PlantUML), de specificatie (Bikeshed, als `index.html`) en de playground (`/playground/`), test alle regels en publiceert alles op GitHub Pages. [check-pr.yml](.github/workflows/check-pr.yml) doet hetzelfde voor een pull request, zonder te publiceren.
+
+Lokaal:
+
+```sh
+npm ci
+npm test                      # testgevallen, voorbeelden en bewijzen
+java -jar plantuml.jar -tsvg assets/*.puml
+bikeshed spec spec.bs _site/index.html
+npm start                     # bouwt de playground en opent ze
+```
 
 ## Uitvoeren
 

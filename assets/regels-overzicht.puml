@@ -1,0 +1,120 @@
+@startuml regels-overzicht
+!pragma layout smetana
+
+skinparam backgroundColor transparent
+skinparam classAttributeIconSize 0
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundCorner 6
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #3B6790
+  ArrowColor #3B6790
+  FontColor #313231
+  StereotypeFontColor #8A8F99
+}
+skinparam package {
+  BorderColor #D6DEEA
+  FontColor #52606F
+}
+
+package "De regel" {
+  class "regels:Regel" as Regel {
+    regels:beslissendeDienst
+    regels:juridischeBasis : ELI
+    regels:geldigVanaf : xsd:date
+    regels:geldigTot : xsd:date [0..1]
+    regels:ingevoerdDoor / opgehevenDoor : ELI
+    regels:naamInUitdrukking
+  }
+  class "regels:Uitdrukking" as Uitdrukking {
+    regels:regeltaal : regels:Regeltaal
+    regels:bestand : IRI
+  }
+  class "regels:Invoer" as Invoer {
+    regels:naamInUitdrukking
+  }
+  class "regels:Deelconditie" as Deelconditie {
+    regels:naamInUitdrukking
+    regels:toetsparameters : rdf:List
+    regels:juridischeBasis : ELI
+    regels:geldigVanaf / geldigTot : xsd:date
+    regels:ingevoerdDoor : ELI
+    regels:vertrouwenskader
+  }
+  class "regels:Uitvoer" as Uitvoer {
+    regels:naamInUitdrukking
+  }
+  class "sh:NodeShape" as Shape <<extern>>
+}
+
+package "Vertrouwen" {
+  class "regels:Vertrouwensbasis" as Vertrouwensbasis {
+    regels:levertBeslissingVan : regels:Regel [0..1]
+  }
+  class "regels:Bronraadpleging" as Bronraadpleging {
+    regels:dienst
+    regels:authentiekeBron
+  }
+  class "regels:VerifieerbareVerklaring" as VerifieerbareVerklaring {
+    regels:verklaringstype
+    regels:vertrouwdeUitgever
+    regels:toegelatenControleur
+    regels:onthulling : regels:Onthulling
+  }
+}
+
+package "De beslissing" {
+  class "regels:Beslissing" as Beslissing {
+    regels:aanvraag
+    regels:betrokkene
+    regels:peildatum : xsd:date
+    regels:beslistOp : xsd:dateTime
+    regels:uitkomst
+  }
+  class "regels:Bewijs" as Bewijs {
+    regels:bewijsformaat : regels:Bewijsformaat
+    regels:bestand : IRI
+  }
+  class "regels:Bewijsstuk" as Bewijsstuk {
+    regels:soort : regels:Vertrouwensbasis
+    regels:aanvaardVolgens : regels:Vertrouwensbasis
+  }
+  class "regels:Bewijsreferentie" as Bewijsreferentie
+  class "regels:Bevestiging" as Bevestiging {
+    regels:controleur
+    regels:betrokkene
+    regels:aanvraag
+    regels:toetsparameters : rdf:List
+  }
+}
+
+Regel --> "1..*" Uitdrukking : regels:uitdrukking
+Regel --> "*" Invoer : regels:invoer
+Regel --> "*" Deelconditie : regels:deelconditie
+Regel --> "1" Uitvoer : regels:uitvoer
+Invoer --> "1" Shape : regels:shape
+Uitvoer --> "1" Shape : regels:shape
+Invoer --> "1..*" Vertrouwensbasis : regels:vertrouwensbasis
+Deelconditie --> "*" Invoer : regels:berekendUit
+Deelconditie --> "*" Vertrouwensbasis : regels:bewijsbaarDoor
+
+Vertrouwensbasis <|-- Bronraadpleging
+Vertrouwensbasis <|-- VerifieerbareVerklaring
+
+Beslissing --> "1" Regel : regels:volgensRegel
+Beslissing --> "1..*" Bewijs : regels:bewijs
+Beslissing --> "*" Bewijsstuk : regels:steuntOp
+Bewijsstuk --> Invoer : regels:levert
+Bewijsstuk <|-- Bewijsreferentie
+Bewijsstuk <|-- Bevestiging
+Bevestiging --> "1" Bewijsreferentie : regels:bevestigt
+Bevestiging --> "1" Deelconditie : regels:levert
+
+note bottom of Bewijsstuk
+  In een dossier (TriG) is elk bewijsstuk een named graph,
+  bij voorkeur een blank node (_:magda-antwoord-1).
+  regels:soort en regels:controleur tellen alleen
+  uit de standaardgraaf.
+end note
+@enduml

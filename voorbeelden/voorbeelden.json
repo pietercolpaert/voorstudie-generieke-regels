@@ -1,0 +1,110 @@
+{
+  "toelichting": "De voorbeelden van de playground, in volgorde van de rondleiding. Elk voorbeeld past een regel toe op een aanvraag en een dossier. 'verwacht' zijn de antwoorden op de beslissingsvraag; npm test controleert ze.",
+  "voorbeelden": [
+    {
+      "id": "an",
+      "titel": "An: berekend uit een MAGDA-antwoord",
+      "samenvatting": "Het eenvoudigste geval: de dienst raadpleegt een authentieke bron, en de regel rekent de drempel uit.",
+      "regel": "regels/parkeerkaart.ln",
+      "aanvraag": "beslissingen/aanvraag-an.ln",
+      "dossier": "beslissingen/aanvraag-an.trig",
+      "vraag": "parkeerkaart",
+      "verwacht": ["ex:aanvraag-An van ex:An komt in aanmerking voor de parkeerkaart"],
+      "stappen": {
+        "dossier": "Het dossier bevat één bewijsstuk: een named graph met een blank node als naam, `_:magda-fod-handicap-1`. Daarin staat het percentage van An. De standaardgraaf zegt van welke soort dat bewijsstuk is: een MAGDA-antwoord van de FOD (`ex:vb-magda-fod-handicap`).",
+        "aanvraag": "An vraagt de parkeerkaart aan op peildatum 1 december 2026. De peildatum bepaalt welke categorieën van het ministerieel besluit van kracht zijn.",
+        "beslissing": "85 % is minstens de drempel van 80 % (categorie a), en het bewijsstuk is toegelaten onder het kader `attest-handicap`. An komt in aanmerking. Lees in de uitleg hoe elke stap verantwoord wordt, tot de soort van het bewijsstuk."
+      }
+    },
+    {
+      "id": "bart",
+      "titel": "Bart: een bevestigd zero-knowledge-bewijs",
+      "samenvatting": "Bart deelt zijn score niet. Hij toont met een zero-knowledge-bewijs aan dat hij de drempel haalt; een toegelaten controleur bevestigt dat.",
+      "regel": "regels/parkeerkaart.ln",
+      "aanvraag": "beslissingen/aanvraag-bart.ln",
+      "dossier": "beslissingen/aanvraag-bart.trig",
+      "vraag": "parkeerkaart",
+      "verwacht": ["ex:aanvraag-Bart van ex:Bart komt in aanmerking voor de parkeerkaart"],
+      "stappen": {
+        "dossier": "Er staat geen score in het dossier. Wel een bevestiging: een named graph die zichzelf beschrijft. Ze noemt het bewijs, de persoon, de aanvraag, de deelconditie (`ex:dc-zelfredzaamheid`) en de toetsparameters `( 12 )`. Welke controleur ze leverde, zegt de standaardgraaf.",
+        "aanvraag": "Bart dient de bewijsreferentie `ex:zkp-Bart-zelfredzaamheid` in. De controleur heeft het bewijs cryptografisch nagegaan, buiten de regel.",
+        "beslissing": "Elk onderdeel van de bevestiging komt overeen met de aanvraag, en de Attestcontroleur is toegelaten voor deze deelconditie. Bart komt in aanmerking, zonder dat zijn score ergens staat. Verander in het dossier de toetsparameters naar `( 10 )` of de aanvraag naar een andere: de bevestiging telt dan niet meer."
+      }
+    },
+    {
+      "id": "dirk",
+      "titel": "Dirk: een eigen verklaring telt niet",
+      "samenvatting": "Dirk geeft zelf een hoog percentage op. De regel laat alleen gegevens toe uit bewijsstukken van een aanvaarde soort.",
+      "regel": "regels/parkeerkaart.ln",
+      "aanvraag": "voorbeelden/dirk/aanvraag.ln",
+      "dossier": "voorbeelden/dirk/dossier.trig",
+      "vraag": "parkeerkaart",
+      "verwacht": [],
+      "stappen": {
+        "dossier": "Het bewijsstuk is van de soort `ex:vb-eigen-verklaring`. Geen enkel vertrouwenskader van de regel laat die soort toe.",
+        "aanvraag": "Een gewone aanvraag op 1 december 2026.",
+        "beslissing": "Geen toekenning. De vraag `ontbrekend` zegt welke deelcondities die op de peildatum van kracht waren, niet aangetoond zijn. Probeer: zet de soort in het dossier op `ex:vb-magda-fod-handicap`, en Dirk komt wel in aanmerking."
+      }
+    },
+    {
+      "id": "zoe",
+      "titel": "Zoe: een bewijsstuk kan zichzelf geen soort geven",
+      "samenvatting": "Het bewijsstuk van Zoe zegt in zijn eigen graaf dat het een MAGDA-antwoord is. Dat telt niet: wat het dossier over een bewijsstuk zegt, komt alleen uit de standaardgraaf.",
+      "regel": "regels/parkeerkaart.ln",
+      "aanvraag": "voorbeelden/zoe/aanvraag.ln",
+      "dossier": "voorbeelden/zoe/dossier.trig",
+      "vraag": "parkeerkaart",
+      "verwacht": [],
+      "stappen": {
+        "dossier": "De soort staat *binnen* de graaf van het bewijsstuk, niet in de standaardgraaf. Een bewijsstuk zou zich anders zelf kunnen toelaten.",
+        "aanvraag": "Een gewone aanvraag op 1 december 2026.",
+        "beslissing": "Geen toekenning, hoewel 99 % ruim boven de drempel ligt. Verplaats de regel met `regels:soort` naar de standaardgraaf (buiten de accolades) en kijk wat er verandert."
+      }
+    },
+    {
+      "id": "evi",
+      "titel": "Evi: een bevestiging voor een andere drempel",
+      "samenvatting": "Een bevestiging is gebonden aan de toetsparameters. Een bewijs dat 10 punten aantoont, telt niet waar de regel 12 vraagt.",
+      "regel": "regels/parkeerkaart.ln",
+      "aanvraag": "voorbeelden/evi/aanvraag.ln",
+      "dossier": "voorbeelden/evi/dossier.trig",
+      "vraag": "parkeerkaart",
+      "verwacht": [],
+      "stappen": {
+        "dossier": "De bevestiging noemt de toetsparameters `( 10 )`. De regel vereist voor zelfredzaamheid `[12]`.",
+        "aanvraag": "Evi dient de bewijsreferentie `ex:zkp-Evi` in.",
+        "beslissing": "Geen toekenning. Zet de toetsparameters in het dossier op `( 12 )` en Evi komt wel in aanmerking: de regel vertrouwt de controleur, maar alleen voor wat de regel vraagt."
+      }
+    },
+    {
+      "id": "omer",
+      "titel": "Omer: de peildatum bepaalt wat van kracht is",
+      "samenvatting": "Categorie i) (BelRAI na de pensioenleeftijd) geldt sinds 15 oktober 2026. Dezelfde gegevens geven een andere beslissing op 14 en op 15 oktober.",
+      "regel": "regels/parkeerkaart.ln",
+      "aanvraag": "voorbeelden/omer/aanvraag.ln",
+      "dossier": "voorbeelden/omer/dossier.trig",
+      "vraag": "parkeerkaart",
+      "verwacht": ["ex:aanvraag-Omer-oktober-15 van ex:Omer komt in aanmerking voor de parkeerkaart"],
+      "stappen": {
+        "dossier": "Twee bewijsstukken van twee bronnen: de pensioendienst (pensioenleeftijd bereikt) en de BelRAI Screener (ADL-score 3, hulpcode 5 voor vervoer). Elk heeft een eigen soort en kader.",
+        "aanvraag": "Twee aanvragen met dezelfde gegevens: peildatum 14 oktober en 15 oktober 2026.",
+        "beslissing": "Alleen de aanvraag van 15 oktober komt in aanmerking: op 14 oktober was categorie i) nog niet van kracht. De uitleg toont de geldigheidscontrole van de regeling en van de deelconditie."
+      }
+    },
+    {
+      "id": "eva",
+      "titel": "Eva: een beslissing van een andere dienst als invoer",
+      "samenvatting": "De Europese Handicapkaart rekent niets uit: ze neemt erkenningen van andere diensten als invoer, hier een VAPH-inschrijving.",
+      "regel": "regels/europese-handicapkaart.ln",
+      "aanvraag": "voorbeelden/eva/aanvraag.ln",
+      "dossier": "voorbeelden/eva/dossier.trig",
+      "vraag": "handicapkaart",
+      "verwacht": ["ex:aanvraag-Eva van ex:Eva komt in aanmerking voor de Europese Handicapkaart"],
+      "stappen": {
+        "dossier": "Een ja/nee-gegeven staat als klasse: `ex:Eva a ex:PersoonIngeschrevenBijVaph`, in een bewijsstuk van de soort `ex:vb-magda-vaph`. In de RDF-beschrijving levert die vertrouwensbasis de beslissing van een andere regel (`regels:levertBeslissingVan`).",
+        "aanvraag": "Eva vraagt de Europese Handicapkaart aan.",
+        "beslissing": "Eva komt in aanmerking op grond van haar VAPH-inschrijving. Zet de soort op `ex:vb-magda-groeipakket`: dezelfde inschrijving telt dan niet, want ze komt van de verkeerde bron."
+      }
+    }
+  ]
+}

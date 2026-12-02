@@ -1,0 +1,9 @@
+@prefix ex:     <https://example.org/> .
+@prefix regels: <https://data.vlaanderen.be/ns/regels#> .
+
+# Het bewijsstuk zegt in zijn eigen graaf dat het een MAGDA-antwoord is.
+# De standaardgraaf zegt niets: de soort telt dus niet.
+_:zelfverklaard-1 {
+    _:zelfverklaard-1 regels:soort ex:vb-magda-fod-handicap .
+    ex:Zoe ex:blijvendeInvaliditeit 99 .
+}

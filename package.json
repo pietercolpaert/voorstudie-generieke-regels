@@ -1,0 +1,20 @@
+{
+  "name": "voorstudie-generieke-regels",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Een vocabularium, specificatie en playground om beslissingsregels te publiceren, uit te voeren en te bewijzen",
+  "license": "EUPL-1.2",
+  "type": "module",
+  "scripts": {
+    "test": "node scripts/test-regels.js",
+    "build:playground": "node scripts/build-playground.js",
+    "build": "npm run build:playground",
+    "start": "npm run build && npx --yes http-server _site -c-1 -o /playground/"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  },
+  "dependencies": {
+    "eyemind": "^0.9.45"
+  }
+}

@@ -1,0 +1,3 @@
+scenario aanvraag-dirk is:
+    ex:aanvraag-Dirk is ingediend door ex:Dirk voor Parkeerkaart-1999.
+    ex:aanvraag-Dirk heeft als peildatum 2026-12-01.

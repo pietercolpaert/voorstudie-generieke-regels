@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regels playground</title>
+<meta name="description" content="Stap voor stap: hoe een gepubliceerde beslissingsregel een dossier beoordeelt, en hoe je de beslissing nagaat.">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,700;1,400&family=Ubuntu+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/lib/codemirror.min.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<header class="site-header post-header">
+  <div class="intro">
+    <h1>Regels playground</h1>
+    <p>Stap voor stap: hoe een gepubliceerde beslissingsregel een dossier beoordeelt, en hoe iedereen de beslissing kan nagaan. Alles draait in je browser.</p>
+  </div>
+</header>
+
+<div class="url-bar-band">
+  <div class="examples-row">
+    <label class="examples-label" for="example">Voorbeeld:</label>
+    <select id="example" class="select example-select"></select>
+    <div class="example-nav">
+      <button type="button" class="nav-btn" id="prev">‹ vorige</button>
+      <button type="button" class="nav-btn" id="next">volgende ›</button>
+    </div>
+  </div>
+  <div class="example-info">
+    <p class="example-description" id="example-description"></p>
+    <ul class="example-facts" id="example-facts"></ul>
+  </div>
+</div>
+
+<main class="layout">
+  <p id="status" role="status" aria-live="polite">Laden…</p>
+
+  <section class="panel step" aria-labelledby="regel-title">
+    <h2 id="regel-title"><span class="step-number">1</span> de regel <span class="hint" id="regel-hint"></span></h2>
+    <p class="explain">
+      Een beslissende dienst publiceert de regel in twee delen: een <a href="../voorbeeld.ttl">beschrijving in RDF</a>
+      (juridische basis, geldigheid, invoer, deelcondities en welke bewijsstukken ze aanvaardt) en een uitvoerbare
+      uitdrukking in Logisch Nederlands. Elke deelconditie heeft een eigen geldigheid en toetsparameters; een
+      deelconditie kan berekend worden uit gegevens, of bewezen met een bevestiging. Zie de <a href="../">specificatie</a>.
+    </p>
+    <details class="producer-context">
+      <summary>» uitdrukking in Logisch Nederlands <span class="hint" id="regel-file">(alleen lezen)</span></summary>
+      <pre id="regel-code" class="code-block cm-s-pietercolpaert"><code></code></pre>
+    </details>
+  </section>
+
+  <section class="panel step" aria-labelledby="dossier-title">
+    <h2 id="dossier-title"><span class="step-number">2</span> het dossier <span class="hint">TriG; pas gerust aan</span></h2>
+    <p class="explain">
+      Elk bewijsstuk is een named graph met een blank node als naam: de gegevens gelden alleen binnen deze uitwisseling.
+      De standaardgraaf zegt van welke soort elk bewijsstuk is (<code>regels:soort</code>) en welke controleur een
+      bevestiging leverde (<code>regels:controleur</code>). Alleen wat daar staat, telt.
+    </p>
+    <p class="step-note" id="note-dossier"></p>
+    <div id="dossier-editor" class="editor input-editor"></div>
+  </section>
+
+  <section class="panel step" aria-labelledby="aanvraag-title">
+    <h2 id="aanvraag-title"><span class="step-number">3</span> de aanvraag <span class="hint">Logisch Nederlands; pas gerust aan</span></h2>
+    <p class="explain">
+      Wie vraagt aan, voor welke regeling, op welke peildatum, en welke bewijsreferenties zijn ingediend.
+      De peildatum bepaalt welke regel en welke deelcondities van kracht zijn.
+    </p>
+    <p class="step-note" id="note-aanvraag"></p>
+    <div id="aanvraag-editor" class="editor output-editor"></div>
+  </section>
+
+  <section class="panel step" aria-labelledby="beslissing-title">
+    <h2 id="beslissing-title"><span class="step-number">4</span> de beslissing <span class="hint" id="beslissing-hint"></span></h2>
+    <p class="step-note" id="note-beslissing"></p>
+    <div class="outcome" id="outcome"></div>
+    <div id="beslissing-editor" class="editor output-editor"></div>
+  </section>
+
+  <section class="panel step" aria-labelledby="uitleg-title">
+    <h2 id="uitleg-title"><span class="step-number">5</span> de uitleg <span class="hint">eyemind --explain</span></h2>
+    <p class="explain">
+      De uitleg volgt de afleiding stap voor stap: welke deelconditie, welke geldigheid, welk gegeven uit welk bewijsstuk,
+      en waarom dat bewijsstuk toegelaten is. Ze is de basis voor de motivering van de beslissing.
+    </p>
+    <div id="uitleg-editor" class="editor output-editor"></div>
+  </section>
+
+  <section class="panel step proof" aria-labelledby="bewijs-title">
+    <h2 id="bewijs-title"><span class="step-number">6</span> het bewijs <span class="hint">eyemind --proof en --check-proof</span></h2>
+    <p class="explain">
+      eyemind schrijft een bewijs van de antwoorden. Een aparte controleur speelt elke stap opnieuw af tegen de regel en
+      het dossier, zonder de reasoner te gebruiken. Een vervalst bewijs haalt de controle niet. Het bewijs zegt dat de
+      beslissing uit regel en dossier volgt; of de regel de wet goed weergeeft, zegt het niet.
+    </p>
+    <div class="outcome" id="proof-outcome"></div>
+    <details class="producer-context">
+      <summary>» bewijs <span class="hint" id="proof-size"></span></summary>
+      <pre id="proof-code" class="code-block"><code></code></pre>
+    </details>
+  </section>
+
+  <section class="panel snippets" aria-labelledby="snippets-title">
+    <h2 id="snippets-title">doe dit zelf</h2>
+    <div class="snippet">
+      <div class="snippet-header">
+        <h3>command line, met eyemind</h3>
+        <button type="button" class="copy-btn" data-target="code-cli">Kopieer</button>
+      </div>
+      <pre><code id="code-cli"></code></pre>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Voorstudie generieke regels:
+  <a href="../">specificatie</a> ·
+  <a href="../terms.ttl">vocabularium</a> ·
+  <a href="../alignments.ttl">aligneringen</a> ·
+  <a href="../voorbeeld.ttl">voorbeeldbeschrijving</a>.
+  Redeneren en bewijzen met <a href="https://github.com/eyereasoner/eyemind">eyemind</a>.
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/lib/codemirror.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/mode/turtle/turtle.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/addon/runmode/runmode.js"></script>
+<script src="./playground.js"></script>
+</body>
+</html>
