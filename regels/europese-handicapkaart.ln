@@ -16,23 +16,61 @@
 % vlaanderen.be. Bron- en controleurnamen zijn fictief.
 %
 % Zelfde twee routes als in parkeerkaart.ln:
-%  1. De erkenning komt uit een authentieke bron, "volgens" een kader dat per
-%     erkenning bepaalt welke soort bron toelaatbaar is.
-%  2. De burger dient een bewijsreferentie in die een toegelaten controleur
-%     bevestigt voor deze persoon, aanvraag, regeling en deelvoorwaarde.
+%  1. De erkenning staat in een bewijsstuk (named graph) van een RDF-dossier;
+%     per erkenning bepaalt een kader welke soort bewijsstuk toegelaten is.
+%  2. De burger dient een bewijsreferentie in; een toegelaten controleur
+%     levert een bevestiging als named graph die zichzelf beschrijft (bewijs,
+%     persoon, aanvraag, deelconditie, toetsparameters).
+%
+% Wat het dossier over een bewijsstuk zegt (soort, controleur) telt alleen als
+% het in de standaardgraaf staat.
 
 de sjablonen zijn:
     *een aanvraag* is ingediend door *een persoon* voor *een regeling*,
     *een regeling* vereist *een voorwaarde* met toetsparameters *een parameters*,
-    *een persoon* heeft een erkenning als persoon met een handicap bij de FOD Sociale Zekerheid,
-    *een persoon* is ingeschreven bij het VAPH,
-    *een persoon* ontvangt de zorgtoeslag voor kinderen met een specifieke ondersteuningsbehoefte,
+    *een bewijsstuk* is van de soort *een soort*,
+    *een bewijsstuk* is van de soort *een soort* in *een graaf*,
+    *een bewijsstuk* heeft volgens het dossier de soort *een soort*,
+    *een bewijsstuk* is toegelaten onder *een kader*,
+    *een bevestiging* is opgesteld door *een controleur*,
+    *een bevestiging* is opgesteld door *een controleur* in *een graaf*,
+    *een bevestiging* heeft volgens het dossier als controleur *een controleur*,
+    *een bevestiging* bevestigt *een bewijs* in *een graaf*,
+    *een bevestiging* betreft de persoon *een persoon* in *een graaf*,
+    *een bevestiging* betreft de aanvraag *een aanvraag* in *een graaf*,
+    *een bevestiging* levert *een deelconditie* in *een graaf*,
+    *een bevestiging* heeft toetsparameters *een rdf-lijst* in *een graaf*,
+    *een cel* heeft als eerste *een waarde* in *een graaf*,
+    *een cel* heeft als rest *een volgende cel* in *een graaf*,
+    *een cel* stelt in *een graaf* de lijst *een lijst* voor,
+    *een deelconditie* is de deelvoorwaarde *een voorwaarde*,
+    *een persoon* behoort tot *een klasse* in *een bewijsstuk*,
     *een aanvraag* dient *een bewijs* in,
     *een controleur* is onder *een regeling* toegelaten voor *een voorwaarde*,
-    *een controleur* bevestigt *een bewijs* voor *een persoon* bij *een aanvraag* onder *een regeling* voor *een voorwaarde* met toetsparameters *een parameters*,
     *een aanvraag* van *een persoon* onder *een regeling* toont *een voorwaarde* aan via *een onderbouwing*,
     *een aanvraag* van *een persoon* onder *een regeling* mist onderbouwing voor *een voorwaarde*,
     *een aanvraag* van *een persoon* komt in aanmerking voor de Europese Handicapkaart.
+
+% --- Koppeling met het RDF-dossier: erkenningen zijn klassen, gelezen met hun graaf ---
+
+de prefixen zijn:
+    ex is https://example.org/.
+    regels is https://data.vlaanderen.be/ns/regels#.
+    rdf is http://www.w3.org/1999/02/22-rdf-syntax-ns#.
+
+de RDF-eigenschappen zijn:
+    *een bewijsstuk* is van de soort *een soort* is regels:soort.
+    *een bewijsstuk* is van de soort *een soort* in *een graaf* is regels:soort.
+    *een bevestiging* is opgesteld door *een controleur* is regels:controleur.
+    *een bevestiging* is opgesteld door *een controleur* in *een graaf* is regels:controleur.
+    *een bevestiging* bevestigt *een bewijs* in *een graaf* is regels:bevestigt.
+    *een bevestiging* betreft de persoon *een persoon* in *een graaf* is regels:betrokkene.
+    *een bevestiging* betreft de aanvraag *een aanvraag* in *een graaf* is regels:aanvraag.
+    *een bevestiging* levert *een deelconditie* in *een graaf* is regels:levert.
+    *een bevestiging* heeft toetsparameters *een rdf-lijst* in *een graaf* is regels:toetsparameters.
+    *een cel* heeft als eerste *een waarde* in *een graaf* is rdf:first.
+    *een cel* heeft als rest *een volgende cel* in *een graaf* is rdf:rest.
+    *een persoon* behoort tot *een klasse* in *een bewijsstuk* is rdf:type.
 
 de kennisbank europese-handicapkaart bevat:
 
@@ -44,38 +82,61 @@ de kennisbank europese-handicapkaart bevat:
     EHK-Vlaanderen vereist inschrijving-vaph met toetsparameters [].
     EHK-Vlaanderen vereist zorgtoeslag-ondersteuningsbehoefte met toetsparameters [].
 
-    % --- Vertrouwensbasis route 1: toelaatbare soort bron per erkenning ---
-    een bron is toelaatbaar onder erkenning-fod
-        als de bron is een magda-antwoord-fod-handicap.
-    een bron is toelaatbaar onder erkenning-vaph
-        als de bron is een magda-antwoord-vaph.
-    een bron is toelaatbaar onder zorgtoeslag
-        als de bron is een magda-antwoord-groeipakket.
+    % --- Wat het dossier over een bewijsstuk zegt: enkel uit de standaardgraaf ---
+    een bewijsstuk heeft volgens het dossier de soort een soort
+        als het bewijsstuk is van de soort de soort
+        en het is niet zo dat het bewijsstuk is van de soort de soort in een graaf.
+
+    een bevestiging heeft volgens het dossier als controleur een controleur
+        als de bevestiging is opgesteld door de controleur
+        en het is niet zo dat de bevestiging is opgesteld door de controleur in een graaf.
+
+    % --- Een RDF-lijst (rdf:first/rdf:rest) als LN-lijst ---
+    rdf:nil stelt in een graaf de lijst [] voor.
+
+    een cel stelt in een graaf de lijst L voor
+        als de cel heeft als eerste een waarde in de graaf
+        en de cel heeft als rest een volgende cel in de graaf
+        en de volgende cel stelt in de graaf de lijst R voor
+        en L heeft de waarde als eerste element en R als rest.
+
+    % --- Deelcondities in voorbeeld.ttl en hun naam in deze regel ---
+    ex:dc-erkenning-fod is de deelvoorwaarde erkenning-fod.
+    ex:dc-inschrijving-vaph is de deelvoorwaarde inschrijving-vaph.
+    ex:dc-zorgtoeslag is de deelvoorwaarde zorgtoeslag-ondersteuningsbehoefte.
+
+    % --- Vertrouwensbasis route 1: toegelaten soort bewijsstuk per erkenning ---
+    een bewijsstuk is toegelaten onder erkenning-fod
+        als het bewijsstuk heeft volgens het dossier de soort ex:vb-magda-fod-handicap.
+    een bewijsstuk is toegelaten onder erkenning-vaph
+        als het bewijsstuk heeft volgens het dossier de soort ex:vb-magda-vaph.
+    een bewijsstuk is toegelaten onder zorgtoeslag
+        als het bewijsstuk heeft volgens het dossier de soort ex:vb-magda-groeipakket.
 
     % --- Vertrouwensbasis route 2: toegelaten controleurs ---
-    Attestcontroleur is onder EHK-Vlaanderen toegelaten voor erkenning-fod.
+    ex:attestcontroleur is onder EHK-Vlaanderen toegelaten voor erkenning-fod.
 
     % --- Route 1: erkenning uit een authentieke bron ---
     regel deelvoorwaarde-fod met herkomst richtlijn-2024-2841, vergelijk "art. 4, a)":
     een aanvraag van een persoon onder een regeling toont erkenning-fod aan via authentieke-bron
         als de aanvraag is ingediend door de persoon voor de regeling
         en de regeling vereist erkenning-fod met toetsparameters []
-        en de persoon heeft een erkenning als persoon met een handicap bij de FOD Sociale Zekerheid
-            volgens erkenning-fod.
+        en de persoon behoort tot ex:PersoonErkendMetHandicapDoorFod in een bewijsstuk
+        en het bewijsstuk is toegelaten onder erkenning-fod.
 
     regel deelvoorwaarde-vaph met herkomst richtlijn-2024-2841, vergelijk "art. 4, a)":
     een aanvraag van een persoon onder een regeling toont inschrijving-vaph aan via authentieke-bron
         als de aanvraag is ingediend door de persoon voor de regeling
         en de regeling vereist inschrijving-vaph met toetsparameters []
-        en de persoon is ingeschreven bij het VAPH
-            volgens erkenning-vaph.
+        en de persoon behoort tot ex:PersoonIngeschrevenBijVaph in een bewijsstuk
+        en het bewijsstuk is toegelaten onder erkenning-vaph.
 
     regel deelvoorwaarde-zorgtoeslag met herkomst richtlijn-2024-2841, vergelijk "art. 4, a)":
     een aanvraag van een persoon onder een regeling toont zorgtoeslag-ondersteuningsbehoefte aan via authentieke-bron
         als de aanvraag is ingediend door de persoon voor de regeling
         en de regeling vereist zorgtoeslag-ondersteuningsbehoefte met toetsparameters []
-        en de persoon ontvangt de zorgtoeslag voor kinderen met een specifieke ondersteuningsbehoefte
-            volgens zorgtoeslag.
+        en de persoon behoort tot ex:KindMetZorgtoeslagSpecifiekeOndersteuningsbehoefte in een bewijsstuk
+        en het bewijsstuk is toegelaten onder zorgtoeslag.
 
     % --- Route 2: bevestigd bewijs ---
     regel deelvoorwaarde-bevestigd met herkomst richtlijn-2024-2841, vergelijk "art. 4, a)":
@@ -83,8 +144,15 @@ de kennisbank europese-handicapkaart bevat:
         als de aanvraag is ingediend door de persoon voor de regeling
         en de regeling vereist de voorwaarde met toetsparameters een parameters
         en de aanvraag dient het bewijs in
-        en een controleur is onder de regeling toegelaten voor de voorwaarde
-        en de controleur bevestigt het bewijs voor de persoon bij de aanvraag onder de regeling voor de voorwaarde met toetsparameters de parameters.
+        en een bevestiging bevestigt het bewijs in de bevestiging
+        en de bevestiging heeft volgens het dossier als controleur een controleur
+        en de controleur is onder de regeling toegelaten voor de voorwaarde
+        en de bevestiging betreft de persoon de persoon in de bevestiging
+        en de bevestiging betreft de aanvraag de aanvraag in de bevestiging
+        en de bevestiging levert een deelconditie in de bevestiging
+        en de deelconditie is de deelvoorwaarde de voorwaarde
+        en de bevestiging heeft toetsparameters een rdf-lijst in de bevestiging
+        en de rdf-lijst stelt in de bevestiging de lijst de parameters voor.
 
     % --- Beslissing ---
     regel toekenning met herkomst richtlijn-2024-2841, vergelijk "art. 4, a)":

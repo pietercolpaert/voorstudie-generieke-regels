@@ -1,9 +1,9 @@
 % vraag parkeerkaart bij scenario aanvraag-bart
-aanvraag-Bart van Bart komt in aanmerking voor de parkeerkaart
-    omdat aanvraag-Bart van Bart onder Parkeerkaart-1999 toont zelfredzaamheid-minstens aan via zkp-Bart-zelfredzaamheid
-        omdat aanvraag-Bart van Bart onder Parkeerkaart-1999 moet zelfredzaamheid-minstens aantonen met toetsparameters [12]
-            omdat aanvraag-Bart is ingediend door Bart voor Parkeerkaart-1999
-            en aanvraag-Bart heeft als peildatum 2026-12-01
+ex:aanvraag-Bart van ex:Bart komt in aanmerking voor de parkeerkaart
+    omdat ex:aanvraag-Bart van ex:Bart onder Parkeerkaart-1999 toont zelfredzaamheid-minstens aan via ex:zkp-Bart-zelfredzaamheid
+        omdat ex:aanvraag-Bart van ex:Bart onder Parkeerkaart-1999 moet zelfredzaamheid-minstens aantonen met toetsparameters [12]
+            omdat ex:aanvraag-Bart is ingediend door ex:Bart voor Parkeerkaart-1999
+            en ex:aanvraag-Bart heeft als peildatum 2026-12-01
             en Parkeerkaart-1999 is van kracht op 2026-12-01
                 omdat Parkeerkaart-1999 geldt vanaf 2000-01-01
                 en 2026-12-01 valt na 2000-01-01
@@ -13,15 +13,27 @@ aanvraag-Bart van Bart komt in aanmerking voor de parkeerkaart
                 omdat zelfredzaamheid-minstens geldt onder Parkeerkaart-1999 vanaf 2000-01-01
                 en 2026-12-01 valt na 2000-01-01
                 en het is niet zo dat zelfredzaamheid-minstens geldt onder Parkeerkaart-1999 tot en met een einde en 2026-12-01 valt na het einde
-        en aanvraag-Bart dient zkp-Bart-zelfredzaamheid in
-        en Attestcontroleur is onder Parkeerkaart-1999 toegelaten voor zelfredzaamheid-minstens
-        en Attestcontroleur bevestigt zkp-Bart-zelfredzaamheid voor Bart bij aanvraag-Bart onder Parkeerkaart-1999 voor zelfredzaamheid-minstens met toetsparameters [12].
+        en ex:aanvraag-Bart dient ex:zkp-Bart-zelfredzaamheid in
+        en bnode('aanvraag-bart.trig', 'bevestiging-attestcontroleur-1') bevestigt ex:zkp-Bart-zelfredzaamheid in bnode('aanvraag-bart.trig', 'bevestiging-attestcontroleur-1')
+        en bnode('aanvraag-bart.trig', 'bevestiging-attestcontroleur-1') heeft volgens het dossier als controleur ex:attestcontroleur
+            omdat bnode('aanvraag-bart.trig', 'bevestiging-attestcontroleur-1') is opgesteld door ex:attestcontroleur
+            en het is niet zo dat bnode('aanvraag-bart.trig', 'bevestiging-attestcontroleur-1') is opgesteld door ex:attestcontroleur in een graaf
+        en ex:attestcontroleur is onder Parkeerkaart-1999 toegelaten voor zelfredzaamheid-minstens
+        en bnode('aanvraag-bart.trig', 'bevestiging-attestcontroleur-1') betreft de persoon ex:Bart in bnode('aanvraag-bart.trig', 'bevestiging-attestcontroleur-1')
+        en bnode('aanvraag-bart.trig', 'bevestiging-attestcontroleur-1') betreft de aanvraag ex:aanvraag-Bart in bnode('aanvraag-bart.trig', 'bevestiging-attestcontroleur-1')
+        en bnode('aanvraag-bart.trig', 'bevestiging-attestcontroleur-1') levert ex:dc-zelfredzaamheid in bnode('aanvraag-bart.trig', 'bevestiging-attestcontroleur-1')
+        en ex:dc-zelfredzaamheid is de deelvoorwaarde zelfredzaamheid-minstens
+        en bnode('aanvraag-bart.trig', 'bevestiging-attestcontroleur-1') heeft toetsparameters bnode('aanvraag-bart.trig', 'list1') in bnode('aanvraag-bart.trig', 'bevestiging-attestcontroleur-1')
+        en bnode('aanvraag-bart.trig', 'list1') stelt in bnode('aanvraag-bart.trig', 'bevestiging-attestcontroleur-1') de lijst [12] voor
+            omdat bnode('aanvraag-bart.trig', 'list1') heeft als eerste 12 in bnode('aanvraag-bart.trig', 'bevestiging-attestcontroleur-1')
+            en bnode('aanvraag-bart.trig', 'list1') heeft als rest rdf:nil in bnode('aanvraag-bart.trig', 'bevestiging-attestcontroleur-1')
+            en rdf:nil stelt in bnode('aanvraag-bart.trig', 'bevestiging-attestcontroleur-1') de lijst [] voor.
 
 % vraag onderbouwing bij scenario aanvraag-bart
-aanvraag-Bart van Bart onder Parkeerkaart-1999 toont zelfredzaamheid-minstens aan via zkp-Bart-zelfredzaamheid
-    omdat aanvraag-Bart van Bart onder Parkeerkaart-1999 moet zelfredzaamheid-minstens aantonen met toetsparameters [12]
-        omdat aanvraag-Bart is ingediend door Bart voor Parkeerkaart-1999
-        en aanvraag-Bart heeft als peildatum 2026-12-01
+ex:aanvraag-Bart van ex:Bart onder Parkeerkaart-1999 toont zelfredzaamheid-minstens aan via ex:zkp-Bart-zelfredzaamheid
+    omdat ex:aanvraag-Bart van ex:Bart onder Parkeerkaart-1999 moet zelfredzaamheid-minstens aantonen met toetsparameters [12]
+        omdat ex:aanvraag-Bart is ingediend door ex:Bart voor Parkeerkaart-1999
+        en ex:aanvraag-Bart heeft als peildatum 2026-12-01
         en Parkeerkaart-1999 is van kracht op 2026-12-01
             omdat Parkeerkaart-1999 geldt vanaf 2000-01-01
             en 2026-12-01 valt na 2000-01-01
@@ -31,9 +43,21 @@ aanvraag-Bart van Bart onder Parkeerkaart-1999 toont zelfredzaamheid-minstens aa
             omdat zelfredzaamheid-minstens geldt onder Parkeerkaart-1999 vanaf 2000-01-01
             en 2026-12-01 valt na 2000-01-01
             en het is niet zo dat zelfredzaamheid-minstens geldt onder Parkeerkaart-1999 tot en met een einde en 2026-12-01 valt na het einde
-    en aanvraag-Bart dient zkp-Bart-zelfredzaamheid in
-    en Attestcontroleur is onder Parkeerkaart-1999 toegelaten voor zelfredzaamheid-minstens
-    en Attestcontroleur bevestigt zkp-Bart-zelfredzaamheid voor Bart bij aanvraag-Bart onder Parkeerkaart-1999 voor zelfredzaamheid-minstens met toetsparameters [12].
+    en ex:aanvraag-Bart dient ex:zkp-Bart-zelfredzaamheid in
+    en bnode('aanvraag-bart.trig', 'bevestiging-attestcontroleur-1') bevestigt ex:zkp-Bart-zelfredzaamheid in bnode('aanvraag-bart.trig', 'bevestiging-attestcontroleur-1')
+    en bnode('aanvraag-bart.trig', 'bevestiging-attestcontroleur-1') heeft volgens het dossier als controleur ex:attestcontroleur
+        omdat bnode('aanvraag-bart.trig', 'bevestiging-attestcontroleur-1') is opgesteld door ex:attestcontroleur
+        en het is niet zo dat bnode('aanvraag-bart.trig', 'bevestiging-attestcontroleur-1') is opgesteld door ex:attestcontroleur in een graaf
+    en ex:attestcontroleur is onder Parkeerkaart-1999 toegelaten voor zelfredzaamheid-minstens
+    en bnode('aanvraag-bart.trig', 'bevestiging-attestcontroleur-1') betreft de persoon ex:Bart in bnode('aanvraag-bart.trig', 'bevestiging-attestcontroleur-1')
+    en bnode('aanvraag-bart.trig', 'bevestiging-attestcontroleur-1') betreft de aanvraag ex:aanvraag-Bart in bnode('aanvraag-bart.trig', 'bevestiging-attestcontroleur-1')
+    en bnode('aanvraag-bart.trig', 'bevestiging-attestcontroleur-1') levert ex:dc-zelfredzaamheid in bnode('aanvraag-bart.trig', 'bevestiging-attestcontroleur-1')
+    en ex:dc-zelfredzaamheid is de deelvoorwaarde zelfredzaamheid-minstens
+    en bnode('aanvraag-bart.trig', 'bevestiging-attestcontroleur-1') heeft toetsparameters bnode('aanvraag-bart.trig', 'list1') in bnode('aanvraag-bart.trig', 'bevestiging-attestcontroleur-1')
+    en bnode('aanvraag-bart.trig', 'list1') stelt in bnode('aanvraag-bart.trig', 'bevestiging-attestcontroleur-1') de lijst [12] voor
+        omdat bnode('aanvraag-bart.trig', 'list1') heeft als eerste 12 in bnode('aanvraag-bart.trig', 'bevestiging-attestcontroleur-1')
+        en bnode('aanvraag-bart.trig', 'list1') heeft als rest rdf:nil in bnode('aanvraag-bart.trig', 'bevestiging-attestcontroleur-1')
+        en rdf:nil stelt in bnode('aanvraag-bart.trig', 'bevestiging-attestcontroleur-1') de lijst [] voor.
 
 % vraag ontbrekend bij scenario aanvraag-bart
 % geen antwoorden

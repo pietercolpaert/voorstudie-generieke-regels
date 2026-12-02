@@ -1,10 +1,7 @@
-% Dossier van de aanvraag van An, zoals de beslissende dienst het samenstelt.
-% Gegevens uit authentieke bronnen dragen hun bron; de soort van de bron
-% bepaalt of ze toelaatbaar zijn. Uitvoeren met:
-%   eyemind ../regels/parkeerkaart.ln aanvraag-an.ln
+% Aanvraag van An. Zijn gegevens staan als bewijsstuk (named graph) in
+% aanvraag-an.trig. Uitvoeren met:
+%   eyemind ../regels/parkeerkaart.ln aanvraag-an.ln aanvraag-an.trig
 
 scenario aanvraag-an is:
-    aanvraag-An is ingediend door An voor Parkeerkaart-1999.
-    aanvraag-An heeft als peildatum 2026-12-01.
-    magda-antwoord-123 is een magda-antwoord-fod-handicap.
-    An heeft een blijvende invaliditeit van 85 procent, volgens magda-antwoord-123.
+    ex:aanvraag-An is ingediend door ex:An voor Parkeerkaart-1999.
+    ex:aanvraag-An heeft als peildatum 2026-12-01.

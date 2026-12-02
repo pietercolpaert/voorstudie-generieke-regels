@@ -109,7 +109,7 @@ regels:Bewijs a rdfs:Class ;
 
 regels:Bewijsstuk a rdfs:Class ;
     rdfs:label "Bewijsstuk"@nl , "Piece of evidence"@en ;
-    rdfs:comment "Een concreet stuk dat bij een beslissing gebruikt werd, bv. een MAGDA-antwoord, aanvaard volgens een vertrouwensbasis van de regel."@nl ;
+    rdfs:comment "Een concreet stuk dat bij een beslissing gebruikt werd, bv. een MAGDA-antwoord, aanvaard volgens een vertrouwensbasis van de regel. In een uitwisseling is een bewijsstuk een named graph met de gegevens die het aanlevert; bij voorkeur een blank node met een leesbaar label (bv. _:magda-fod-handicap-1, zonder persoonsgegevens), zodat die gegevens enkel binnen die uitwisseling gelden."@nl ;
     rdfs:isDefinedBy <https://data.vlaanderen.be/ns/regels> .
 
 regels:Bewijsreferentie a rdfs:Class ;
@@ -349,6 +349,13 @@ regels:steuntOp a rdf:Property ;
     rdfs:comment "Een bewijsstuk dat voor de beslissing gebruikt werd."@nl ;
     rdfs:domain regels:Beslissing ;
     rdfs:range regels:Bewijsstuk ;
+    rdfs:isDefinedBy <https://data.vlaanderen.be/ns/regels> .
+
+regels:soort a rdf:Property ;
+    rdfs:label "soort"@nl , "kind"@en ;
+    rdfs:comment "De soort bewijsstuk, als vertrouwensbasis, zoals opgegeven door wie het dossier samenstelt. Een regel laat de gegevens van het bewijsstuk enkel toe als die soort een vertrouwensbasis van de invoer is. Staat in dezelfde uitwisseling als het bewijsstuk zelf."@nl ;
+    rdfs:domain regels:Bewijsstuk ;
+    rdfs:range regels:Vertrouwensbasis ;
     rdfs:isDefinedBy <https://data.vlaanderen.be/ns/regels> .
 
 regels:aanvaardVolgens a rdf:Property ;

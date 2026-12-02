@@ -21,14 +21,16 @@ Regels worden samengesteld via `regels:levertBeslissingVan`: een erkenning is de
 
 **Twee routes per deelconditie** (patroon uit eyemind's [deelvoorwaarden-bewijs-ln](https://eyereasoner.github.io/eyemind/examples/deck/deelvoorwaarden-bewijs-ln)):
 
-1. *Berekend* uit gegevens die enkel meetellen `volgens KADER`: hun bron moet een toelaatbare soort zijn (bv. MAGDA-antwoord). Een eigen verklaring met hetzelfde sjabloon toont niets aan.
-2. *Bevestigd*: de burger dient een bewijsreferentie in, een toegelaten controleur verifieert die cryptografisch buiten de regel. De bevestiging telt alleen voor dezelfde persoon, aanvraag, regeling, deelconditie en toetsparameters. Hergebruik voor een andere aanvraag, een ander persoon of een andere drempel faalt.
+1. *Berekend* uit gegevens in een RDF-dossier (TriG). Elk bewijsstuk is een **named graph**, bij voorkeur een **blank node** met een leesbaar label (`_:magda-fod-handicap-1`: soort en volgnummer, zonder persoonsgegevens), zodat de triples enkel binnen die uitwisseling gelden. De standaardgraaf geeft per bewijsstuk zijn `regels:soort`, een vertrouwensbasis. Een gegeven telt enkel als zijn bewijsstuk onder het kader van de deelconditie toegelaten is; een eigen verklaring of een bewijsstuk zonder soort toont niets aan. Ja/nee-gegevens zijn klassen (`ex:An a ex:PersoonOpWettelijkePensioenleeftijd`), omdat eyemind `xsd:boolean` niet omzet.
+2. *Bevestigd*: de burger dient een bewijsreferentie in, een toegelaten controleur verifieert die cryptografisch buiten de regel en levert een **bevestiging als named graph** die zichzelf beschrijft (`regels:bevestigt`, `regels:betrokkene`, `regels:aanvraag`, `regels:levert`, `regels:toetsparameters`). Ze telt alleen voor dezelfde persoon, aanvraag, deelconditie en toetsparameters. Hergebruik voor een andere aanvraag, een ander persoon of een andere drempel faalt.
+
+**Wat het dossier over een bewijsstuk zegt, telt enkel uit de standaardgraaf.** De soort van een bewijsstuk en de controleur van een bevestiging tellen alleen als ze in de standaardgraaf staan en in geen enkele named graph. Een bewijsstuk kan zichzelf dus geen soort of controleur toekennen (testgevallen Zoe en Xan).
 
 Bij een weigering zegt de vraag `ontbrekend` welke deelcondities niet aangetoond zijn.
 
 **Geldigheid.** Een regel en elke deelconditie hebben `regels:geldigVanaf` en eventueel `regels:geldigTot` (laatste dag), gekoppeld aan de rechtsakte die ze invoert of opheft (`regels:ingevoerdDoor`, `regels:opgehevenDoor`). Een aanvraag heeft een `regels:peildatum`; enkel wat op die dag van kracht is, telt. In LN zit die logica op één plaats: `aanvraag … moet VOORWAARDE aantonen`. Zo blijven oude beslissingen reproduceerbaar na een wijziging of opheffing. Deelcondities hebben een stabiele naam, want de letters in de wet verschuiven: in het MB van 7 mei 1999 werd de oorlogsinvaliditeit e), daarna f), en sinds 2005 h).
 
-**Koppeling RDF ↔ Logisch Nederlands.** `regels:naamInUitdrukking` verwijst naar de regeling, een sjabloon, deelconditie, vraag, soort bron of controleur in het LN-bestand. `regels:vertrouwenskader` verwijst naar het kader in `… volgens KADER`, en `regels:toetsparameters` naar `vereist … met toetsparameters [...]`.
+**Koppeling RDF ↔ Logisch Nederlands.** `regels:naamInUitdrukking` verwijst naar de regeling, een sjabloon, deelconditie, vraag of controleur in het LN-bestand. `regels:vertrouwenskader` verwijst naar een kader (`… is toegelaten onder KADER`), en `regels:toetsparameters` naar `vereist … met toetsparameters [...]`. Vertrouwensbases en klassen worden in LN rechtstreeks bij hun IRI genoemd (`ex:vb-magda-fod-handicap`), via `de RDF-eigenschappen zijn:` met een sjabloon dat de graaf als laatste plaats heeft.
 
 **Ontwerpprincipe: eventual interoperability.** [terms.ttl](terms.ttl) gebruikt enkel eigen termen. [alignments.ttl](alignments.ttl) aligneert naar CCCEV 2.2.0, FnO-steps, PROV-O en Dublin Core, met een informatieve mapping naar IBM ODM.
 
@@ -49,20 +51,22 @@ Vereist [eyemind](https://github.com/eyereasoner/eyemind) 0.9.45 of later (`npm 
 
 ```sh
 # testgevallen
-eyemind regels/parkeerkaart.ln regels/parkeerkaart.test.ln
-eyemind regels/europese-handicapkaart.ln regels/europese-handicapkaart.test.ln
+eyemind regels/parkeerkaart.ln regels/parkeerkaart.test.ln regels/parkeerkaart.test.trig
+eyemind regels/europese-handicapkaart.ln regels/europese-handicapkaart.test.ln regels/europese-handicapkaart.test.trig
 
 # een beslissing nemen, uitleggen, bewijzen en controleren
-# (aanvraag-an: berekend uit MAGDA; aanvraag-bart: bevestigd zero-knowledge-bewijs)
-eyemind           regels/parkeerkaart.ln beslissingen/aanvraag-bart.ln
-eyemind --explain regels/parkeerkaart.ln beslissingen/aanvraag-bart.ln
+# (aanvraag-an: berekend uit een MAGDA-bewijsstuk; aanvraag-bart: bevestiging van een zero-knowledge-bewijs; beide in een .trig-dossier)
+eyemind           regels/parkeerkaart.ln beslissingen/aanvraag-bart.ln beslissingen/aanvraag-bart.trig
+eyemind --explain regels/parkeerkaart.ln beslissingen/aanvraag-bart.ln beslissingen/aanvraag-bart.trig
 eyemind --check-proof beslissingen/aanvraag-bart.proof.js \
-        regels/parkeerkaart.ln beslissingen/aanvraag-bart.ln
+        regels/parkeerkaart.ln beslissingen/aanvraag-bart.ln beslissingen/aanvraag-bart.trig
 ```
 
 ## Open punten
 
-- **RDF-feiten gelden als vertrouwd kanaal.** eyemind behandelt RDF-feiten (ook in named graphs) als kennisbank, waardoor ze elke `volgens`-voorwaarde halen. Dat past voor bevestigingen van een controleur, maar gegevens uit verschillende bronnen kunnen in RDF niet van elkaar onderscheiden worden. Daarom worden ze nu als LN-scenario aangeleverd. Wenselijk: named graph → bron van de feiten.
+- **RDF-lijsten** (`regels:toetsparameters ( 12 )`) komen in eyemind binnen als `rdf:first`/`rdf:rest`-cellen en worden in de LN-regel zelf naar een LN-lijst omgezet; ook `xsd:boolean` wordt niet omgezet (daarom ja/nee-gegevens als klasse).
+- De bevestigingslogica (standaardgraaf, RDF-lijsten, bevestiging) staat in beide LN-regels; een gedeeld LN-bestand zou dat vermijden.
+- **Een sjabloon met twee plaatsen leest uit alle grafen** en omzeilt zo de vertrouwenscontrole. Invoer met een vertrouwensbasis moet altijd via het sjabloon met graaf gelezen worden.
 - De parkeerkaart toont de bevestigingsroute; de Europese Handicapkaart heeft ze enkel voor `erkenning-fod`.
 - **Parkeerkaart** bevat alle negen categorieën van art. 1, 1° van het [MB van 7 mei 1999](https://www.ejustice.just.fgov.be/eli/besluit/1999/05/07/1999022429/justel), met hun inwerkingtreding uit de wijzigingsbesluiten van [2003](https://www.ejustice.just.fgov.be/eli/besluit/2003/03/03/2003022284/justel), [2005](https://www.ejustice.just.fgov.be/eli/besluit/2005/09/26/2005022829/justel) en [2026](https://www.ejustice.just.fgov.be/eli/besluit/2026/09/16/2026202579/justel). Nog niet gemodelleerd: de *formulering* van een categorie die wijzigt zonder dat de voorwaarde verandert (oorlogsinvaliden 1999 vs. 2003), en of i) de pensioenleeftijd zelf moet berekenen (nu een invoer).
 - **Europese Handicapkaart** heeft nog geen geldigheid: de begindatum hangt af van de omzetting, die nog niet gevonden is.

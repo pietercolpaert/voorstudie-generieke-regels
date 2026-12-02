@@ -1,10 +1,9 @@
-% Dossier van de aanvraag van Bart. Bart deelt geen score: hij dient een
-% zero-knowledge-bewijs in. De Attestcontroleur heeft het cryptografisch
-% geverifieerd en levert de bevestiging via een vertrouwd kanaal. Uitvoeren met:
-%   eyemind ../regels/parkeerkaart.ln aanvraag-bart.ln
+% Aanvraag van Bart. Bart deelt geen score: hij dient een zero-knowledge-bewijs
+% in. De bevestiging van de Attestcontroleur staat als named graph in
+% aanvraag-bart.trig. Uitvoeren met:
+%   eyemind ../regels/parkeerkaart.ln aanvraag-bart.ln aanvraag-bart.trig
 
 scenario aanvraag-bart is:
-    aanvraag-Bart is ingediend door Bart voor Parkeerkaart-1999.
-    aanvraag-Bart heeft als peildatum 2026-12-01.
-    aanvraag-Bart dient zkp-Bart-zelfredzaamheid in.
-    Attestcontroleur bevestigt zkp-Bart-zelfredzaamheid voor Bart bij aanvraag-Bart onder Parkeerkaart-1999 voor zelfredzaamheid-minstens met toetsparameters [12].
+    ex:aanvraag-Bart is ingediend door ex:Bart voor Parkeerkaart-1999.
+    ex:aanvraag-Bart heeft als peildatum 2026-12-01.
+    ex:aanvraag-Bart dient ex:zkp-Bart-zelfredzaamheid in.

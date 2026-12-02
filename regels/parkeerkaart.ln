@@ -31,10 +31,25 @@
 %
 % Een deelvoorwaarde kan langs twee routes aangetoond worden
 % (patroon uit https://eyereasoner.github.io/eyemind/examples/deck/deelvoorwaarden-bewijs-ln):
-%  1. Berekend uit gegevens die enkel meetellen "volgens KADER": hun bron moet
-%     een toelaatbare soort zijn. Een eigen verklaring toont niets aan.
-%  2. Bevestigd door een toegelaten controleur, gebonden aan referentie,
-%     persoon, aanvraag, regeling, voorwaarde en toetsparameters.
+%  1. Berekend uit gegevens in een RDF-dossier (TriG). Elk bewijsstuk is een
+%     named graph, bij voorkeur een blank node met een leesbaar label zoals
+%     _:magda-fod-handicap-1, zodat de triples enkel binnen deze uitwisseling
+%     gelden. De standaardgraaf zegt van welke soort elk bewijsstuk is
+%     (regels:soort, een vertrouwensbasis). Een gegeven telt enkel als zijn
+%     bewijsstuk onder het kader van de deelvoorwaarde toegelaten is; een eigen
+%     verklaring toont niets aan. Invoer met een vertrouwensbasis wordt daarom
+%     altijd gelezen met een sjabloon dat het bewijsstuk als laatste plaats heeft.
+%  2. Bevestigd door een toegelaten controleur. De burger dient een
+%     bewijsreferentie in; de controleur verifieert ze cryptografisch buiten
+%     de regel en levert een bevestiging. Die bevestiging is zelf een named
+%     graph (blank node, bv. _:bevestiging-attestcontroleur-1) die zichzelf
+%     beschrijft: welk bewijs, welke persoon, welke aanvraag, welke
+%     deelconditie en welke toetsparameters. Ze telt alleen als al die
+%     gegevens overeenkomen.
+%
+% Wat het dossier over een bewijsstuk zegt (zijn soort, de controleur van een
+% bevestiging) telt alleen als het in de standaardgraaf staat. Een bewijsstuk
+% kan zichzelf dus geen soort of controleur toekennen.
 %
 % Bron- en controleurnamen zijn fictief.
 
@@ -49,23 +64,68 @@ de sjablonen zijn:
     *een regeling* is van kracht op *een datum*,
     *een voorwaarde* is onder *een regeling* van kracht op *een datum*,
     *een aanvraag* van *een persoon* onder *een regeling* moet *een voorwaarde* aantonen met toetsparameters *een parameters*,
-    *een persoon* heeft een blijvende invaliditeit van *een percentage* procent,
-    *een persoon* heeft een blijvende invaliditeit van *een percentage* procent door de onderste ledematen,
-    *een persoon* is volledig verlamd aan de bovenste ledematen of geamputeerd,
-    *een persoon* heeft een vermindering van zelfredzaamheid van *een aantal* punten,
-    *een persoon* heeft een vermindering van verplaatsingsmogelijkheden van *een aantal* punten,
-    *een persoon* heeft een oorlogsinvaliditeit van *een percentage* procent,
-    *een persoon* heeft op de medico-sociale schaal *een aantal* punten voor mobiliteit en verplaatsing,
-    *een persoon* heeft op de schaal van zelfredzaamheid voor kinderen *een aantal* punten voor verplaatsing,
-    *een persoon* heeft de wettelijke pensioenleeftijd bereikt,
-    *een persoon* heeft op de BelRAI Screener een ADL-score van *een score*,
-    *een persoon* heeft op de BelRAI Screener voor IADL vervoer hulpcode *een code*,
+    *een bewijsstuk* is van de soort *een soort*,
+    *een bewijsstuk* is van de soort *een soort* in *een graaf*,
+    *een bewijsstuk* heeft volgens het dossier de soort *een soort*,
+    *een bewijsstuk* is toegelaten onder *een kader*,
+    *een bevestiging* is opgesteld door *een controleur*,
+    *een bevestiging* is opgesteld door *een controleur* in *een graaf*,
+    *een bevestiging* heeft volgens het dossier als controleur *een controleur*,
+    *een bevestiging* bevestigt *een bewijs* in *een graaf*,
+    *een bevestiging* betreft de persoon *een persoon* in *een graaf*,
+    *een bevestiging* betreft de aanvraag *een aanvraag* in *een graaf*,
+    *een bevestiging* levert *een deelconditie* in *een graaf*,
+    *een bevestiging* heeft toetsparameters *een rdf-lijst* in *een graaf*,
+    *een cel* heeft als eerste *een waarde* in *een graaf*,
+    *een cel* heeft als rest *een volgende cel* in *een graaf*,
+    *een cel* stelt in *een graaf* de lijst *een lijst* voor,
+    *een deelconditie* is de deelvoorwaarde *een voorwaarde*,
+    *een persoon* heeft een blijvende invaliditeit van *een percentage* procent in *een bewijsstuk*,
+    *een persoon* heeft een blijvende invaliditeit door de onderste ledematen van *een percentage* procent in *een bewijsstuk*,
+    *een persoon* heeft een vermindering van zelfredzaamheid van *een aantal* punten in *een bewijsstuk*,
+    *een persoon* heeft een vermindering van verplaatsingsmogelijkheden van *een aantal* punten in *een bewijsstuk*,
+    *een persoon* heeft een oorlogsinvaliditeit van *een percentage* procent in *een bewijsstuk*,
+    *een persoon* heeft op de medico-sociale schaal *een aantal* punten voor mobiliteit en verplaatsing in *een bewijsstuk*,
+    *een persoon* heeft op de schaal van zelfredzaamheid voor kinderen *een aantal* punten voor verplaatsing in *een bewijsstuk*,
+    *een persoon* heeft op de BelRAI Screener een ADL-score van *een score* in *een bewijsstuk*,
+    *een persoon* heeft op de BelRAI Screener voor IADL vervoer hulpcode *een code* in *een bewijsstuk*,
+    *een persoon* behoort tot *een klasse* in *een bewijsstuk*,
     *een aanvraag* dient *een bewijs* in,
     *een controleur* is onder *een regeling* toegelaten voor *een voorwaarde*,
-    *een controleur* bevestigt *een bewijs* voor *een persoon* bij *een aanvraag* onder *een regeling* voor *een voorwaarde* met toetsparameters *een parameters*,
     *een aanvraag* van *een persoon* onder *een regeling* toont *een voorwaarde* aan via *een onderbouwing*,
     *een aanvraag* van *een persoon* onder *een regeling* mist onderbouwing voor *een voorwaarde*,
     *een aanvraag* van *een persoon* komt in aanmerking voor de parkeerkaart.
+
+% --- Koppeling met het RDF-dossier: elke eigenschap wordt gelezen met haar graaf ---
+
+de prefixen zijn:
+    ex is https://example.org/.
+    regels is https://data.vlaanderen.be/ns/regels#.
+    rdf is http://www.w3.org/1999/02/22-rdf-syntax-ns#.
+
+de RDF-eigenschappen zijn:
+    *een bewijsstuk* is van de soort *een soort* is regels:soort.
+    *een bewijsstuk* is van de soort *een soort* in *een graaf* is regels:soort.
+    *een bevestiging* is opgesteld door *een controleur* is regels:controleur.
+    *een bevestiging* is opgesteld door *een controleur* in *een graaf* is regels:controleur.
+    *een bevestiging* bevestigt *een bewijs* in *een graaf* is regels:bevestigt.
+    *een bevestiging* betreft de persoon *een persoon* in *een graaf* is regels:betrokkene.
+    *een bevestiging* betreft de aanvraag *een aanvraag* in *een graaf* is regels:aanvraag.
+    *een bevestiging* levert *een deelconditie* in *een graaf* is regels:levert.
+    *een bevestiging* heeft toetsparameters *een rdf-lijst* in *een graaf* is regels:toetsparameters.
+    *een cel* heeft als eerste *een waarde* in *een graaf* is rdf:first.
+    *een cel* heeft als rest *een volgende cel* in *een graaf* is rdf:rest.
+    *een persoon* heeft een blijvende invaliditeit van *een percentage* procent in *een bewijsstuk* is ex:blijvendeInvaliditeit.
+    *een persoon* heeft een blijvende invaliditeit door de onderste ledematen van *een percentage* procent in *een bewijsstuk* is ex:blijvendeInvaliditeitOndersteLedematen.
+    *een persoon* heeft een vermindering van zelfredzaamheid van *een aantal* punten in *een bewijsstuk* is ex:verminderingZelfredzaamheid.
+    *een persoon* heeft een vermindering van verplaatsingsmogelijkheden van *een aantal* punten in *een bewijsstuk* is ex:verminderingVerplaatsingsmogelijkheden.
+    *een persoon* heeft een oorlogsinvaliditeit van *een percentage* procent in *een bewijsstuk* is ex:oorlogsinvaliditeit.
+    *een persoon* heeft op de medico-sociale schaal *een aantal* punten voor mobiliteit en verplaatsing in *een bewijsstuk* is ex:medicoSocialeSchaalMobiliteit.
+    *een persoon* heeft op de schaal van zelfredzaamheid voor kinderen *een aantal* punten voor verplaatsing in *een bewijsstuk* is ex:zelfredzaamheidKindVerplaatsing.
+    *een persoon* heeft op de BelRAI Screener een ADL-score van *een score* in *een bewijsstuk* is ex:belraiAdlScore.
+    *een persoon* heeft op de BelRAI Screener voor IADL vervoer hulpcode *een code* in *een bewijsstuk* is ex:belraiIadlVervoerHulpcode.
+    % Ja/nee-gegevens als klasse: eyemind zet xsd:boolean niet om naar een waarde.
+    *een persoon* behoort tot *een klasse* in *een bewijsstuk* is rdf:type.
 
 de kennisbank parkeerkaart bevat:
 
@@ -133,91 +193,124 @@ de kennisbank parkeerkaart bevat:
         en de regeling vereist de voorwaarde met toetsparameters de parameters
         en de voorwaarde is onder de regeling van kracht op de peildatum.
 
-    % --- Vertrouwensbasis route 1: toelaatbare soorten bronnen per kader ---
-    een bron is toelaatbaar onder attest-handicap
-        als de bron is een magda-antwoord-fod-handicap.
-    een bron is toelaatbaar onder oorlogsinvaliditeit
-        als de bron is een magda-antwoord-oorlogsinvaliditeit.
-    een bron is toelaatbaar onder kinderschaal
-        als de bron is een magda-antwoord-groeipakket.
-    een bron is toelaatbaar onder belrai
-        als de bron is een magda-antwoord-belrai.
-    een bron is toelaatbaar onder belrai
-        als de bron is een magda-antwoord-pensioendienst.
+    % --- Wat het dossier over een bewijsstuk zegt: enkel uit de standaardgraaf ---
+    % Een sjabloon met twee plaatsen leest uit alle grafen, een met drie enkel uit
+    % benoemde grafen. Wat in geen enkele benoemde graaf staat, komt dus uit de
+    % standaardgraaf.
+    een bewijsstuk heeft volgens het dossier de soort een soort
+        als het bewijsstuk is van de soort de soort
+        en het is niet zo dat het bewijsstuk is van de soort de soort in een graaf.
+
+    een bevestiging heeft volgens het dossier als controleur een controleur
+        als de bevestiging is opgesteld door de controleur
+        en het is niet zo dat de bevestiging is opgesteld door de controleur in een graaf.
+
+    % --- Een RDF-lijst (rdf:first/rdf:rest) als LN-lijst ---
+    rdf:nil stelt in een graaf de lijst [] voor.
+
+    een cel stelt in een graaf de lijst L voor
+        als de cel heeft als eerste een waarde in de graaf
+        en de cel heeft als rest een volgende cel in de graaf
+        en de volgende cel stelt in de graaf de lijst R voor
+        en L heeft de waarde als eerste element en R als rest.
+
+    % --- Deelcondities in voorbeeld.ttl en hun naam in deze regel ---
+    ex:dc-invaliditeit is de deelvoorwaarde invaliditeit-minstens.
+    ex:dc-ondersteLedematen is de deelvoorwaarde onderste-ledematen-minstens.
+    ex:dc-verlamming is de deelvoorwaarde verlamming-bovenste-ledematen.
+    ex:dc-zelfredzaamheid is de deelvoorwaarde zelfredzaamheid-minstens.
+    ex:dc-verplaatsing is de deelvoorwaarde verplaatsing-minstens.
+    ex:dc-oorlogsinvaliditeit is de deelvoorwaarde oorlogsinvaliditeit-minstens.
+    ex:dc-kindMobiliteit is de deelvoorwaarde kind-mobiliteit-minstens.
+    ex:dc-kindVerplaatsing is de deelvoorwaarde kind-verplaatsing-minstens.
+    ex:dc-belrai is de deelvoorwaarde belrai-na-pensioenleeftijd.
+
+    % --- Vertrouwensbasis route 1: toegelaten soorten bewijsstukken per kader ---
+    % Een soort is een regels:Vertrouwensbasis uit voorbeeld.ttl.
+    een bewijsstuk is toegelaten onder attest-handicap
+        als het bewijsstuk heeft volgens het dossier de soort ex:vb-magda-fod-handicap.
+    een bewijsstuk is toegelaten onder oorlogsinvaliditeit
+        als het bewijsstuk heeft volgens het dossier de soort ex:vb-magda-oorlogsinvaliditeit.
+    een bewijsstuk is toegelaten onder kinderschaal
+        als het bewijsstuk heeft volgens het dossier de soort ex:vb-magda-groeipakket.
+    een bewijsstuk is toegelaten onder belrai
+        als het bewijsstuk heeft volgens het dossier de soort ex:vb-magda-belrai.
+    een bewijsstuk is toegelaten onder pensioen
+        als het bewijsstuk heeft volgens het dossier de soort ex:vb-magda-pensioendienst.
 
     % --- Vertrouwensbasis route 2: toegelaten controleurs per deelvoorwaarde ---
-    Attestcontroleur is onder Parkeerkaart-1999 toegelaten voor invaliditeit-minstens.
-    Attestcontroleur is onder Parkeerkaart-1999 toegelaten voor onderste-ledematen-minstens.
-    Attestcontroleur is onder Parkeerkaart-1999 toegelaten voor verlamming-bovenste-ledematen.
-    Attestcontroleur is onder Parkeerkaart-1999 toegelaten voor zelfredzaamheid-minstens.
-    Attestcontroleur is onder Parkeerkaart-1999 toegelaten voor verplaatsing-minstens.
+    ex:attestcontroleur is onder Parkeerkaart-1999 toegelaten voor invaliditeit-minstens.
+    ex:attestcontroleur is onder Parkeerkaart-1999 toegelaten voor onderste-ledematen-minstens.
+    ex:attestcontroleur is onder Parkeerkaart-1999 toegelaten voor verlamming-bovenste-ledematen.
+    ex:attestcontroleur is onder Parkeerkaart-1999 toegelaten voor zelfredzaamheid-minstens.
+    ex:attestcontroleur is onder Parkeerkaart-1999 toegelaten voor verplaatsing-minstens.
 
     % --- Route 1: berekend uit gegevens uit een toelaatbare bron ---
     regel deelvoorwaarde-invaliditeit met herkomst mb-1999-parkeerkaart-art-1, vergelijk "art. 1, 1°, a)":
     een aanvraag van een persoon onder een regeling toont invaliditeit-minstens aan via attestgegevens
         als de aanvraag van de persoon onder de regeling moet invaliditeit-minstens aantonen met toetsparameters [G]
-        en de persoon heeft een blijvende invaliditeit van een percentage procent
-            volgens attest-handicap
+        en de persoon heeft een blijvende invaliditeit van een percentage procent in een bewijsstuk
+        en het bewijsstuk is toegelaten onder attest-handicap
         en het percentage is groter dan of gelijk aan G.
 
     regel deelvoorwaarde-onderste-ledematen met herkomst mb-1999-parkeerkaart-art-1, vergelijk "art. 1, 1°, b)":
     een aanvraag van een persoon onder een regeling toont onderste-ledematen-minstens aan via attestgegevens
         als de aanvraag van de persoon onder de regeling moet onderste-ledematen-minstens aantonen met toetsparameters [G]
-        en de persoon heeft een blijvende invaliditeit van een percentage procent door de onderste ledematen
-            volgens attest-handicap
+        en de persoon heeft een blijvende invaliditeit door de onderste ledematen van een percentage procent in een bewijsstuk
+        en het bewijsstuk is toegelaten onder attest-handicap
         en het percentage is groter dan of gelijk aan G.
 
     regel deelvoorwaarde-verlamming met herkomst mb-1999-parkeerkaart-art-1, vergelijk "art. 1, 1°, c)":
     een aanvraag van een persoon onder een regeling toont verlamming-bovenste-ledematen aan via attestgegevens
         als de aanvraag van de persoon onder de regeling moet verlamming-bovenste-ledematen aantonen met toetsparameters []
-        en de persoon is volledig verlamd aan de bovenste ledematen of geamputeerd
-            volgens attest-handicap.
+        en de persoon behoort tot ex:PersoonVerlamdOfGeamputeerdBovensteLedematen in een bewijsstuk
+        en het bewijsstuk is toegelaten onder attest-handicap.
 
     regel deelvoorwaarde-zelfredzaamheid met herkomst mb-1999-parkeerkaart-art-1, vergelijk "art. 1, 1°, d)":
     een aanvraag van een persoon onder een regeling toont zelfredzaamheid-minstens aan via attestgegevens
         als de aanvraag van de persoon onder de regeling moet zelfredzaamheid-minstens aantonen met toetsparameters [G]
-        en de persoon heeft een vermindering van zelfredzaamheid van een aantal punten
-            volgens attest-handicap
+        en de persoon heeft een vermindering van zelfredzaamheid van een aantal punten in een bewijsstuk
+        en het bewijsstuk is toegelaten onder attest-handicap
         en het aantal is groter dan of gelijk aan G.
 
     regel deelvoorwaarde-verplaatsing met herkomst mb-2003-03-03, vergelijk "art. 1, 1°, e)":
     een aanvraag van een persoon onder een regeling toont verplaatsing-minstens aan via attestgegevens
         als de aanvraag van de persoon onder de regeling moet verplaatsing-minstens aantonen met toetsparameters [G]
-        en de persoon heeft een vermindering van verplaatsingsmogelijkheden van een aantal punten
-            volgens attest-handicap
+        en de persoon heeft een vermindering van verplaatsingsmogelijkheden van een aantal punten in een bewijsstuk
+        en het bewijsstuk is toegelaten onder attest-handicap
         en het aantal is groter dan of gelijk aan G.
 
     regel deelvoorwaarde-kind-mobiliteit met herkomst mb-2005-09-26, vergelijk "art. 1, 1°, f)":
     een aanvraag van een persoon onder een regeling toont kind-mobiliteit-minstens aan via kinderschaalgegevens
         als de aanvraag van de persoon onder de regeling moet kind-mobiliteit-minstens aantonen met toetsparameters [G]
-        en de persoon heeft op de medico-sociale schaal een aantal punten voor mobiliteit en verplaatsing
-            volgens kinderschaal
+        en de persoon heeft op de medico-sociale schaal een aantal punten voor mobiliteit en verplaatsing in een bewijsstuk
+        en het bewijsstuk is toegelaten onder kinderschaal
         en het aantal is groter dan of gelijk aan G.
 
     regel deelvoorwaarde-kind-verplaatsing met herkomst mb-2005-09-26, vergelijk "art. 1, 1°, g)":
     een aanvraag van een persoon onder een regeling toont kind-verplaatsing-minstens aan via kinderschaalgegevens
         als de aanvraag van de persoon onder de regeling moet kind-verplaatsing-minstens aantonen met toetsparameters [G]
-        en de persoon heeft op de schaal van zelfredzaamheid voor kinderen een aantal punten voor verplaatsing
-            volgens kinderschaal
+        en de persoon heeft op de schaal van zelfredzaamheid voor kinderen een aantal punten voor verplaatsing in een bewijsstuk
+        en het bewijsstuk is toegelaten onder kinderschaal
         en het aantal is groter dan of gelijk aan G.
 
     regel deelvoorwaarde-oorlogsinvaliditeit met herkomst mb-1999-parkeerkaart-art-1, vergelijk "art. 1, 1°, h) (oorspronkelijk e), in 2003 f))":
     een aanvraag van een persoon onder een regeling toont oorlogsinvaliditeit-minstens aan via oorlogsinvaliditeitsgegevens
         als de aanvraag van de persoon onder de regeling moet oorlogsinvaliditeit-minstens aantonen met toetsparameters [G]
-        en de persoon heeft een oorlogsinvaliditeit van een percentage procent
-            volgens oorlogsinvaliditeit
+        en de persoon heeft een oorlogsinvaliditeit van een percentage procent in een bewijsstuk
+        en het bewijsstuk is toegelaten onder oorlogsinvaliditeit
         en het percentage is groter dan of gelijk aan G.
 
     regel deelvoorwaarde-belrai met herkomst mb-2026-09-16, vergelijk "art. 1, 1°, i)":
     een aanvraag van een persoon onder een regeling toont belrai-na-pensioenleeftijd aan via belrai-gegevens
         als de aanvraag van de persoon onder de regeling moet belrai-na-pensioenleeftijd aantonen met toetsparameters [A, H]
-        en de persoon heeft de wettelijke pensioenleeftijd bereikt
-            volgens belrai
-        en de persoon heeft op de BelRAI Screener een ADL-score van een score
-            volgens belrai
+        en de persoon behoort tot ex:PersoonOpWettelijkePensioenleeftijd in een eerste bewijsstuk
+        en het eerste bewijsstuk is toegelaten onder pensioen
+        en de persoon heeft op de BelRAI Screener een ADL-score van een score in een tweede bewijsstuk
+        en het tweede bewijsstuk is toegelaten onder belrai
         en de score is groter dan of gelijk aan A
-        en de persoon heeft op de BelRAI Screener voor IADL vervoer hulpcode een code
-            volgens belrai
+        en de persoon heeft op de BelRAI Screener voor IADL vervoer hulpcode een code in een derde bewijsstuk
+        en het derde bewijsstuk is toegelaten onder belrai
         en de code is groter dan of gelijk aan H
         en de code is kleiner dan of gelijk aan 6.
 
@@ -226,8 +319,15 @@ de kennisbank parkeerkaart bevat:
     een aanvraag van een persoon onder een regeling toont een voorwaarde aan via een bewijs
         als de aanvraag van de persoon onder de regeling moet de voorwaarde aantonen met toetsparameters een parameters
         en de aanvraag dient het bewijs in
-        en een controleur is onder de regeling toegelaten voor de voorwaarde
-        en de controleur bevestigt het bewijs voor de persoon bij de aanvraag onder de regeling voor de voorwaarde met toetsparameters de parameters.
+        en een bevestiging bevestigt het bewijs in de bevestiging
+        en de bevestiging heeft volgens het dossier als controleur een controleur
+        en de controleur is onder de regeling toegelaten voor de voorwaarde
+        en de bevestiging betreft de persoon de persoon in de bevestiging
+        en de bevestiging betreft de aanvraag de aanvraag in de bevestiging
+        en de bevestiging levert een deelconditie in de bevestiging
+        en de deelconditie is de deelvoorwaarde de voorwaarde
+        en de bevestiging heeft toetsparameters een rdf-lijst in de bevestiging
+        en de rdf-lijst stelt in de bevestiging de lijst de parameters voor.
 
     % --- Beslissing ---
     regel toekenning met herkomst mb-1999-parkeerkaart-art-1, vergelijk "art. 1, 1°: één categorie volstaat":

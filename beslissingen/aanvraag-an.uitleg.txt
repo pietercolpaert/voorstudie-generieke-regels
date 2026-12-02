@@ -1,9 +1,9 @@
 % vraag parkeerkaart bij scenario aanvraag-an
-aanvraag-An van An komt in aanmerking voor de parkeerkaart
-    omdat aanvraag-An van An onder Parkeerkaart-1999 toont invaliditeit-minstens aan via attestgegevens
-        omdat aanvraag-An van An onder Parkeerkaart-1999 moet invaliditeit-minstens aantonen met toetsparameters [80]
-            omdat aanvraag-An is ingediend door An voor Parkeerkaart-1999
-            en aanvraag-An heeft als peildatum 2026-12-01
+ex:aanvraag-An van ex:An komt in aanmerking voor de parkeerkaart
+    omdat ex:aanvraag-An van ex:An onder Parkeerkaart-1999 toont invaliditeit-minstens aan via attestgegevens
+        omdat ex:aanvraag-An van ex:An onder Parkeerkaart-1999 moet invaliditeit-minstens aantonen met toetsparameters [80]
+            omdat ex:aanvraag-An is ingediend door ex:An voor Parkeerkaart-1999
+            en ex:aanvraag-An heeft als peildatum 2026-12-01
             en Parkeerkaart-1999 is van kracht op 2026-12-01
                 omdat Parkeerkaart-1999 geldt vanaf 2000-01-01
                 en 2026-12-01 valt na 2000-01-01
@@ -13,16 +13,18 @@ aanvraag-An van An komt in aanmerking voor de parkeerkaart
                 omdat invaliditeit-minstens geldt onder Parkeerkaart-1999 vanaf 2000-01-01
                 en 2026-12-01 valt na 2000-01-01
                 en het is niet zo dat invaliditeit-minstens geldt onder Parkeerkaart-1999 tot en met een einde en 2026-12-01 valt na het einde
-        en An heeft een blijvende invaliditeit van 85 procent
-            omdat magda-antwoord-123 is toelaatbaar onder attest-handicap
-                omdat magda-antwoord-123 is een magda-antwoord-fod-handicap
+        en ex:An heeft een blijvende invaliditeit van 85 procent in bnode('aanvraag-an.trig', 'magda-fod-handicap-1')
+        en bnode('aanvraag-an.trig', 'magda-fod-handicap-1') is toegelaten onder attest-handicap
+            omdat bnode('aanvraag-an.trig', 'magda-fod-handicap-1') heeft volgens het dossier de soort ex:vb-magda-fod-handicap
+                omdat bnode('aanvraag-an.trig', 'magda-fod-handicap-1') is van de soort ex:vb-magda-fod-handicap
+                en het is niet zo dat bnode('aanvraag-an.trig', 'magda-fod-handicap-1') is van de soort ex:vb-magda-fod-handicap in een graaf
         en 85 >= 80.
 
 % vraag onderbouwing bij scenario aanvraag-an
-aanvraag-An van An onder Parkeerkaart-1999 toont invaliditeit-minstens aan via attestgegevens
-    omdat aanvraag-An van An onder Parkeerkaart-1999 moet invaliditeit-minstens aantonen met toetsparameters [80]
-        omdat aanvraag-An is ingediend door An voor Parkeerkaart-1999
-        en aanvraag-An heeft als peildatum 2026-12-01
+ex:aanvraag-An van ex:An onder Parkeerkaart-1999 toont invaliditeit-minstens aan via attestgegevens
+    omdat ex:aanvraag-An van ex:An onder Parkeerkaart-1999 moet invaliditeit-minstens aantonen met toetsparameters [80]
+        omdat ex:aanvraag-An is ingediend door ex:An voor Parkeerkaart-1999
+        en ex:aanvraag-An heeft als peildatum 2026-12-01
         en Parkeerkaart-1999 is van kracht op 2026-12-01
             omdat Parkeerkaart-1999 geldt vanaf 2000-01-01
             en 2026-12-01 valt na 2000-01-01
@@ -32,9 +34,11 @@ aanvraag-An van An onder Parkeerkaart-1999 toont invaliditeit-minstens aan via a
             omdat invaliditeit-minstens geldt onder Parkeerkaart-1999 vanaf 2000-01-01
             en 2026-12-01 valt na 2000-01-01
             en het is niet zo dat invaliditeit-minstens geldt onder Parkeerkaart-1999 tot en met een einde en 2026-12-01 valt na het einde
-    en An heeft een blijvende invaliditeit van 85 procent
-        omdat magda-antwoord-123 is toelaatbaar onder attest-handicap
-            omdat magda-antwoord-123 is een magda-antwoord-fod-handicap
+    en ex:An heeft een blijvende invaliditeit van 85 procent in bnode('aanvraag-an.trig', 'magda-fod-handicap-1')
+    en bnode('aanvraag-an.trig', 'magda-fod-handicap-1') is toegelaten onder attest-handicap
+        omdat bnode('aanvraag-an.trig', 'magda-fod-handicap-1') heeft volgens het dossier de soort ex:vb-magda-fod-handicap
+            omdat bnode('aanvraag-an.trig', 'magda-fod-handicap-1') is van de soort ex:vb-magda-fod-handicap
+            en het is niet zo dat bnode('aanvraag-an.trig', 'magda-fod-handicap-1') is van de soort ex:vb-magda-fod-handicap in een graaf
     en 85 >= 80.
 
 % vraag ontbrekend bij scenario aanvraag-an

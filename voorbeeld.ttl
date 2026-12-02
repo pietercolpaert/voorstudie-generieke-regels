@@ -61,7 +61,7 @@ ex:regel-parkeerkaart a regels:Regel ;
 # --- Invoer ---
 
 ex:invoer-invaliditeit a regels:Invoer ;
-    regels:naamInUitdrukking "*een persoon* heeft een blijvende invaliditeit van *een percentage* procent" ;
+    regels:naamInUitdrukking "*een persoon* heeft een blijvende invaliditeit van *een percentage* procent in *een bewijsstuk*" ;
     regels:shape ex:InvaliditeitShape ;
     regels:vertrouwensbasis ex:vb-magda-fod-handicap .
 
@@ -70,7 +70,7 @@ ex:InvaliditeitShape a sh:NodeShape ;
     sh:property [ sh:path ex:blijvendeInvaliditeit ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 100 ; sh:maxCount 1 ] .
 
 ex:invoer-ondersteLedematen a regels:Invoer ;
-    regels:naamInUitdrukking "*een persoon* heeft een blijvende invaliditeit van *een percentage* procent door de onderste ledematen" ;
+    regels:naamInUitdrukking "*een persoon* heeft een blijvende invaliditeit door de onderste ledematen van *een percentage* procent in *een bewijsstuk*" ;
     regels:shape ex:OndersteLedematenShape ;
     regels:vertrouwensbasis ex:vb-magda-fod-handicap .
 
@@ -79,16 +79,17 @@ ex:OndersteLedematenShape a sh:NodeShape ;
     sh:property [ sh:path ex:blijvendeInvaliditeitOndersteLedematen ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 100 ; sh:maxCount 1 ] .
 
 ex:invoer-verlamming a regels:Invoer ;
-    regels:naamInUitdrukking "*een persoon* is volledig verlamd aan de bovenste ledematen of geamputeerd" ;
+    regels:naamInUitdrukking "*een persoon* behoort tot *een klasse* in *een bewijsstuk*" ;   # met klasse ex:PersoonVerlamdOfGeamputeerdBovensteLedematen
     regels:shape ex:VerlammingShape ;
     regels:vertrouwensbasis ex:vb-magda-fod-handicap .
 
 ex:VerlammingShape a sh:NodeShape ;
     sh:targetClass person:Person ;
-    sh:property [ sh:path ex:verlamdOfGeamputeerdBovensteLedematen ; sh:datatype xsd:boolean ; sh:maxCount 1 ] .
+    sh:targetClass ex:PersoonVerlamdOfGeamputeerdBovensteLedematen ;
+    sh:class person:Person .
 
 ex:invoer-zelfredzaamheid a regels:Invoer ;
-    regels:naamInUitdrukking "*een persoon* heeft een vermindering van zelfredzaamheid van *een aantal* punten" ;
+    regels:naamInUitdrukking "*een persoon* heeft een vermindering van zelfredzaamheid van *een aantal* punten in *een bewijsstuk*" ;
     regels:shape ex:ZelfredzaamheidShape ;
     regels:vertrouwensbasis ex:vb-magda-fod-handicap .
 
@@ -97,7 +98,7 @@ ex:ZelfredzaamheidShape a sh:NodeShape ;
     sh:property [ sh:path ex:verminderingZelfredzaamheid ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 18 ; sh:maxCount 1 ] .
 
 ex:invoer-verplaatsing a regels:Invoer ;
-    regels:naamInUitdrukking "*een persoon* heeft een vermindering van verplaatsingsmogelijkheden van *een aantal* punten" ;
+    regels:naamInUitdrukking "*een persoon* heeft een vermindering van verplaatsingsmogelijkheden van *een aantal* punten in *een bewijsstuk*" ;
     regels:shape ex:VerplaatsingShape ;
     regels:vertrouwensbasis ex:vb-magda-fod-handicap .
 
@@ -106,7 +107,7 @@ ex:VerplaatsingShape a sh:NodeShape ;
     sh:property [ sh:path ex:verminderingVerplaatsingsmogelijkheden ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 3 ; sh:maxCount 1 ] .
 
 ex:invoer-oorlogsinvaliditeit a regels:Invoer ;
-    regels:naamInUitdrukking "*een persoon* heeft een oorlogsinvaliditeit van *een percentage* procent" ;
+    regels:naamInUitdrukking "*een persoon* heeft een oorlogsinvaliditeit van *een percentage* procent in *een bewijsstuk*" ;
     regels:shape ex:OorlogsinvaliditeitShape ;
     regels:vertrouwensbasis ex:vb-magda-oorlogsinvaliditeit .
 
@@ -115,7 +116,7 @@ ex:OorlogsinvaliditeitShape a sh:NodeShape ;
     sh:property [ sh:path ex:oorlogsinvaliditeit ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 100 ; sh:maxCount 1 ] .
 
 ex:invoer-kindMobiliteit a regels:Invoer ;
-    regels:naamInUitdrukking "*een persoon* heeft op de medico-sociale schaal *een aantal* punten voor mobiliteit en verplaatsing" ;
+    regels:naamInUitdrukking "*een persoon* heeft op de medico-sociale schaal *een aantal* punten voor mobiliteit en verplaatsing in *een bewijsstuk*" ;
     regels:shape ex:KindMobiliteitShape ;
     regels:vertrouwensbasis ex:vb-magda-groeipakket .
 
@@ -124,7 +125,7 @@ ex:KindMobiliteitShape a sh:NodeShape ;
     sh:property [ sh:path ex:medicoSocialeSchaalMobiliteit ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] .
 
 ex:invoer-kindVerplaatsing a regels:Invoer ;
-    regels:naamInUitdrukking "*een persoon* heeft op de schaal van zelfredzaamheid voor kinderen *een aantal* punten voor verplaatsing" ;
+    regels:naamInUitdrukking "*een persoon* heeft op de schaal van zelfredzaamheid voor kinderen *een aantal* punten voor verplaatsing in *een bewijsstuk*" ;
     regels:shape ex:KindVerplaatsingShape ;
     regels:vertrouwensbasis ex:vb-magda-groeipakket .
 
@@ -133,16 +134,17 @@ ex:KindVerplaatsingShape a sh:NodeShape ;
     sh:property [ sh:path ex:zelfredzaamheidKindVerplaatsing ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 3 ; sh:maxCount 1 ] .
 
 ex:invoer-pensioenleeftijd a regels:Invoer ;
-    regels:naamInUitdrukking "*een persoon* heeft de wettelijke pensioenleeftijd bereikt" ;
+    regels:naamInUitdrukking "*een persoon* behoort tot *een klasse* in *een bewijsstuk*" ;   # met klasse ex:PersoonOpWettelijkePensioenleeftijd
     regels:shape ex:PensioenleeftijdShape ;
     regels:vertrouwensbasis ex:vb-magda-pensioendienst .
 
 ex:PensioenleeftijdShape a sh:NodeShape ;
     sh:targetClass person:Person ;
-    sh:property [ sh:path ex:wettelijkePensioenleeftijdBereikt ; sh:datatype xsd:boolean ; sh:maxCount 1 ] .
+    sh:targetClass ex:PersoonOpWettelijkePensioenleeftijd ;
+    sh:class person:Person .
 
 ex:invoer-belraiAdl a regels:Invoer ;
-    regels:naamInUitdrukking "*een persoon* heeft op de BelRAI Screener een ADL-score van *een score*" ;
+    regels:naamInUitdrukking "*een persoon* heeft op de BelRAI Screener een ADL-score van *een score* in *een bewijsstuk*" ;
     regels:shape ex:BelraiAdlShape ;
     regels:vertrouwensbasis ex:vb-magda-belrai .
 
@@ -151,7 +153,7 @@ ex:BelraiAdlShape a sh:NodeShape ;
     sh:property [ sh:path ex:belraiAdlScore ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 6 ; sh:maxCount 1 ] .
 
 ex:invoer-belraiIadlVervoer a regels:Invoer ;
-    regels:naamInUitdrukking "*een persoon* heeft op de BelRAI Screener voor IADL vervoer hulpcode *een code*" ;
+    regels:naamInUitdrukking "*een persoon* heeft op de BelRAI Screener voor IADL vervoer hulpcode *een code* in *een bewijsstuk*" ;
     regels:shape ex:BelraiIadlVervoerShape ;
     regels:vertrouwensbasis ex:vb-magda-belrai .
 
@@ -285,16 +287,31 @@ ex:regel-europese-handicapkaart a regels:Regel ;
     ] .
 
 ex:invoer-erkenning-fod a regels:Invoer ;
-    regels:naamInUitdrukking "*een persoon* heeft een erkenning als persoon met een handicap bij de FOD Sociale Zekerheid" ;
+    regels:naamInUitdrukking "*een persoon* behoort tot *een klasse* in *een bewijsstuk*" ;
+    regels:shape ex:ErkenningFodShape ;
     regels:vertrouwensbasis ex:vb-magda-fod-handicap .
 
+ex:ErkenningFodShape a sh:NodeShape ;
+    sh:targetClass ex:PersoonErkendMetHandicapDoorFod ;
+    sh:class person:Person .
+
 ex:invoer-inschrijving-vaph a regels:Invoer ;
-    regels:naamInUitdrukking "*een persoon* is ingeschreven bij het VAPH" ;
+    regels:naamInUitdrukking "*een persoon* behoort tot *een klasse* in *een bewijsstuk*" ;
+    regels:shape ex:InschrijvingVaphShape ;
     regels:vertrouwensbasis ex:vb-magda-vaph .
 
+ex:InschrijvingVaphShape a sh:NodeShape ;
+    sh:targetClass ex:PersoonIngeschrevenBijVaph ;
+    sh:class person:Person .
+
 ex:invoer-zorgtoeslag a regels:Invoer ;
-    regels:naamInUitdrukking "*een persoon* ontvangt de zorgtoeslag voor kinderen met een specifieke ondersteuningsbehoefte" ;
+    regels:naamInUitdrukking "*een persoon* behoort tot *een klasse* in *een bewijsstuk*" ;
+    regels:shape ex:ZorgtoeslagShape ;
     regels:vertrouwensbasis ex:vb-magda-groeipakket .
+
+ex:ZorgtoeslagShape a sh:NodeShape ;
+    sh:targetClass ex:KindMetZorgtoeslagSpecifiekeOndersteuningsbehoefte ;
+    sh:class person:Person .
 
 ex:dc-erkenning-fod a regels:Deelconditie ;
     regels:naamInUitdrukking "erkenning-fod" ;
@@ -322,20 +339,18 @@ ex:dc-zorgtoeslag a regels:Deelconditie ;
 # Vertrouwensbases (herbruikbaar over regels heen)
 #################################################################
 
-# Route 1: bronraadpleging. naamInUitdrukking = de soort bron ("is een ...").
+# Route 1: bronraadpleging. In een dossier verwijst regels:soort van een bewijsstuk
+# (named graph) rechtstreeks naar de IRI van deze vertrouwensbasis.
 
 ex:vb-magda-fod-handicap a regels:Bronraadpleging ;
-    regels:naamInUitdrukking "magda-antwoord-fod-handicap" ;
     regels:dienst ex:magda-dienst-handicap-attesten ;
     regels:authentiekeBron ex:fod-sociale-zekerheid .
 
 ex:vb-magda-vaph a regels:Bronraadpleging ;
-    regels:naamInUitdrukking "magda-antwoord-vaph" ;
     regels:dienst ex:magda-dienst-vaph ;
     regels:levertBeslissingVan ex:regel-erkenning-vaph .
 
 ex:vb-magda-groeipakket a regels:Bronraadpleging ;
-    regels:naamInUitdrukking "magda-antwoord-groeipakket" ;
     regels:dienst ex:magda-dienst-groeipakket ;
     regels:authentiekeBron cbb:01858365000060 ;   # Opgroeien regie
     regels:levertBeslissingVan ex:regel-zorgtoeslag-specifieke-ondersteuningsbehoefte .
@@ -344,19 +359,19 @@ ex:vb-magda-groeipakket a regels:Bronraadpleging ;
 # (KBO 0224.805.616, wel in het CBB) is stopgezet sinds 30 juni 2018. Wie de
 # gegevens over oorlogsinvaliditeit nu beheert, is nog uit te zoeken.
 ex:vb-magda-oorlogsinvaliditeit a regels:Bronraadpleging ;
-    regels:naamInUitdrukking "magda-antwoord-oorlogsinvaliditeit" ;
     regels:dienst ex:magda-dienst-oorlogsinvaliditeit .
 
 ex:vb-magda-belrai a regels:Bronraadpleging ;
-    regels:naamInUitdrukking "magda-antwoord-belrai" ;
     regels:dienst ex:magda-dienst-belrai .
 
 ex:vb-magda-pensioendienst a regels:Bronraadpleging ;
-    regels:naamInUitdrukking "magda-antwoord-pensioendienst" ;
     regels:dienst ex:magda-dienst-pensioen ;
     regels:authentiekeBron ex:federale-pensioendienst .
 
 # Route 2: verifieerbare verklaring, nagegaan door een toegelaten controleur.
+
+ex:vb-eigen-verklaring a regels:Vertrouwensbasis ;
+    rdfs:label "Eigen verklaring van de betrokkene; geen enkele deelconditie laat ze toe."@nl .
 
 ex:vb-vc-attest-handicap a regels:VerifieerbareVerklaring ;
     regels:verklaringstype ex:AttestHandicapCredential ;
@@ -364,16 +379,16 @@ ex:vb-vc-attest-handicap a regels:VerifieerbareVerklaring ;
     regels:toegelatenControleur ex:attestcontroleur ;
     regels:onthulling regels:BewezenPredicaat .
 
+# De LN-regels noemen de controleur bij zijn IRI.
 ex:attestcontroleur
-    rdfs:label "Attestcontroleur (fictief)"@nl ;
-    regels:naamInUitdrukking "Attestcontroleur" .
+    rdfs:label "Attestcontroleur (fictief)"@nl .
 
 #################################################################
 # Beslissing 1: An, berekend uit een MAGDA-antwoord
 #
-#   eyemind regels/parkeerkaart.ln beslissingen/aanvraag-an.ln
+#   eyemind regels/parkeerkaart.ln beslissingen/aanvraag-an.ln beslissingen/aanvraag-an.trig
 #   eyemind --check-proof beslissingen/aanvraag-an.proof.js \
-#           regels/parkeerkaart.ln beslissingen/aanvraag-an.ln
+#           regels/parkeerkaart.ln beslissingen/aanvraag-an.ln beslissingen/aanvraag-an.trig
 #################################################################
 
 ex:beslissing-an a regels:Beslissing ;
@@ -388,19 +403,21 @@ ex:beslissing-an a regels:Beslissing ;
         regels:bewijsformaat regels:EyemindBewijs ;
         regels:bestand <beslissingen/aanvraag-an.proof.js>
     ] ;
-    regels:steuntOp ex:magda-antwoord-123 .
-
-ex:magda-antwoord-123 a regels:Bewijsstuk ;
-    regels:naamInUitdrukking "magda-antwoord-123" ;
-    regels:aanvaardVolgens ex:vb-magda-fod-handicap ;
-    regels:levert ex:invoer-invaliditeit .
+    # In de uitwisseling (beslissingen/aanvraag-an.trig) is dit bewijsstuk de named
+    # graph _:magda-fod-handicap-1; als blank node bestaat het enkel binnen die uitwisseling.
+    regels:steuntOp [
+        a regels:Bewijsstuk ;
+        regels:soort ex:vb-magda-fod-handicap ;
+        regels:aanvaardVolgens ex:vb-magda-fod-handicap ;
+        regels:levert ex:invoer-invaliditeit
+    ] .
 
 #################################################################
 # Beslissing 2: Bart, bewezen zonder zijn score te delen
 #
-#   eyemind regels/parkeerkaart.ln beslissingen/aanvraag-bart.ln
+#   eyemind regels/parkeerkaart.ln beslissingen/aanvraag-bart.ln beslissingen/aanvraag-bart.trig
 #   eyemind --check-proof beslissingen/aanvraag-bart.proof.js \
-#           regels/parkeerkaart.ln beslissingen/aanvraag-bart.ln
+#           regels/parkeerkaart.ln beslissingen/aanvraag-bart.ln beslissingen/aanvraag-bart.trig
 #################################################################
 
 ex:beslissing-bart a regels:Beslissing ;
@@ -415,19 +432,22 @@ ex:beslissing-bart a regels:Beslissing ;
         regels:bewijsformaat regels:EyemindBewijs ;
         regels:bestand <beslissingen/aanvraag-bart.proof.js>
     ] ;
-    regels:steuntOp ex:zkp-Bart-zelfredzaamheid , ex:bevestiging-Bart .
+    regels:steuntOp ex:zkp-Bart-zelfredzaamheid ,
+        # In de uitwisseling (beslissingen/aanvraag-bart.trig) is deze bevestiging de
+        # named graph _:bevestiging-attestcontroleur-1, die zichzelf beschrijft.
+        [
+            a regels:Bevestiging ;
+            regels:bevestigt ex:zkp-Bart-zelfredzaamheid ;
+            regels:controleur ex:attestcontroleur ;
+            regels:betrokkene ex:Bart ;
+            regels:aanvraag ex:aanvraag-Bart ;
+            regels:levert ex:dc-zelfredzaamheid ;
+            regels:toetsparameters ( 12 ) ;
+            regels:aanvaardVolgens ex:vb-vc-attest-handicap
+        ] .
 
+# De bewijsreferentie die Bart indient (bv. de id van een VC-presentatie).
 ex:zkp-Bart-zelfredzaamheid a regels:Bewijsreferentie ;
-    regels:naamInUitdrukking "zkp-Bart-zelfredzaamheid" ;
-    regels:aanvaardVolgens ex:vb-vc-attest-handicap .
-
-ex:bevestiging-Bart a regels:Bevestiging ;
-    regels:bevestigt ex:zkp-Bart-zelfredzaamheid ;
-    regels:controleur ex:attestcontroleur ;
-    regels:betrokkene ex:Bart ;
-    regels:aanvraag ex:aanvraag-Bart ;
-    regels:levert ex:dc-zelfredzaamheid ;
-    regels:toetsparameters ( 12 ) ;
     regels:aanvaardVolgens ex:vb-vc-attest-handicap .
 
 #################################################################
