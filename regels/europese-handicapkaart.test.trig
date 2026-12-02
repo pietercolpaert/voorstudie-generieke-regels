@@ -2,7 +2,7 @@
 # Graafnamen zijn blank nodes met een leesbaar label: _:<soort bewijsstuk>-<volgnummer>.
 
 @prefix ex:     <https://example.org/> .
-@prefix regels: <https://data.vlaanderen.be/ns/regels#> .
+@prefix regels: <https://example.org/data.vlaanderen.be/ns/regels#> .
 
 _:magda-vaph-1        regels:soort ex:vb-magda-vaph .
 _:magda-groeipakket-1 regels:soort ex:vb-magda-groeipakket .

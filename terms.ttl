@@ -3,6 +3,9 @@
 # Doel: één generiek model waarmee een beslissende dienst een regel publiceert,
 # in eender welk domein, om transparant te maken hoe ze beslist.
 #
+# Namespace: https://example.org/data.vlaanderen.be/ns/regels# is een tijdelijke
+# plaatshouder tot er een definitieve namespace is.
+#
 # Ontwerpprincipes
 #  1. Eigen termen. Geen hergebruik van CCCEV of FnO-steps in dit bestand:
 #     interoperabiliteit volgt later ("eventual interoperability") via de
@@ -29,7 +32,7 @@
 #     bepaalt wat van kracht is. Deelcondities krijgen een stabiele naam, los
 #     van de letter of het nummer in de wettekst, die over versies verschuift.
 
-@prefix regels: <https://data.vlaanderen.be/ns/regels#> .
+@prefix regels: <https://example.org/data.vlaanderen.be/ns/regels#> .
 @prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix owl:    <http://www.w3.org/2002/07/owl#> .
@@ -38,7 +41,7 @@
 @prefix sh:     <http://www.w3.org/ns/shacl#> .
 @prefix dct:    <http://purl.org/dc/terms/> .
 
-<https://data.vlaanderen.be/ns/regels>
+<https://example.org/data.vlaanderen.be/ns/regels>
     a owl:Ontology ;
     rdfs:label "Regels"@nl , "Rules"@en ;
     dct:description "Vocabularium om beslissingsregels te publiceren: hun juridische basis, invoer, deelcondities, vereiste vertrouwensbasis, uitvoerbare uitdrukking en de beslissingen die ze opleveren."@nl .
@@ -50,27 +53,27 @@
 regels:Regel a rdfs:Class ;
     rdfs:label "Regel"@nl , "Rule"@en ;
     rdfs:comment "Een beslissingsregel die een beslissende dienst publiceert om transparant te maken hoe ze beslissingen neemt. Een regel bepaalt uit invoer en deelcondities een beslissing."@nl ;
-    rdfs:isDefinedBy <https://data.vlaanderen.be/ns/regels> .
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
 
 regels:Uitdrukking a rdfs:Class ;
     rdfs:label "Uitdrukking"@nl , "Expression"@en ;
     rdfs:comment "Een uitvoerbare formulering van een regel in een regeltaal, in een apart bestand. Een regel kan meerdere uitdrukkingen hebben, bv. in verschillende talen of versies."@nl ;
-    rdfs:isDefinedBy <https://data.vlaanderen.be/ns/regels> .
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
 
 regels:Invoer a rdfs:Class ;
     rdfs:label "Invoer"@nl , "Input"@en ;
     rdfs:comment "Gegevens die een regel nodig heeft, beschreven met een SHACL-shape en met de vertrouwensbasis waarlangs ze moeten binnenkomen."@nl ;
-    rdfs:isDefinedBy <https://data.vlaanderen.be/ns/regels> .
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
 
 regels:Deelconditie a rdfs:Class ;
     rdfs:label "Deelconditie"@nl , "Sub-condition"@en ;
     rdfs:comment "Een afzonderlijk adresseerbare voorwaarde binnen een regel, met een eigen juridische basis. Een deelconditie kan berekend worden uit invoer, of rechtstreeks bewezen langs een vertrouwensbasis zonder dat de onderliggende gegevens gedeeld worden."@nl ;
-    rdfs:isDefinedBy <https://data.vlaanderen.be/ns/regels> .
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
 
 regels:Uitvoer a rdfs:Class ;
     rdfs:label "Uitvoer"@nl , "Output"@en ;
     rdfs:comment "Beschrijving van de beslissing die een regel oplevert, met een SHACL-shape."@nl ;
-    rdfs:isDefinedBy <https://data.vlaanderen.be/ns/regels> .
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
 
 #################################################################
 # Klassen: vertrouwen
@@ -79,19 +82,19 @@ regels:Uitvoer a rdfs:Class ;
 regels:Vertrouwensbasis a rdfs:Class ;
     rdfs:label "Vertrouwensbasis"@nl , "Trust basis"@en ;
     rdfs:comment "Een soort bewijsstuk dat een regel aanvaardt voor een invoer of een deelconditie: waar de gegevens vandaan moeten komen en hoe hun echtheid nagegaan wordt."@nl ;
-    rdfs:isDefinedBy <https://data.vlaanderen.be/ns/regels> .
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
 
 regels:Bronraadpleging a rdfs:Class ;
     rdfs:subClassOf regels:Vertrouwensbasis ;
     rdfs:label "Bronraadpleging"@nl , "Source consultation"@en ;
     rdfs:comment "Gegevens die de beslissende dienst zelf opvraagt bij een authentieke bron via een dienst, bv. een MAGDA-dienst."@nl ;
-    rdfs:isDefinedBy <https://data.vlaanderen.be/ns/regels> .
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
 
 regels:VerifieerbareVerklaring a rdfs:Class ;
     rdfs:subClassOf regels:Vertrouwensbasis ;
     rdfs:label "Verifieerbare verklaring"@nl , "Verifiable credential"@en ;
     rdfs:comment "Gegevens die de betrokkene zelf aanlevert als (afgeleide presentatie van een) verifieerbare verklaring, uitgegeven door een vertrouwde uitgever. Kan een volledige onthulling zijn, een selectieve onthulling, of een zero-knowledge-bewijs dat enkel een deelconditie bewijst."@nl ;
-    rdfs:isDefinedBy <https://data.vlaanderen.be/ns/regels> .
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
 
 #################################################################
 # Klassen: de beslissing
@@ -100,29 +103,29 @@ regels:VerifieerbareVerklaring a rdfs:Class ;
 regels:Beslissing a rdfs:Class ;
     rdfs:label "Beslissing"@nl , "Decision"@en ;
     rdfs:comment "De uitkomst van het toepassen van een regel op een betrokkene, op een moment, met een bewijs dat een derde kan verifiëren."@nl ;
-    rdfs:isDefinedBy <https://data.vlaanderen.be/ns/regels> .
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
 
 regels:Bewijs a rdfs:Class ;
     rdfs:label "Bewijs"@nl , "Proof"@en ;
     rdfs:comment "Een machinaal controleerbaar bewijs dat een beslissing volgt uit de uitdrukking van de regel en de gebruikte bewijsstukken, bv. een eyemind-bewijs."@nl ;
-    rdfs:isDefinedBy <https://data.vlaanderen.be/ns/regels> .
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
 
 regels:Bewijsstuk a rdfs:Class ;
     rdfs:label "Bewijsstuk"@nl , "Piece of evidence"@en ;
     rdfs:comment "Een concreet stuk dat bij een beslissing gebruikt werd, bv. een MAGDA-antwoord, aanvaard volgens een vertrouwensbasis van de regel. In een uitwisseling is een bewijsstuk een named graph met de gegevens die het aanlevert; bij voorkeur een blank node met een leesbaar label (bv. _:magda-antwoord-1: soort en volgnummer, zonder persoonsgegevens), zodat die gegevens enkel binnen die uitwisseling gelden."@nl ;
-    rdfs:isDefinedBy <https://data.vlaanderen.be/ns/regels> .
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
 
 regels:Bewijsreferentie a rdfs:Class ;
     rdfs:subClassOf regels:Bewijsstuk ;
     rdfs:label "Bewijsreferentie"@nl , "Proof reference"@en ;
     rdfs:comment "Een bewijs dat de betrokkene zelf bij een aanvraag indient, bv. een VC-presentatie of zero-knowledge-bewijs. Op zich telt het niet: pas een bevestiging maakt het bruikbaar."@nl ;
-    rdfs:isDefinedBy <https://data.vlaanderen.be/ns/regels> .
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
 
 regels:Bevestiging a rdfs:Class ;
     rdfs:subClassOf regels:Bewijsstuk ;
     rdfs:label "Bevestiging"@nl , "Confirmation"@en ;
     rdfs:comment "Het resultaat van een controleur die een bewijsreferentie cryptografisch geverifieerd heeft, buiten de regel. Een bevestiging is gebonden aan één betrokkene, aanvraag, deelconditie en set toetsparameters, zodat ze niet hergebruikt kan worden voor een andere aanvraag, persoon of drempel."@nl ;
-    rdfs:isDefinedBy <https://data.vlaanderen.be/ns/regels> .
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
 
 #################################################################
 # Eigenschappen van een regel
@@ -132,58 +135,58 @@ regels:beslissendeDienst a rdf:Property ;
     rdfs:label "beslissende dienst"@nl , "deciding authority"@en ;
     rdfs:comment "De organisatie die volgens deze regel beslist en hem publiceert."@nl ;
     rdfs:domain regels:Regel ;
-    rdfs:isDefinedBy <https://data.vlaanderen.be/ns/regels> .
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
 
 regels:juridischeBasis a rdf:Property ;
     rdfs:label "juridische basis"@nl , "legal basis"@en ;
     rdfs:comment "Het rechtsfragment (bij voorkeur een ELI-IRI tot op artikel of lid) waarop een regel, deelconditie of invoer steunt."@nl ;
-    rdfs:isDefinedBy <https://data.vlaanderen.be/ns/regels> .
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
 
 regels:geldigVanaf a rdf:Property ;
     rdfs:label "geldig vanaf"@nl , "valid from"@en ;
     rdfs:comment "De eerste dag waarop een regel of deelconditie van kracht is, meestal de inwerkingtreding van de rechtsakte die haar invoert. Bepalend is de peildatum van de aanvraag, niet de datum waarop beslist wordt."@nl ;
     rdfs:range xsd:date ;
-    rdfs:isDefinedBy <https://data.vlaanderen.be/ns/regels> .
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
 
 regels:geldigTot a rdf:Property ;
     rdfs:label "geldig tot en met"@nl , "valid until"@en ;
     rdfs:comment "De laatste dag waarop een regel of deelconditie van kracht is. Ontbreekt ze, dan blijft de regel of deelconditie van kracht. Een opheffing beëindigt de geldigheid zonder de regel te verwijderen, zodat oudere beslissingen reproduceerbaar blijven."@nl ;
     rdfs:range xsd:date ;
-    rdfs:isDefinedBy <https://data.vlaanderen.be/ns/regels> .
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
 
 regels:ingevoerdDoor a rdf:Property ;
     rdfs:label "ingevoerd door"@nl , "introduced by"@en ;
     rdfs:comment "De rechtsakte (bij voorkeur een ELI) waarvan de inwerkingtreding de regel of deelconditie van kracht maakt. Kan verschillen van de juridische basis: een wijzigingsbesluit voert een categorie in een bestaand artikel in."@nl ;
-    rdfs:isDefinedBy <https://data.vlaanderen.be/ns/regels> .
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
 
 regels:opgehevenDoor a rdf:Property ;
     rdfs:label "opgeheven door"@nl , "repealed by"@en ;
     rdfs:comment "De rechtsakte (bij voorkeur een ELI) die de regel of deelconditie opheft; samen met regels:geldigTot."@nl ;
-    rdfs:isDefinedBy <https://data.vlaanderen.be/ns/regels> .
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
 
 regels:uitdrukking a rdf:Property ;
     rdfs:label "uitdrukking"@nl , "expression"@en ;
     rdfs:domain regels:Regel ;
     rdfs:range regels:Uitdrukking ;
-    rdfs:isDefinedBy <https://data.vlaanderen.be/ns/regels> .
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
 
 regels:invoer a rdf:Property ;
     rdfs:label "invoer"@nl , "input"@en ;
     rdfs:domain regels:Regel ;
     rdfs:range regels:Invoer ;
-    rdfs:isDefinedBy <https://data.vlaanderen.be/ns/regels> .
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
 
 regels:deelconditie a rdf:Property ;
     rdfs:label "deelconditie"@nl , "sub-condition"@en ;
     rdfs:domain regels:Regel ;
     rdfs:range regels:Deelconditie ;
-    rdfs:isDefinedBy <https://data.vlaanderen.be/ns/regels> .
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
 
 regels:uitvoer a rdf:Property ;
     rdfs:label "uitvoer"@nl , "output"@en ;
     rdfs:domain regels:Regel ;
     rdfs:range regels:Uitvoer ;
-    rdfs:isDefinedBy <https://data.vlaanderen.be/ns/regels> .
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
 
 #################################################################
 # Eigenschappen van uitdrukking, invoer, deelconditie, uitvoer
@@ -192,59 +195,59 @@ regels:uitvoer a rdf:Property ;
 regels:bestand a rdf:Property ;
     rdfs:label "bestand"@nl , "file"@en ;
     rdfs:comment "De IRI waar het bestand met de uitdrukking of het bewijs gepubliceerd is."@nl ;
-    rdfs:isDefinedBy <https://data.vlaanderen.be/ns/regels> .
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
 
 regels:regeltaal a rdf:Property ;
     rdfs:label "regeltaal"@nl , "rule language"@en ;
     rdfs:comment "De taal waarin de uitdrukking geschreven is, als begrip uit een codelijst (bv. Logisch Nederlands)."@nl ;
     rdfs:domain regels:Uitdrukking ;
     rdfs:range skos:Concept ;
-    rdfs:isDefinedBy <https://data.vlaanderen.be/ns/regels> .
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
 
 regels:naamInUitdrukking a rdf:Property ;
     rdfs:label "naam in uitdrukking"@nl , "name in expression"@en ;
     rdfs:comment "De naam waaronder dit element in de uitdrukking voorkomt: de naam van de regeling, het sjabloon van een invoer, de naam van een deelconditie of de vraag die de uitvoer oplevert. Vertrouwensbases, controleurs en klassen noemt een uitdrukking bij hun IRI."@nl ;
     rdfs:range xsd:string ;
-    rdfs:isDefinedBy <https://data.vlaanderen.be/ns/regels> .
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
 
 regels:vertrouwenskader a rdf:Property ;
     rdfs:label "vertrouwenskader"@nl , "trust scope"@en ;
     rdfs:comment "De naam van het kader in de uitdrukking waaronder een bewijsstuk toegelaten moet zijn opdat zijn gegevens voor een invoer of deelconditie meetellen (in Logisch Nederlands: 'het bewijsstuk is toegelaten onder KADER')."@nl ;
     rdfs:range xsd:string ;
-    rdfs:isDefinedBy <https://data.vlaanderen.be/ns/regels> .
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
 
 regels:shape a rdf:Property ;
     rdfs:label "shape"@nl , "shape"@en ;
     rdfs:comment "De SHACL-shape die de gegevens van een invoer of uitvoer beschrijft, uitgedrukt over OSLO-klassen en -eigenschappen."@nl ;
     rdfs:range sh:NodeShape ;
-    rdfs:isDefinedBy <https://data.vlaanderen.be/ns/regels> .
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
 
 regels:vertrouwensbasis a rdf:Property ;
     rdfs:label "vertrouwensbasis"@nl , "trust basis"@en ;
     rdfs:comment "Een soort bewijsstuk waarlangs de gegevens van een invoer aanvaard worden."@nl ;
     rdfs:domain regels:Invoer ;
     rdfs:range regels:Vertrouwensbasis ;
-    rdfs:isDefinedBy <https://data.vlaanderen.be/ns/regels> .
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
 
 regels:berekendUit a rdf:Property ;
     rdfs:label "berekend uit"@nl , "computed from"@en ;
     rdfs:comment "Invoer waaruit de regel de deelconditie kan berekenen."@nl ;
     rdfs:domain regels:Deelconditie ;
     rdfs:range regels:Invoer ;
-    rdfs:isDefinedBy <https://data.vlaanderen.be/ns/regels> .
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
 
 regels:bewijsbaarDoor a rdf:Property ;
     rdfs:label "bewijsbaar door"@nl , "provable by"@en ;
     rdfs:comment "Een soort bewijsstuk waarmee de deelconditie rechtstreeks bewezen mag worden, zonder de onderliggende invoer te delen (bv. een zero-knowledge-bewijs)."@nl ;
     rdfs:domain regels:Deelconditie ;
     rdfs:range regels:Vertrouwensbasis ;
-    rdfs:isDefinedBy <https://data.vlaanderen.be/ns/regels> .
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
 
 regels:toetsparameters a rdf:Property ;
     rdfs:label "toetsparameters"@nl , "test parameters"@en ;
     rdfs:comment "De geordende lijst parameters waarmee een deelconditie getoetst wordt, bv. ( 80 ) voor een drempel of ( peildatum grens ). Een bevestiging draagt dezelfde lijst, zodat een bewijs voor een andere drempel niet meetelt. Een nieuwe versie van een regel met andere drempels is zo zichtbaar als data."@nl ;
     rdfs:range rdf:List ;
-    rdfs:isDefinedBy <https://data.vlaanderen.be/ns/regels> .
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
 
 #################################################################
 # Eigenschappen van een vertrouwensbasis
@@ -254,44 +257,44 @@ regels:dienst a rdf:Property ;
     rdfs:label "dienst"@nl , "service"@en ;
     rdfs:comment "De dienst waarlangs een bron geraadpleegd wordt, bv. een MAGDA-dienst."@nl ;
     rdfs:domain regels:Bronraadpleging ;
-    rdfs:isDefinedBy <https://data.vlaanderen.be/ns/regels> .
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
 
 regels:authentiekeBron a rdf:Property ;
     rdfs:label "authentieke bron"@nl , "authentic source"@en ;
     rdfs:domain regels:Bronraadpleging ;
-    rdfs:isDefinedBy <https://data.vlaanderen.be/ns/regels> .
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
 
 regels:verklaringstype a rdf:Property ;
     rdfs:label "verklaringstype"@nl , "credential type"@en ;
     rdfs:comment "Het type verifieerbare verklaring dat aanvaard wordt."@nl ;
     rdfs:domain regels:VerifieerbareVerklaring ;
-    rdfs:isDefinedBy <https://data.vlaanderen.be/ns/regels> .
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
 
 regels:vertrouwdeUitgever a rdf:Property ;
     rdfs:label "vertrouwde uitgever"@nl , "trusted issuer"@en ;
     rdfs:comment "Een uitgever, of een lijst van vertrouwde uitgevers, waarvan verklaringen aanvaard worden."@nl ;
     rdfs:domain regels:VerifieerbareVerklaring ;
-    rdfs:isDefinedBy <https://data.vlaanderen.be/ns/regels> .
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
 
 regels:toegelatenControleur a rdf:Property ;
     rdfs:label "toegelaten controleur"@nl , "admitted verifier"@en ;
     rdfs:comment "Een controleur die verklaringen van deze soort cryptografisch mag verifiëren en het resultaat als bevestiging mag aanleveren. Waar de vertrouwde uitgever zegt wie de verklaring mag uitgeven, zegt de toegelaten controleur wie ze mag nagaan."@nl ;
     rdfs:domain regels:VerifieerbareVerklaring ;
-    rdfs:isDefinedBy <https://data.vlaanderen.be/ns/regels> .
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
 
 regels:onthulling a rdf:Property ;
     rdfs:label "onthulling"@nl , "disclosure"@en ;
     rdfs:comment "Hoeveel de betrokkene moet onthullen: volledig, selectief, of enkel een bewezen predicaat (zero-knowledge)."@nl ;
     rdfs:domain regels:VerifieerbareVerklaring ;
     rdfs:range skos:Concept ;
-    rdfs:isDefinedBy <https://data.vlaanderen.be/ns/regels> .
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
 
 regels:levertBeslissingVan a rdf:Property ;
     rdfs:label "levert beslissing van"@nl , "delivers decision of"@en ;
     rdfs:comment "De vertrouwensbasis levert beslissingen die genomen zijn volgens die andere regel. Zo worden regels samengesteld: de beslissing van de ene regel is de invoer van de andere."@nl ;
     rdfs:domain regels:Vertrouwensbasis ;
     rdfs:range regels:Regel ;
-    rdfs:isDefinedBy <https://data.vlaanderen.be/ns/regels> .
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
 
 #################################################################
 # Eigenschappen van een beslissing
@@ -301,87 +304,87 @@ regels:volgensRegel a rdf:Property ;
     rdfs:label "volgens regel"@nl , "according to rule"@en ;
     rdfs:domain regels:Beslissing ;
     rdfs:range regels:Regel ;
-    rdfs:isDefinedBy <https://data.vlaanderen.be/ns/regels> .
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
 
 regels:betrokkene a rdf:Property ;
     rdfs:label "betrokkene"@nl , "subject"@en ;
     rdfs:comment "Over wie of wat een beslissing of bevestiging gaat."@nl ;
-    rdfs:isDefinedBy <https://data.vlaanderen.be/ns/regels> .
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
 
 regels:aanvraag a rdf:Property ;
     rdfs:label "aanvraag"@nl , "application"@en ;
     rdfs:comment "De aanvraag waarover een beslissing genomen wordt, of waarvoor een bevestiging geldt."@nl ;
-    rdfs:isDefinedBy <https://data.vlaanderen.be/ns/regels> .
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
 
 regels:uitkomst a rdf:Property ;
     rdfs:label "uitkomst"@nl , "outcome"@en ;
     rdfs:comment "De uitkomst van de beslissing, zoals beschreven door de uitvoer van de regel."@nl ;
     rdfs:domain regels:Beslissing ;
-    rdfs:isDefinedBy <https://data.vlaanderen.be/ns/regels> .
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
 
 regels:peildatum a rdf:Property ;
     rdfs:label "peildatum"@nl , "reference date"@en ;
     rdfs:comment "De datum waarop de regel toegepast wordt. Ze bepaalt welke regel en welke deelcondities van kracht zijn (regels:geldigVanaf, regels:geldigTot), los van de datum waarop beslist wordt."@nl ;
     rdfs:range xsd:date ;
-    rdfs:isDefinedBy <https://data.vlaanderen.be/ns/regels> .
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
 
 regels:beslistOp a rdf:Property ;
     rdfs:label "beslist op"@nl , "decided at"@en ;
     rdfs:domain regels:Beslissing ;
     rdfs:range xsd:dateTime ;
-    rdfs:isDefinedBy <https://data.vlaanderen.be/ns/regels> .
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
 
 regels:bewijs a rdf:Property ;
     rdfs:label "bewijs"@nl , "proof"@en ;
     rdfs:domain regels:Beslissing ;
     rdfs:range regels:Bewijs ;
-    rdfs:isDefinedBy <https://data.vlaanderen.be/ns/regels> .
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
 
 regels:bewijsformaat a rdf:Property ;
     rdfs:label "bewijsformaat"@nl , "proof format"@en ;
     rdfs:comment "Het formaat van het bewijs en dus de controleur waarmee het nagegaan kan worden (bv. eyemind-bewijs)."@nl ;
     rdfs:domain regels:Bewijs ;
     rdfs:range skos:Concept ;
-    rdfs:isDefinedBy <https://data.vlaanderen.be/ns/regels> .
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
 
 regels:steuntOp a rdf:Property ;
     rdfs:label "steunt op"@nl , "relies on"@en ;
     rdfs:comment "Een bewijsstuk dat voor de beslissing gebruikt werd."@nl ;
     rdfs:domain regels:Beslissing ;
     rdfs:range regels:Bewijsstuk ;
-    rdfs:isDefinedBy <https://data.vlaanderen.be/ns/regels> .
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
 
 regels:soort a rdf:Property ;
     rdfs:label "soort"@nl , "kind"@en ;
     rdfs:comment "De soort bewijsstuk, als vertrouwensbasis, zoals opgegeven door wie het dossier samenstelt. Een regel laat de gegevens van het bewijsstuk enkel toe als die soort een vertrouwensbasis van de invoer is. Staat in dezelfde uitwisseling als het bewijsstuk zelf."@nl ;
     rdfs:domain regels:Bewijsstuk ;
     rdfs:range regels:Vertrouwensbasis ;
-    rdfs:isDefinedBy <https://data.vlaanderen.be/ns/regels> .
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
 
 regels:aanvaardVolgens a rdf:Property ;
     rdfs:label "aanvaard volgens"@nl , "accepted under"@en ;
     rdfs:comment "De vertrouwensbasis van de regel waaronder dit bewijsstuk aanvaard werd."@nl ;
     rdfs:domain regels:Bewijsstuk ;
     rdfs:range regels:Vertrouwensbasis ;
-    rdfs:isDefinedBy <https://data.vlaanderen.be/ns/regels> .
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
 
 regels:levert a rdf:Property ;
     rdfs:label "levert"@nl , "provides"@en ;
     rdfs:comment "De invoer of deelconditie waarvoor dit bewijsstuk gegevens of een bewijs aanleverde."@nl ;
     rdfs:domain regels:Bewijsstuk ;
-    rdfs:isDefinedBy <https://data.vlaanderen.be/ns/regels> .
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
 
 regels:bevestigt a rdf:Property ;
     rdfs:label "bevestigt"@nl , "confirms"@en ;
     rdfs:domain regels:Bevestiging ;
     rdfs:range regels:Bewijsreferentie ;
-    rdfs:isDefinedBy <https://data.vlaanderen.be/ns/regels> .
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
 
 regels:controleur a rdf:Property ;
     rdfs:label "controleur"@nl , "verifier"@en ;
     rdfs:comment "Wie de bewijsreferentie geverifieerd heeft."@nl ;
     rdfs:domain regels:Bevestiging ;
-    rdfs:isDefinedBy <https://data.vlaanderen.be/ns/regels> .
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
 
 #################################################################
 # Codelijsten

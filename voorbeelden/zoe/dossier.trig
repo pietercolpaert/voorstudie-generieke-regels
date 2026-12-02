@@ -1,5 +1,5 @@
 @prefix ex:     <https://example.org/> .
-@prefix regels: <https://data.vlaanderen.be/ns/regels#> .
+@prefix regels: <https://example.org/data.vlaanderen.be/ns/regels#> .
 
 # Het bewijsstuk zegt in zijn eigen graaf dat het een MAGDA-antwoord is.
 # De standaardgraaf zegt niets: de soort telt dus niet.

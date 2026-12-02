@@ -4,7 +4,7 @@
 # welke controleur ze leverde, zegt de dienst in de standaardgraaf.
 
 @prefix ex:     <https://example.org/> .
-@prefix regels: <https://data.vlaanderen.be/ns/regels#> .
+@prefix regels: <https://example.org/data.vlaanderen.be/ns/regels#> .
 
 _:bevestiging-attestcontroleur-1 regels:controleur ex:attestcontroleur .
 

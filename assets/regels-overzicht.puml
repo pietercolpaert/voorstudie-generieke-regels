@@ -13,12 +13,7 @@ skinparam class {
   FontColor #313231
   StereotypeFontColor #8A8F99
 }
-skinparam package {
-  BorderColor #D6DEEA
-  FontColor #52606F
-}
 
-package "De regel" {
   class "regels:Regel" as Regel {
     regels:beslissendeDienst
     regels:juridischeBasis : ELI
@@ -46,75 +41,76 @@ package "De regel" {
     regels:naamInUitdrukking
   }
   class "sh:NodeShape" as Shape <<extern>>
-}
 
-package "Vertrouwen" {
-  class "regels:Vertrouwensbasis" as Vertrouwensbasis {
+  class "regels:Vertrouwensbasis" as Vertrouwensbasis #EEF4FB {
     regels:levertBeslissingVan : regels:Regel [0..1]
   }
-  class "regels:Bronraadpleging" as Bronraadpleging {
+  class "regels:Bronraadpleging" as Bronraadpleging #EEF4FB {
     regels:dienst
     regels:authentiekeBron
   }
-  class "regels:VerifieerbareVerklaring" as VerifieerbareVerklaring {
+  class "regels:VerifieerbareVerklaring" as VerifieerbareVerklaring #EEF4FB {
     regels:verklaringstype
     regels:vertrouwdeUitgever
     regels:toegelatenControleur
     regels:onthulling : regels:Onthulling
   }
-}
 
-package "De beslissing" {
-  class "regels:Beslissing" as Beslissing {
+  class "regels:Beslissing" as Beslissing #FFF6E6 {
     regels:aanvraag
     regels:betrokkene
     regels:peildatum : xsd:date
     regels:beslistOp : xsd:dateTime
     regels:uitkomst
   }
-  class "regels:Bewijs" as Bewijs {
+  class "regels:Bewijs" as Bewijs #FFF6E6 {
     regels:bewijsformaat : regels:Bewijsformaat
     regels:bestand : IRI
   }
-  class "regels:Bewijsstuk" as Bewijsstuk {
+  class "regels:Bewijsstuk" as Bewijsstuk #FFF6E6 {
     regels:soort : regels:Vertrouwensbasis
     regels:aanvaardVolgens : regels:Vertrouwensbasis
   }
-  class "regels:Bewijsreferentie" as Bewijsreferentie
-  class "regels:Bevestiging" as Bevestiging {
+  class "regels:Bewijsreferentie" as Bewijsreferentie #FFF6E6
+  class "regels:Bevestiging" as Bevestiging #FFF6E6 {
     regels:controleur
     regels:betrokkene
     regels:aanvraag
     regels:toetsparameters : rdf:List
   }
-}
 
-Regel --> "1..*" Uitdrukking : regels:uitdrukking
-Regel --> "*" Invoer : regels:invoer
-Regel --> "*" Deelconditie : regels:deelconditie
-Regel --> "1" Uitvoer : regels:uitvoer
-Invoer --> "1" Shape : regels:shape
-Uitvoer --> "1" Shape : regels:shape
-Invoer --> "1..*" Vertrouwensbasis : regels:vertrouwensbasis
-Deelconditie --> "*" Invoer : regels:berekendUit
-Deelconditie --> "*" Vertrouwensbasis : regels:bewijsbaarDoor
+Regel -down-> "1..*" Uitdrukking : regels:uitdrukking
+Regel -down-> "*" Invoer : regels:invoer
+Regel -down-> "*" Deelconditie : regels:deelconditie
+Regel -down-> "1" Uitvoer : regels:uitvoer
+Invoer -down-> "1" Shape : regels:shape
+Uitvoer -down-> "1" Shape : regels:shape
+Deelconditie -left-> "*" Invoer : regels:berekendUit
+Invoer -down-> "1..*" Vertrouwensbasis : regels:vertrouwensbasis
+Deelconditie -down-> "*" Vertrouwensbasis : regels:bewijsbaarDoor
 
-Vertrouwensbasis <|-- Bronraadpleging
-Vertrouwensbasis <|-- VerifieerbareVerklaring
+Vertrouwensbasis <|-down- Bronraadpleging
+Vertrouwensbasis <|-down- VerifieerbareVerklaring
 
-Beslissing --> "1" Regel : regels:volgensRegel
-Beslissing --> "1..*" Bewijs : regels:bewijs
-Beslissing --> "*" Bewijsstuk : regels:steuntOp
-Bewijsstuk --> Invoer : regels:levert
-Bewijsstuk <|-- Bewijsreferentie
-Bewijsstuk <|-- Bevestiging
-Bevestiging --> "1" Bewijsreferentie : regels:bevestigt
-Bevestiging --> "1" Deelconditie : regels:levert
+Beslissing -up-> "1" Regel : regels:volgensRegel
+Beslissing -down-> "1..*" Bewijs : regels:bewijs
+Beslissing -down-> "*" Bewijsstuk : regels:steuntOp
+Bewijsstuk -up-> Invoer : regels:levert
+Bewijsstuk <|-down- Bewijsreferentie
+Bewijsstuk <|-down- Bevestiging
+Bevestiging -left-> "1" Bewijsreferentie : regels:bevestigt
+Bevestiging -up-> "1" Deelconditie : regels:levert
 
-note bottom of Bewijsstuk
+Bronraadpleging -[hidden]down- Beslissing
+VerifieerbareVerklaring -[hidden]down- Beslissing
+
+note right of Bewijsstuk
   In een dossier (TriG) is elk bewijsstuk een named graph,
   bij voorkeur een blank node (_:magda-antwoord-1).
   regels:soort en regels:controleur tellen alleen
   uit de standaardgraaf.
 end note
+legend top left
+  <back:#FFFFFF> de regel </back>  <back:#EEF4FB> vertrouwen </back>  <back:#FFF6E6> de beslissing </back>
+endlegend
 @enduml

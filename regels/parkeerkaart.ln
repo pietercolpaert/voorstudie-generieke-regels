@@ -100,7 +100,7 @@ de sjablonen zijn:
 
 de prefixen zijn:
     ex is https://example.org/.
-    regels is https://data.vlaanderen.be/ns/regels#.
+    regels is https://example.org/data.vlaanderen.be/ns/regels#.
     rdf is http://www.w3.org/1999/02/22-rdf-syntax-ns#.
 
 de RDF-eigenschappen zijn:

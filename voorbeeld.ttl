@@ -18,7 +18,7 @@
 # Alles onder ex: is een plaatshouder: domeineigenschappen die nog een OSLO-term
 # moeten krijgen, organisaties zonder CBB-URI, MAGDA-diensten en VC-types.
 
-@prefix regels: <https://data.vlaanderen.be/ns/regels#> .
+@prefix regels: <https://example.org/data.vlaanderen.be/ns/regels#> .
 @prefix sh:     <http://www.w3.org/ns/shacl#> .
 @prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
 @prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .

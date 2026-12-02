@@ -3,7 +3,7 @@
 # node als naam: de triples gelden enkel binnen deze uitwisseling.
 
 @prefix ex:     <https://example.org/> .
-@prefix regels: <https://data.vlaanderen.be/ns/regels#> .
+@prefix regels: <https://example.org/data.vlaanderen.be/ns/regels#> .
 
 _:magda-fod-handicap-1 regels:soort ex:vb-magda-fod-handicap .
 

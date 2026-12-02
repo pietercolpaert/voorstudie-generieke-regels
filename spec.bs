@@ -1,6 +1,6 @@
 <pre class=metadata>
 Title: OSLO Regels: beslissingsregels publiceren, uitvoeren en bewijzen
-Shortname: OSLO-RL
+Shortname: regels
 Level: none
 Status: LS
 URL: https://www.pieter.pm/voorstudie-generieke-regels/
@@ -31,8 +31,9 @@ controleurs kunnen nagaan *hoe* ze beslist, en *dat* een concrete beslissing uit
 Een gepubliceerde regel bestaat uit drie lagen:
 
 1. Een **beschrijving in RDF** met het vocabularium `regels:` (namespace
-    `https://data.vlaanderen.be/ns/regels#`): de juridische basis, de geldigheid, de invoer, de
-    deelcondities, de vertrouwensbasis van elk gegeven en de uitvoer.
+    `https://example.org/data.vlaanderen.be/ns/regels#`, een tijdelijke plaatshouder tot er een
+    definitieve namespace is): de juridische basis, de geldigheid, de invoer, de deelcondities, de
+    vertrouwensbasis van elk gegeven en de uitvoer.
 2. Een **uitdrukking** in een uitvoerbare regeltaal, in een apart bestand. Deze specificatie
     beschrijft [[#logisch-nederlands|Logisch Nederlands]] (LN), uitgevoerd met
     [eyemind](https://github.com/eyereasoner/eyemind).
@@ -93,8 +94,8 @@ Deze specificatie onderscheidt de volgende rollen:
 # Overzicht van het model # {#overzicht}
 
 <figure>
-  <img src="assets/regels-overzicht.svg" alt="UML-klassediagram van het regels-vocabularium: de regel met uitdrukking, invoer, deelcondities en uitvoer; de vertrouwensbases; en de beslissing met bewijs, bewijsstukken, bewijsreferenties en bevestigingen.">
-  <figcaption>Overzicht van het vocabularium. Het diagram wordt gebouwd uit <code>assets/regels-overzicht.puml</code> (PlantUML).</figcaption>
+  <a href="assets/regels-overzicht.svg"><img src="assets/regels-overzicht.svg" style="width: 100%; height: auto;" alt="UML-klassediagram van het regels-vocabularium: de regel met uitdrukking, invoer, deelcondities en uitvoer; de vertrouwensbases; en de beslissing met bewijs, bewijsstukken, bewijsreferenties en bevestigingen."></a>
+  <figcaption>Overzicht van het vocabularium. Klik op het diagram om het op volle grootte te openen. Het wordt gebouwd uit <code>assets/regels-overzicht.puml</code> (PlantUML).</figcaption>
 </figure>
 
 Het volledige vocabularium staat in `terms.ttl`; [[#vocabularium]] vat het samen.
@@ -304,7 +305,7 @@ Het dossier bij de aanvraag van An (`beslissingen/aanvraag-an.trig`):
 
 <pre highlight=turtle>
 @prefix ex:     &lt;https://example.org/> .
-@prefix regels: &lt;https://data.vlaanderen.be/ns/regels#> .
+@prefix regels: &lt;https://example.org/data.vlaanderen.be/ns/regels#> .
 
 _:magda-fod-handicap-1 regels:soort ex:vb-magda-fod-handicap .
 

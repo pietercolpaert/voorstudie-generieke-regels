@@ -1,5 +1,5 @@
 @prefix ex:     <https://example.org/> .
-@prefix regels: <https://data.vlaanderen.be/ns/regels#> .
+@prefix regels: <https://example.org/data.vlaanderen.be/ns/regels#> .
 
 # De VAPH-inschrijving van Eva: de beslissing van een andere dienst, als invoer.
 _:magda-vaph-1 regels:soort ex:vb-magda-vaph .

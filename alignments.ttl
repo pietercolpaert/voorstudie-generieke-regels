@@ -9,7 +9,7 @@
 #  - CCCEV 2.2.0  https://semiceu.github.io/CCCEV/releases/2.2.0/voc/cccev-ap.ttl
 #  - FnO-steps    https://spec.knows.idlab.ugent.be/fno-steps/latest/ontology.ttl
 
-@prefix regels:    <https://data.vlaanderen.be/ns/regels#> .
+@prefix regels:    <https://example.org/data.vlaanderen.be/ns/regels#> .
 @prefix cccev:     <http://data.europa.eu/m8g/> .
 @prefix fno-steps: <https://w3id.org/imec/ns/fno-steps#> .
 @prefix prov:      <http://www.w3.org/ns/prov#> .

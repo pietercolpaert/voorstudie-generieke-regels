@@ -1,5 +1,5 @@
 @prefix ex:     <https://example.org/> .
-@prefix regels: <https://data.vlaanderen.be/ns/regels#> .
+@prefix regels: <https://example.org/data.vlaanderen.be/ns/regels#> .
 
 # Dirk geeft zelf een percentage op. Het bewijsstuk is van de soort "eigen verklaring",
 # en die soort laat geen enkele deelconditie toe.

@@ -1,5 +1,5 @@
 @prefix ex:     <https://example.org/> .
-@prefix regels: <https://data.vlaanderen.be/ns/regels#> .
+@prefix regels: <https://example.org/data.vlaanderen.be/ns/regels#> .
 
 # Twee bewijsstukken: de pensioendienst en de BelRAI Screener.
 _:magda-pensioendienst-1 regels:soort ex:vb-magda-pensioendienst .

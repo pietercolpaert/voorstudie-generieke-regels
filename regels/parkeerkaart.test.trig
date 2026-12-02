@@ -10,7 +10,7 @@
 #   eyemind parkeerkaart.ln parkeerkaart.test.ln parkeerkaart.test.trig
 
 @prefix ex:     <https://example.org/> .
-@prefix regels: <https://data.vlaanderen.be/ns/regels#> .
+@prefix regels: <https://example.org/data.vlaanderen.be/ns/regels#> .
 
 # --- Standaardgraaf: van welke soort is elk bewijsstuk ---
 
