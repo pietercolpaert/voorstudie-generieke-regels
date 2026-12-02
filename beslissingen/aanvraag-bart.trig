@@ -1,0 +1,17 @@
+# Bevestiging bij de aanvraag van Bart. De Attestcontroleur heeft het
+# zero-knowledge-bewijs cryptografisch geverifieerd (buiten de regel) en levert
+# deze bevestiging. De bevestiging is een named graph die zichzelf beschrijft;
+# welke controleur ze leverde, zegt de dienst in de standaardgraaf.
+
+@prefix ex:     <https://example.org/> .
+@prefix regels: <https://data.vlaanderen.be/ns/regels#> .
+
+_:bevestiging-attestcontroleur-1 regels:controleur ex:attestcontroleur .
+
+_:bevestiging-attestcontroleur-1 {
+    _:bevestiging-attestcontroleur-1 regels:bevestigt ex:zkp-Bart-zelfredzaamheid ;
+        regels:betrokkene ex:Bart ;
+        regels:aanvraag ex:aanvraag-Bart ;
+        regels:levert ex:dc-zelfredzaamheid ;
+        regels:toetsparameters ( 12 ) .
+}

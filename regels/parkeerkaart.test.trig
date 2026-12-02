@@ -1,0 +1,151 @@
+# Testdossier voor parkeerkaart.ln: één named graph per bewijsstuk.
+#
+# Graafnamen zijn blank nodes: hun triples gelden enkel binnen deze uitwisseling.
+# Conventie voor het label: _:<soort bewijsstuk>-<volgnummer>, zonder persoonsgegevens,
+# zodat een mens het bewijsstuk herkent. De regel leest het label nooit: wat telt is
+# de soort (regels:soort) in de standaardgraaf. Een blank node geldt binnen één bestand,
+# dus de soort en de graaf moeten in hetzelfde bestand staan.
+#
+# Uitvoeren met:
+#   eyemind parkeerkaart.ln parkeerkaart.test.ln parkeerkaart.test.trig
+
+@prefix ex:     <https://example.org/> .
+@prefix regels: <https://data.vlaanderen.be/ns/regels#> .
+
+# --- Standaardgraaf: van welke soort is elk bewijsstuk ---
+
+_:magda-fod-handicap-1        regels:soort ex:vb-magda-fod-handicap .
+_:magda-fod-handicap-2        regels:soort ex:vb-magda-fod-handicap .
+_:magda-fod-handicap-3        regels:soort ex:vb-magda-fod-handicap .
+_:magda-fod-handicap-4        regels:soort ex:vb-magda-fod-handicap .
+_:magda-fod-handicap-5        regels:soort ex:vb-magda-fod-handicap .
+_:magda-fod-handicap-6        regels:soort ex:vb-magda-fod-handicap .
+_:magda-groeipakket-1         regels:soort ex:vb-magda-groeipakket .
+_:magda-groeipakket-2         regels:soort ex:vb-magda-groeipakket .
+_:magda-oorlogsinvaliditeit-1 regels:soort ex:vb-magda-oorlogsinvaliditeit .
+_:magda-belrai-1              regels:soort ex:vb-magda-belrai .
+_:magda-belrai-2              regels:soort ex:vb-magda-belrai .
+_:magda-belrai-3              regels:soort ex:vb-magda-belrai .
+_:magda-pensioendienst-1      regels:soort ex:vb-magda-pensioendienst .
+_:magda-pensioendienst-2      regels:soort ex:vb-magda-pensioendienst .
+_:eigen-verklaring-1          regels:soort ex:vb-eigen-verklaring .
+# _:onbekende-bron-1 heeft bewust geen soort.
+
+# --- Bewijsstukken ---
+
+# a) An: boven de drempel.
+_:magda-fod-handicap-1 { ex:An ex:blijvendeInvaliditeit 85 . }
+
+# Cas: onder beide drempels.
+_:magda-fod-handicap-2 {
+    ex:Cas ex:blijvendeInvaliditeit 60 ;
+           ex:blijvendeInvaliditeitOndersteLedematen 40 .
+}
+
+# Dirk: hoog percentage, maar enkel als eigen verklaring.
+_:eigen-verklaring-1 { ex:Dirk ex:blijvendeInvaliditeit 90 . }
+
+# Ella: hoog percentage uit een bewijsstuk waarvan de soort niet opgegeven is.
+_:onbekende-bron-1 { ex:Ella ex:blijvendeInvaliditeit 95 . }
+
+# b) Gijs: precies op de drempel van de onderste ledematen.
+_:magda-fod-handicap-3 { ex:Gijs ex:blijvendeInvaliditeitOndersteLedematen 50 . }
+
+# c) Jan: verlamming van de bovenste ledematen (ja/nee-gegeven als klasse).
+_:magda-fod-handicap-4 { ex:Jan a ex:PersoonVerlamdOfGeamputeerdBovensteLedematen . }
+
+# e) Kim: verplaatsingsmogelijkheden verminderd met 2 punten.
+_:magda-fod-handicap-5 { ex:Kim ex:verminderingVerplaatsingsmogelijkheden 2 . }
+
+# f) Sam: kinderschaal, maar uit een FOD-antwoord: verkeerd kader, telt niet.
+_:magda-fod-handicap-6 { ex:Sam ex:medicoSocialeSchaalMobiliteit 4 . }
+
+# f) Lien en g) Mo: kinderschalen uit het Groeipakket.
+_:magda-groeipakket-1 { ex:Lien ex:medicoSocialeSchaalMobiliteit 2 . }
+_:magda-groeipakket-2 { ex:Mo ex:zelfredzaamheidKindVerplaatsing 3 . }
+
+# h) Noor: 55 % oorlogsinvaliditeit.
+_:magda-oorlogsinvaliditeit-1 { ex:Noor ex:oorlogsinvaliditeit 55 . }
+
+# i) Omer: pensioenleeftijd, ADL 3, IADL vervoer maximale hulp (5).
+_:magda-pensioendienst-1 { ex:Omer a ex:PersoonOpWettelijkePensioenleeftijd . }
+_:magda-belrai-1 {
+    ex:Omer ex:belraiAdlScore 3 ;
+            ex:belraiIadlVervoerHulpcode 5 .
+}
+
+# i) Paul: hulpcode 8 ("kwam niet voor") telt niet.
+_:magda-pensioendienst-2 { ex:Paul a ex:PersoonOpWettelijkePensioenleeftijd . }
+_:magda-belrai-2 {
+    ex:Paul ex:belraiAdlScore 4 ;
+            ex:belraiIadlVervoerHulpcode 8 .
+}
+
+# i) Rita: voldoende scores, maar geen bewijs van de pensioenleeftijd.
+_:magda-belrai-3 {
+    ex:Rita ex:belraiAdlScore 5 ;
+            ex:belraiIadlVervoerHulpcode 6 .
+}
+
+# --- Aanvalsgevallen: wat een bewijsstuk over zichzelf zegt, telt niet ---
+
+# Zoe: het bewijsstuk geeft zichzelf een soort; het dossier zegt niets.
+_:zelfverklaard-1 {
+    _:zelfverklaard-1 regels:soort ex:vb-magda-fod-handicap .
+    ex:Zoe ex:blijvendeInvaliditeit 99 .
+}
+
+# --- Bevestigingen van controleurs ---
+# Elke bevestiging is een named graph die zichzelf beschrijft. Welke controleur
+# ze leverde, staat in de standaardgraaf (het vertrouwde kanaal van de dienst).
+
+_:bevestiging-attestcontroleur-1 regels:controleur ex:attestcontroleur .
+_:bevestiging-attestcontroleur-2 regels:controleur ex:attestcontroleur .
+_:bevestiging-attestcontroleur-3 regels:controleur ex:attestcontroleur .
+_:bevestiging-leeftijdsloket-1   regels:controleur ex:leeftijdsloket .
+
+# d) Bart: bevestigd zero-knowledge-bewijs voor zelfredzaamheid >= 12.
+_:bevestiging-attestcontroleur-1 {
+    _:bevestiging-attestcontroleur-1 regels:bevestigt ex:zkp-Bart-zelfredzaamheid ;
+        regels:betrokkene ex:Bart ;
+        regels:aanvraag ex:aanvraag-Bart ;
+        regels:levert ex:dc-zelfredzaamheid ;
+        regels:toetsparameters ( 12 ) .
+}
+
+# Evi: bevestiging voor een lagere drempel (10 i.p.v. 12): telt niet.
+_:bevestiging-attestcontroleur-2 {
+    _:bevestiging-attestcontroleur-2 regels:bevestigt ex:zkp-Evi ;
+        regels:betrokkene ex:Evi ;
+        regels:aanvraag ex:aanvraag-Evi ;
+        regels:levert ex:dc-zelfredzaamheid ;
+        regels:toetsparameters ( 10 ) .
+}
+
+# Fien: bevestiging door een controleur die niet toegelaten is.
+_:bevestiging-leeftijdsloket-1 {
+    _:bevestiging-leeftijdsloket-1 regels:bevestigt ex:zkp-Fien ;
+        regels:betrokkene ex:Fien ;
+        regels:aanvraag ex:aanvraag-Fien ;
+        regels:levert ex:dc-invaliditeit ;
+        regels:toetsparameters ( 80 ) .
+}
+
+# Hana dient het bewijs van Iris in; de bevestiging betreft Iris: telt niet.
+_:bevestiging-attestcontroleur-3 {
+    _:bevestiging-attestcontroleur-3 regels:bevestigt ex:zkp-Iris ;
+        regels:betrokkene ex:Iris ;
+        regels:aanvraag ex:aanvraag-Hana ;
+        regels:levert ex:dc-invaliditeit ;
+        regels:toetsparameters ( 80 ) .
+}
+
+# Xan: de bevestiging noemt zelf haar controleur; de standaardgraaf zegt niets.
+_:bevestiging-zelfverklaard-1 {
+    _:bevestiging-zelfverklaard-1 regels:controleur ex:attestcontroleur ;
+        regels:bevestigt ex:zkp-Xan ;
+        regels:betrokkene ex:Xan ;
+        regels:aanvraag ex:aanvraag-Xan ;
+        regels:levert ex:dc-zelfredzaamheid ;
+        regels:toetsparameters ( 12 ) .
+}

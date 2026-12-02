@@ -1,0 +1,42 @@
+# Testdossier voor europese-handicapkaart.ln: één named graph per bewijsstuk.
+# Graafnamen zijn blank nodes met een leesbaar label: _:<soort bewijsstuk>-<volgnummer>.
+
+@prefix ex:     <https://example.org/> .
+@prefix regels: <https://data.vlaanderen.be/ns/regels#> .
+
+_:magda-vaph-1        regels:soort ex:vb-magda-vaph .
+_:magda-groeipakket-1 regels:soort ex:vb-magda-groeipakket .
+_:magda-groeipakket-2 regels:soort ex:vb-magda-groeipakket .
+
+# Eva: VAPH-inschrijving uit een VAPH-antwoord.
+_:magda-vaph-1 { ex:Eva a ex:PersoonIngeschrevenBijVaph . }
+
+# Fien: zorgtoeslag uit een Groeipakket-antwoord.
+_:magda-groeipakket-1 { ex:Fien a ex:KindMetZorgtoeslagSpecifiekeOndersteuningsbehoefte . }
+
+# Gert: een VAPH-inschrijving die via een Groeipakket-antwoord binnenkomt, telt niet.
+_:magda-groeipakket-2 { ex:Gert a ex:PersoonIngeschrevenBijVaph . }
+
+# --- Bevestigingen van controleurs (named graphs die zichzelf beschrijven) ---
+
+_:bevestiging-attestcontroleur-1 regels:controleur ex:attestcontroleur .
+_:bevestiging-attestcontroleur-2 regels:controleur ex:attestcontroleur .
+
+# Hugo: FOD-erkenning als bevestigde verifieerbare verklaring.
+_:bevestiging-attestcontroleur-1 {
+    _:bevestiging-attestcontroleur-1 regels:bevestigt ex:vc-Hugo-erkenning ;
+        regels:betrokkene ex:Hugo ;
+        regels:aanvraag ex:aanvraag-Hugo ;
+        regels:levert ex:dc-erkenning-fod ;
+        regels:toetsparameters () .
+}
+
+# Ines: bevestiging voor de VAPH-inschrijving, waarvoor de Attestcontroleur
+# niet toegelaten is: telt niet.
+_:bevestiging-attestcontroleur-2 {
+    _:bevestiging-attestcontroleur-2 regels:bevestigt ex:vc-Ines ;
+        regels:betrokkene ex:Ines ;
+        regels:aanvraag ex:aanvraag-Ines ;
+        regels:levert ex:dc-inschrijving-vaph ;
+        regels:toetsparameters () .
+}

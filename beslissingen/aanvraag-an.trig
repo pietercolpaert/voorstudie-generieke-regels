@@ -1,0 +1,10 @@
+# Dossier bij de aanvraag van An, zoals de beslissende dienst het na een
+# MAGDA-raadpleging samenstelt. Het bewijsstuk is een named graph met een blank
+# node als naam: de triples gelden enkel binnen deze uitwisseling.
+
+@prefix ex:     <https://example.org/> .
+@prefix regels: <https://data.vlaanderen.be/ns/regels#> .
+
+_:magda-fod-handicap-1 regels:soort ex:vb-magda-fod-handicap .
+
+_:magda-fod-handicap-1 { ex:An ex:blijvendeInvaliditeit 85 . }

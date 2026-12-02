@@ -109,7 +109,7 @@ regels:Bewijs a rdfs:Class ;
 
 regels:Bewijsstuk a rdfs:Class ;
     rdfs:label "Bewijsstuk"@nl , "Piece of evidence"@en ;
-    rdfs:comment "Een concreet stuk dat bij een beslissing gebruikt werd, bv. een MAGDA-antwoord, aanvaard volgens een vertrouwensbasis van de regel. In een uitwisseling is een bewijsstuk een named graph met de gegevens die het aanlevert; bij voorkeur een blank node met een leesbaar label (bv. _:magda-fod-handicap-1, zonder persoonsgegevens), zodat die gegevens enkel binnen die uitwisseling gelden."@nl ;
+    rdfs:comment "Een concreet stuk dat bij een beslissing gebruikt werd, bv. een MAGDA-antwoord, aanvaard volgens een vertrouwensbasis van de regel. In een uitwisseling is een bewijsstuk een named graph met de gegevens die het aanlevert; bij voorkeur een blank node met een leesbaar label (bv. _:magda-antwoord-1: soort en volgnummer, zonder persoonsgegevens), zodat die gegevens enkel binnen die uitwisseling gelden."@nl ;
     rdfs:isDefinedBy <https://data.vlaanderen.be/ns/regels> .
 
 regels:Bewijsreferentie a rdfs:Class ;
@@ -203,13 +203,13 @@ regels:regeltaal a rdf:Property ;
 
 regels:naamInUitdrukking a rdf:Property ;
     rdfs:label "naam in uitdrukking"@nl , "name in expression"@en ;
-    rdfs:comment "De naam waaronder dit element in de uitdrukking voorkomt: de naam van de regeling, het sjabloon van een invoer, de naam van een deelconditie, de vraag die de uitvoer oplevert, de soort bron van een bronraadpleging, of de naam van een controleur."@nl ;
+    rdfs:comment "De naam waaronder dit element in de uitdrukking voorkomt: de naam van de regeling, het sjabloon van een invoer, de naam van een deelconditie of de vraag die de uitvoer oplevert. Vertrouwensbases, controleurs en klassen noemt een uitdrukking bij hun IRI."@nl ;
     rdfs:range xsd:string ;
     rdfs:isDefinedBy <https://data.vlaanderen.be/ns/regels> .
 
 regels:vertrouwenskader a rdf:Property ;
     rdfs:label "vertrouwenskader"@nl , "trust scope"@en ;
-    rdfs:comment "De naam van het kader in de uitdrukking waaronder bronnen toelaatbaar moeten zijn opdat een invoer of deelconditie meetelt (in Logisch Nederlands: 'volgens KADER')."@nl ;
+    rdfs:comment "De naam van het kader in de uitdrukking waaronder een bewijsstuk toegelaten moet zijn opdat zijn gegevens voor een invoer of deelconditie meetellen (in Logisch Nederlands: 'het bewijsstuk is toegelaten onder KADER')."@nl ;
     rdfs:range xsd:string ;
     rdfs:isDefinedBy <https://data.vlaanderen.be/ns/regels> .
 
@@ -288,7 +288,7 @@ regels:onthulling a rdf:Property ;
 
 regels:levertBeslissingVan a rdf:Property ;
     rdfs:label "levert beslissing van"@nl , "delivers decision of"@en ;
-    rdfs:comment "De vertrouwensbasis levert beslissingen die genomen zijn volgens die andere regel. Zo worden regels samengesteld: een erkenning is de beslissing van de ene regel en de invoer van de andere."@nl ;
+    rdfs:comment "De vertrouwensbasis levert beslissingen die genomen zijn volgens die andere regel. Zo worden regels samengesteld: de beslissing van de ene regel is de invoer van de andere."@nl ;
     rdfs:domain regels:Vertrouwensbasis ;
     rdfs:range regels:Regel ;
     rdfs:isDefinedBy <https://data.vlaanderen.be/ns/regels> .
