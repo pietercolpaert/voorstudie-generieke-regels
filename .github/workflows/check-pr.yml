@@ -1,0 +1,55 @@
+name: Pull request nakijken
+
+# Kijkt een pull request na zonder te publiceren: de RDF moet geldig zijn, de
+# diagrammen, de specificatie en de playground moeten bouwen, en alle regels,
+# voorbeelden en bewijzen moeten kloppen.
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Turtle valideren
+        run: npx --yes --package turtle-validator ttl terms.ttl alignments.ttl voorbeeld.ttl
+
+      - name: Setup Java (PlantUML)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Diagrammen bouwen met PlantUML
+        run: |
+          curl -sSL -o /tmp/plantuml.jar https://github.com/plantuml/plantuml/releases/download/v1.2024.7/plantuml-1.2024.7.jar
+          java -Djava.awt.headless=true -jar /tmp/plantuml.jar -tsvg assets/*.puml
+
+      - name: Setup Python (Bikeshed)
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Specificatie bouwen met Bikeshed
+        run: |
+          pip install bikeshed
+          bikeshed update
+          mkdir -p _site
+          bikeshed spec spec.bs _site/index.html
+
+      - run: npm ci
+
+      - name: Regels, voorbeelden en bewijzen testen
+        run: npm test
+
+      - name: Playground bouwen
+        run: npm run build

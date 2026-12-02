@@ -1,0 +1,78 @@
+name: Specificatie en playground naar GitHub Pages
+
+# Bouwt de site en publiceert ze op GitHub Pages:
+#  - het UML-diagram uit assets/*.puml (PlantUML),
+#  - de specificatie uit spec.bs (Bikeshed) als index.html,
+#  - de playground in playground/ (esbuild, met eyemind),
+#  - de bestanden waarnaar ze verwijzen (vocabularium, regels, voorbeelden).
+# Eerst moeten alle regels, voorbeelden en bewijzen kloppen (npm test).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Java (PlantUML)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Diagrammen bouwen met PlantUML
+        run: |
+          curl -sSL -o /tmp/plantuml.jar https://github.com/plantuml/plantuml/releases/download/v1.2024.7/plantuml-1.2024.7.jar
+          java -Djava.awt.headless=true -jar /tmp/plantuml.jar -tsvg assets/*.puml
+
+      - name: Setup Python (Bikeshed)
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Specificatie bouwen met Bikeshed
+        run: |
+          pip install bikeshed
+          bikeshed update
+          mkdir -p _site
+          bikeshed spec spec.bs _site/index.html
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - run: npm ci
+
+      - name: Regels, voorbeelden en bewijzen testen
+        run: npm test
+
+      - name: Playground bouwen
+        run: npm run build
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
