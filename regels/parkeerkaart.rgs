@@ -1,0 +1,119 @@
+// Toekenningsregel: parkeerkaart voor personen met een handicap (RegelSpraak v2.3.0).
+//
+// Dezelfde regel als parkeerkaart.ln, in RegelSpraak, om beide talen naast elkaar te leggen.
+//
+// Juridische basis: Ministerieel besluit van 7 mei 1999 betreffende de parkeerkaart voor
+// personen met een handicap (numac 1999022429), art. 1, 1°.
+//   ELI (geconsolideerd, nl): https://www.ejustice.just.fgov.be/eli/besluit/1999/05/07/1999022429/justel
+//
+// Elke deelvoorwaarde is een kenmerk met een eigen geldigheid ("geldig vanaf"), zodat de
+// rekendatum (in een scenario: de peildatum) bepaalt welke categorieën meetellen:
+//
+//   kenmerk                                   letter nu  geldig vanaf  ingevoerd door
+//   grond blijvende invaliditeit              a)         01-01-2000    MB 7 mei 1999
+//   grond onderste ledematen                  b)         01-01-2000    MB 7 mei 1999
+//   grond verlamming bovenste ledematen       c)         01-01-2000    MB 7 mei 1999
+//   grond zelfredzaamheid                     d)         01-01-2000    MB 7 mei 1999
+//   grond verplaatsing                        e)         01-03-2003    MB 3 maart 2003
+//   grond medico-sociale schaal kind          f)         13-10-2005    MB 26 september 2005
+//   grond zelfredzaamheid kind                g)         13-10-2005    MB 26 september 2005
+//   grond oorlogsinvaliditeit                 h)         01-01-2000    MB 7 mei 1999
+//   grond BelRAI na pensioenleeftijd          i)         15-10-2026    MB 16 september 2026
+//
+// Niet uitdrukbaar in RegelSpraak, wel in parkeerkaart.ln:
+//  - de vertrouwensbasis: RegelSpraak kent geen bron per feit, dus "telt enkel als het
+//    uit een MAGDA-antwoord komt" moet buiten de regel afgedwongen worden;
+//  - de bevestigingsroute (zero-knowledge-bewijs, gebonden aan aanvraag en drempel);
+//  - de vraag welke deelvoorwaarden ontbreken bij een weigering (wel af te lezen uit de uitleg).
+
+Objecttype de Aanvrager (mv: Aanvragers) (bezield)
+    de blijvende invaliditeit Numeriek (niet-negatief geheel getal);
+    de blijvende invaliditeit door de onderste ledematen Numeriek (niet-negatief geheel getal);
+    is volledig verlamd of geamputeerd aan de bovenste ledematen kenmerk (bijvoeglijk);
+    de vermindering van zelfredzaamheid Numeriek (niet-negatief geheel getal);
+    de vermindering van verplaatsingsmogelijkheden Numeriek (niet-negatief geheel getal);
+    de oorlogsinvaliditeit Numeriek (niet-negatief geheel getal);
+    de score mobiliteit en verplaatsing op de medico-sociale schaal Numeriek (niet-negatief geheel getal);
+    de score verplaatsing op de schaal van zelfredzaamheid voor kinderen Numeriek (niet-negatief geheel getal);
+    is van pensioengerechtigde leeftijd kenmerk (bijvoeglijk);
+    de BelRAI ADL-score Numeriek (niet-negatief geheel getal);
+    de BelRAI hulpcode voor IADL vervoer Numeriek (niet-negatief geheel getal);
+    de grond blijvende invaliditeit kenmerk (bezittelijk);
+    de grond onderste ledematen kenmerk (bezittelijk);
+    de grond verlamming bovenste ledematen kenmerk (bezittelijk);
+    de grond zelfredzaamheid kenmerk (bezittelijk);
+    de grond verplaatsing kenmerk (bezittelijk);
+    de grond medico-sociale schaal kind kenmerk (bezittelijk);
+    de grond zelfredzaamheid kind kenmerk (bezittelijk);
+    de grond oorlogsinvaliditeit kenmerk (bezittelijk);
+    de grond BelRAI na pensioenleeftijd kenmerk (bezittelijk);
+    het recht op een parkeerkaart kenmerk (bezittelijk);
+
+// --- Deelvoorwaarden ---
+
+Regel grond blijvende invaliditeit
+    geldig vanaf 01-01-2000
+        Een Aanvrager heeft grond blijvende invaliditeit
+        indien zijn blijvende invaliditeit groter of gelijk is aan 80.
+
+Regel grond onderste ledematen
+    geldig vanaf 01-01-2000
+        Een Aanvrager heeft grond onderste ledematen
+        indien zijn blijvende invaliditeit door de onderste ledematen groter of gelijk is aan 50.
+
+Regel grond verlamming bovenste ledematen
+    geldig vanaf 01-01-2000
+        Een Aanvrager heeft grond verlamming bovenste ledematen
+        indien hij volledig verlamd of geamputeerd aan de bovenste ledematen is.
+
+Regel grond zelfredzaamheid
+    geldig vanaf 01-01-2000
+        Een Aanvrager heeft grond zelfredzaamheid
+        indien zijn vermindering van zelfredzaamheid groter of gelijk is aan 12.
+
+Regel grond verplaatsing
+    geldig vanaf 01-03-2003
+        Een Aanvrager heeft grond verplaatsing
+        indien zijn vermindering van verplaatsingsmogelijkheden groter of gelijk is aan 2.
+
+Regel grond medico-sociale schaal kind
+    geldig vanaf 13-10-2005
+        Een Aanvrager heeft grond medico-sociale schaal kind
+        indien zijn score mobiliteit en verplaatsing op de medico-sociale schaal groter of gelijk is aan 2.
+
+Regel grond zelfredzaamheid kind
+    geldig vanaf 13-10-2005
+        Een Aanvrager heeft grond zelfredzaamheid kind
+        indien zijn score verplaatsing op de schaal van zelfredzaamheid voor kinderen groter of gelijk is aan 2.
+
+Regel grond oorlogsinvaliditeit
+    geldig vanaf 01-01-2000
+        Een Aanvrager heeft grond oorlogsinvaliditeit
+        indien zijn oorlogsinvaliditeit groter of gelijk is aan 50.
+
+// ADL-score minstens 3 en IADL vervoer minstens "maximale hulp": hulpcode 5 (maximale hulp)
+// of 6 (volledig afhankelijk); 8 ("kwam niet voor") telt niet.
+Regel grond BelRAI na pensioenleeftijd
+    geldig vanaf 15-10-2026
+        Een Aanvrager heeft grond BelRAI na pensioenleeftijd
+        indien hij aan alle volgende voorwaarden voldoet:
+        - hij is van pensioengerechtigde leeftijd
+        - zijn BelRAI ADL-score is groter of gelijk aan 3
+        - zijn BelRAI hulpcode voor IADL vervoer is groter of gelijk aan 5
+        - zijn BelRAI hulpcode voor IADL vervoer is kleiner of gelijk aan 6.
+
+// --- Toekenning: één categorie volstaat ---
+
+Regel recht op een parkeerkaart
+    geldig vanaf 01-01-2000
+        Een Aanvrager heeft recht op een parkeerkaart
+        indien hij aan ten minste één van de volgende voorwaarden voldoet:
+        - hij heeft grond blijvende invaliditeit
+        - hij heeft grond onderste ledematen
+        - hij heeft grond verlamming bovenste ledematen
+        - hij heeft grond zelfredzaamheid
+        - hij heeft grond verplaatsing
+        - hij heeft grond medico-sociale schaal kind
+        - hij heeft grond zelfredzaamheid kind
+        - hij heeft grond oorlogsinvaliditeit
+        - hij heeft grond BelRAI na pensioenleeftijd.

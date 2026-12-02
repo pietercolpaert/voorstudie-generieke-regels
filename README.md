@@ -45,7 +45,7 @@ Bij een weigering zegt de vraag `ontbrekend` welke deelcondities niet aangetoond
 
 ## Uitvoeren
 
-Vereist [eyemind](https://github.com/eyereasoner/eyemind) (`npm install --global eyemind`).
+Vereist [eyemind](https://github.com/eyereasoner/eyemind) 0.9.45 of later (`npm install --global eyemind`). Die versie lost drie problemen op die deze voorstudie aankaartte: leesbare uitleg bij negatie, een duidelijke melding bij een cyclus via negatie, en exacte decimale rekenkunde met `round` van nul weg (of `round(X, N, half_even)`).
 
 ```sh
 # testgevallen
@@ -66,7 +66,6 @@ eyemind --check-proof beslissingen/aanvraag-bart.proof.js \
 - De parkeerkaart toont de bevestigingsroute; de Europese Handicapkaart heeft ze enkel voor `erkenning-fod`.
 - **Parkeerkaart** bevat alle negen categorieën van art. 1, 1° van het [MB van 7 mei 1999](https://www.ejustice.just.fgov.be/eli/besluit/1999/05/07/1999022429/justel), met hun inwerkingtreding uit de wijzigingsbesluiten van [2003](https://www.ejustice.just.fgov.be/eli/besluit/2003/03/03/2003022284/justel), [2005](https://www.ejustice.just.fgov.be/eli/besluit/2005/09/26/2005022829/justel) en [2026](https://www.ejustice.just.fgov.be/eli/besluit/2026/09/16/2026202579/justel). Nog niet gemodelleerd: de *formulering* van een categorie die wijzigt zonder dat de voorwaarde verandert (oorlogsinvaliden 1999 vs. 2003), en of i) de pensioenleeftijd zelf moet berekenen (nu een invoer).
 - **Europese Handicapkaart** heeft nog geen geldigheid: de begindatum hangt af van de omzetting, die nog niet gevonden is.
-- `--explain` toont een vrije variabele in een negatie als "…tot en met een datum en 2026-12-01 valt na de zaak"; te melden bij eyemind.
 - **Europese Handicapkaart** verwijst naar [Richtlijn (EU) 2024/2841](http://data.europa.eu/eli/dir/2024/2841/oj), art. 4, a). De richtlijn moet nog omgezet worden (uiterlijk 5 juni 2027); de Belgische en Vlaamse omzettingsteksten zijn nog niet als ELI gevonden. Welke erkenningen meetellen is vereenvoudigd.
 - Het Staatsblad en EUR-Lex geven geen ELI per artikel of punt; die zijn nu blanco knopen met `eli:is_part_of`. MAGDA-diensten en VC-types zijn plaatshouders (`ex:`).
 - **Organisaties**: VAPH en Opgroeien hebben een URI uit het [CBB](https://data.cbb.omgeving.vlaanderen.be/). De FOD Sociale Zekerheid (KBO 0367.303.366) en de Federale Pensioendienst (KBO 0206.738.078) staan er niet in en blijven plaatshouders met hun KBO-nummer. Het CBB is een register van exploitanten in het omgevingsbeleid, geen algemeen organisatieregister; een register met alle overheidsorganisaties op basis van het KBO-nummer zou beter passen. Wie de gegevens over oorlogsinvaliditeit beheert sinds het Nationaal Instituut voor Oorlogsinvaliden in 2018 stopte, is nog uit te zoeken.

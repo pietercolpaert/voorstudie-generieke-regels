@@ -388,6 +388,12 @@ regels:LogischNederlands a skos:Concept ;
     skos:prefLabel "Logisch Nederlands"@nl ;
     rdfs:seeAlso <https://eyereasoner.github.io/eyemind/LN-SPEC> .
 
+regels:RegelSpraak a skos:Concept ;
+    skos:inScheme regels:Regeltaal ;
+    skos:prefLabel "RegelSpraak"@nl ;
+    skos:definition "Gecontroleerde Nederlandse regeltaal van de Belastingdienst (versie 2.3.0), uitvoerbaar met ALEF of de open-source regelspraak-toolchain."@nl ;
+    rdfs:seeAlso <https://wendbarewetsuitvoering.pleio.nl/page/view/ba938b8f-0668-4451-a7e6-81de78bbe66a/regelspraak> .
+
 regels:Onthulling a skos:ConceptScheme ;
     skos:prefLabel "Onthullingswijzen"@nl .
 

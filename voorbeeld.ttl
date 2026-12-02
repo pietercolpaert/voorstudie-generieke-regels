@@ -47,6 +47,12 @@ ex:regel-parkeerkaart a regels:Regel ;
         a regels:Uitdrukking ;
         regels:regeltaal regels:LogischNederlands ;
         regels:bestand <regels/parkeerkaart.ln>
+    ] , [
+        # Dezelfde regel in RegelSpraak, naast de LN-versie. De namen hieronder
+        # (regels:naamInUitdrukking) verwijzen nog naar parkeerkaart.ln.
+        a regels:Uitdrukking ;
+        regels:regeltaal regels:RegelSpraak ;
+        regels:bestand <regels/parkeerkaart.rgs>
     ] ;
     regels:invoer ex:invoer-invaliditeit , ex:invoer-ondersteLedematen , ex:invoer-verlamming , ex:invoer-zelfredzaamheid , ex:invoer-verplaatsing , ex:invoer-oorlogsinvaliditeit , ex:invoer-kindMobiliteit , ex:invoer-kindVerplaatsing , ex:invoer-pensioenleeftijd , ex:invoer-belraiAdl , ex:invoer-belraiIadlVervoer ;
     regels:deelconditie ex:dc-invaliditeit , ex:dc-ondersteLedematen , ex:dc-verlamming , ex:dc-zelfredzaamheid , ex:dc-verplaatsing , ex:dc-oorlogsinvaliditeit , ex:dc-kindMobiliteit , ex:dc-kindVerplaatsing , ex:dc-belrai ;

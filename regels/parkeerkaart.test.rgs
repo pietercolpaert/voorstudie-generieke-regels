@@ -1,0 +1,133 @@
+// Testgevallen voor parkeerkaart.rgs: dezelfde gevallen als parkeerkaart.test.ln, voor zover
+// RegelSpraak ze kan uitdrukken (geen bronnen, geen bevestigde bewijzen). Uitvoeren met:
+//   bin/regelspraak scenario --explanation parkeerkaart.rgs parkeerkaart.test.rgs
+
+Scenario categorie a blijvende invaliditeit boven de drempel
+met peildatum 01-12-2026
+Gegeven is de volgende situatie:
+een Aanvrager An
+- de blijvende invaliditeit is 85
+Met als verwacht resultaat:
+- An heeft recht op een parkeerkaart
+
+Scenario onder de drempels
+met peildatum 01-12-2026
+Gegeven is de volgende situatie:
+een Aanvrager Cas
+- de blijvende invaliditeit is 60
+- de blijvende invaliditeit door de onderste ledematen is 40
+Met als verwacht resultaat:
+- Cas heeft geen recht op een parkeerkaart
+
+Scenario categorie b precies op de drempel van de onderste ledematen
+met peildatum 01-12-2026
+Gegeven is de volgende situatie:
+een Aanvrager Gijs
+- de blijvende invaliditeit door de onderste ledematen is 50
+Met als verwacht resultaat:
+- Gijs heeft recht op een parkeerkaart
+
+Scenario categorie c verlamming van de bovenste ledematen
+met peildatum 01-12-2026
+Gegeven is de volgende situatie:
+een Aanvrager Jan
+- is volledig verlamd of geamputeerd aan de bovenste ledematen
+Met als verwacht resultaat:
+- Jan heeft recht op een parkeerkaart
+
+Scenario categorie e verplaatsingsmogelijkheden
+met peildatum 01-12-2026
+Gegeven is de volgende situatie:
+een Aanvrager Kim
+- de vermindering van verplaatsingsmogelijkheden is 2
+Met als verwacht resultaat:
+- Kim heeft recht op een parkeerkaart
+
+Scenario categorie f kind op de medico-sociale schaal
+met peildatum 01-12-2026
+Gegeven is de volgende situatie:
+een Aanvrager Lien
+- de score mobiliteit en verplaatsing op de medico-sociale schaal is 2
+Met als verwacht resultaat:
+- Lien heeft recht op een parkeerkaart
+
+Scenario categorie g kind op de schaal van zelfredzaamheid
+met peildatum 01-12-2026
+Gegeven is de volgende situatie:
+een Aanvrager Mo
+- de score verplaatsing op de schaal van zelfredzaamheid voor kinderen is 3
+Met als verwacht resultaat:
+- Mo heeft recht op een parkeerkaart
+
+Scenario categorie h oorlogsinvaliditeit
+met peildatum 01-12-2026
+Gegeven is de volgende situatie:
+een Aanvrager Noor
+- de oorlogsinvaliditeit is 55
+Met als verwacht resultaat:
+- Noor heeft recht op een parkeerkaart
+
+Scenario categorie i BelRAI na de pensioenleeftijd
+met peildatum 01-12-2026
+Gegeven is de volgende situatie:
+een Aanvrager Omer
+- is van pensioengerechtigde leeftijd
+- de BelRAI ADL-score is 3
+- de BelRAI hulpcode voor IADL vervoer is 5
+Met als verwacht resultaat:
+- Omer heeft recht op een parkeerkaart
+
+Scenario categorie i hulpcode 8 telt niet
+met peildatum 01-12-2026
+Gegeven is de volgende situatie:
+een Aanvrager Paul
+- is van pensioengerechtigde leeftijd
+- de BelRAI ADL-score is 4
+- de BelRAI hulpcode voor IADL vervoer is 8
+Met als verwacht resultaat:
+- Paul heeft geen recht op een parkeerkaart
+
+Scenario categorie i pensioenleeftijd niet bereikt
+met peildatum 01-12-2026
+Gegeven is de volgende situatie:
+een Aanvrager Rita
+- de BelRAI ADL-score is 5
+- de BelRAI hulpcode voor IADL vervoer is 6
+Met als verwacht resultaat:
+- Rita heeft geen recht op een parkeerkaart
+
+// --- Geldigheid: dezelfde gegevens rond de inwerkingtreding ---
+
+Scenario voor de inwerkingtreding van het MB
+met peildatum 31-12-1999
+Gegeven is de volgende situatie:
+een Aanvrager An
+- de blijvende invaliditeit is 85
+Met als verwacht resultaat:
+- An heeft geen recht op een parkeerkaart
+
+Scenario categorie e de dag voor 1 maart 2003
+met peildatum 28-02-2003
+Gegeven is de volgende situatie:
+een Aanvrager Kim
+- de vermindering van verplaatsingsmogelijkheden is 2
+Met als verwacht resultaat:
+- Kim heeft geen recht op een parkeerkaart
+
+Scenario categorie e vanaf 1 maart 2003
+met peildatum 01-03-2003
+Gegeven is de volgende situatie:
+een Aanvrager Kim
+- de vermindering van verplaatsingsmogelijkheden is 2
+Met als verwacht resultaat:
+- Kim heeft recht op een parkeerkaart
+
+Scenario categorie i de dag voor 15 oktober 2026
+met peildatum 14-10-2026
+Gegeven is de volgende situatie:
+een Aanvrager Omer
+- is van pensioengerechtigde leeftijd
+- de BelRAI ADL-score is 3
+- de BelRAI hulpcode voor IADL vervoer is 5
+Met als verwacht resultaat:
+- Omer heeft geen recht op een parkeerkaart

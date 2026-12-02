@@ -7,12 +7,12 @@ aanvraag-An van An komt in aanmerking voor de parkeerkaart
             en Parkeerkaart-1999 is van kracht op 2026-12-01
                 omdat Parkeerkaart-1999 geldt vanaf 2000-01-01
                 en 2026-12-01 valt na 2000-01-01
-                en het is niet zo dat Parkeerkaart-1999 geldt tot en met een datum en 2026-12-01 valt na de zaak
+                en het is niet zo dat Parkeerkaart-1999 geldt tot en met een einde en 2026-12-01 valt na het einde
             en Parkeerkaart-1999 vereist invaliditeit-minstens met toetsparameters [80]
             en invaliditeit-minstens is onder Parkeerkaart-1999 van kracht op 2026-12-01
                 omdat invaliditeit-minstens geldt onder Parkeerkaart-1999 vanaf 2000-01-01
                 en 2026-12-01 valt na 2000-01-01
-                en het is niet zo dat invaliditeit-minstens geldt onder Parkeerkaart-1999 tot en met een datum en 2026-12-01 valt na de zaak
+                en het is niet zo dat invaliditeit-minstens geldt onder Parkeerkaart-1999 tot en met een einde en 2026-12-01 valt na het einde
         en An heeft een blijvende invaliditeit van 85 procent
             omdat magda-antwoord-123 is toelaatbaar onder attest-handicap
                 omdat magda-antwoord-123 is een magda-antwoord-fod-handicap
@@ -26,12 +26,12 @@ aanvraag-An van An onder Parkeerkaart-1999 toont invaliditeit-minstens aan via a
         en Parkeerkaart-1999 is van kracht op 2026-12-01
             omdat Parkeerkaart-1999 geldt vanaf 2000-01-01
             en 2026-12-01 valt na 2000-01-01
-            en het is niet zo dat Parkeerkaart-1999 geldt tot en met een datum en 2026-12-01 valt na de zaak
+            en het is niet zo dat Parkeerkaart-1999 geldt tot en met een einde en 2026-12-01 valt na het einde
         en Parkeerkaart-1999 vereist invaliditeit-minstens met toetsparameters [80]
         en invaliditeit-minstens is onder Parkeerkaart-1999 van kracht op 2026-12-01
             omdat invaliditeit-minstens geldt onder Parkeerkaart-1999 vanaf 2000-01-01
             en 2026-12-01 valt na 2000-01-01
-            en het is niet zo dat invaliditeit-minstens geldt onder Parkeerkaart-1999 tot en met een datum en 2026-12-01 valt na de zaak
+            en het is niet zo dat invaliditeit-minstens geldt onder Parkeerkaart-1999 tot en met een einde en 2026-12-01 valt na het einde
     en An heeft een blijvende invaliditeit van 85 procent
         omdat magda-antwoord-123 is toelaatbaar onder attest-handicap
             omdat magda-antwoord-123 is een magda-antwoord-fod-handicap
