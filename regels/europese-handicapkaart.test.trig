@@ -11,6 +11,10 @@ _:magda-vaph-1 regels:soort ex:vb-magda-vaph ;
     regels:afkomstigVan cbb:01859826000017 ;
     regels:verkregenVia ex:magda-dienst-vaph ;
     regels:verkregenOp "2026-12-01T09:00:00Z"^^xsd:dateTime .
+_:magda-vaph-2 regels:soort ex:vb-magda-vaph ;
+    regels:afkomstigVan cbb:01859826000017 ;
+    regels:verkregenVia ex:magda-dienst-vaph ;
+    regels:verkregenOp "2026-12-01T09:00:00Z"^^xsd:dateTime .
 _:magda-groeipakket-1 regels:soort ex:vb-magda-groeipakket ;
     regels:afkomstigVan cbb:01858365000060 ;
     regels:verkregenVia ex:magda-dienst-groeipakket ;
@@ -20,13 +24,16 @@ _:magda-groeipakket-2 regels:soort ex:vb-magda-groeipakket ;
     regels:verkregenVia ex:magda-dienst-groeipakket ;
     regels:verkregenOp "2026-12-01T09:00:00Z"^^xsd:dateTime .
 # Eva: VAPH-inschrijving uit een VAPH-antwoord.
-_:magda-vaph-1 { ex:Eva a ex:PersoonIngeschrevenBijVaph . }
+_:magda-vaph-1 { ex:Eva ex:ingeschrevenBijVaph true . }
+
+# Hanne: het VAPH-antwoord zegt uitdrukkelijk nee (false): telt niet.
+_:magda-vaph-2 { ex:Hanne ex:ingeschrevenBijVaph false . }
 
 # Fien: zorgtoeslag uit een Groeipakket-antwoord.
-_:magda-groeipakket-1 { ex:Fien a ex:KindMetZorgtoeslagSpecifiekeOndersteuningsbehoefte . }
+_:magda-groeipakket-1 { ex:Fien ex:zorgtoeslagSpecifiekeOndersteuningsbehoefte true . }
 
 # Gert: een VAPH-inschrijving die via een Groeipakket-antwoord binnenkomt, telt niet.
-_:magda-groeipakket-2 { ex:Gert a ex:PersoonIngeschrevenBijVaph . }
+_:magda-groeipakket-2 { ex:Gert ex:ingeschrevenBijVaph true . }
 
 # --- Bevestigingen van controleurs (named graphs die zichzelf beschrijven) ---
 

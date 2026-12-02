@@ -44,14 +44,25 @@ de sjablonen zijn:
     *een cel* heeft als rest *een volgende cel* in *een graaf*,
     *een cel* stelt in *een graaf* de lijst *een lijst* voor,
     *een deelconditie* is de deelvoorwaarde *een voorwaarde*,
-    *een persoon* behoort tot *een klasse* in *een bewijsstuk*,
+    *een persoon* is door de FOD erkend met een handicap met antwoord *een antwoord* in *een bewijsstuk*,
+    *een persoon* is ingeschreven bij het VAPH met antwoord *een antwoord* in *een bewijsstuk*,
+    *een persoon* heeft zorgtoeslag voor een specifieke ondersteuningsbehoefte met antwoord *een antwoord* in *een bewijsstuk*,
     *een aanvraag* dient *een bewijs* in,
     *een controleur* is onder *een regeling* toegelaten voor *een voorwaarde*,
     *een aanvraag* van *een persoon* onder *een regeling* toont *een voorwaarde* aan via *een onderbouwing*,
+    *een aanvraag* van *een persoon* onder *een regeling* moet *een voorwaarde* aantonen met toetsparameters *een parameters*,
+    *een aanvraag* van *een persoon* onder *een regeling* weerlegt *een voorwaarde* via *een bewijsstuk*,
+    *een aanvraag* van *een persoon* onder *een regeling* geeft voor *een voorwaarde* de status *een status*,
+    *een aanvraag* van *een persoon* onder *een regeling* heeft een voorwaarde zonder status aangetoond,
+    *een aanvraag* van *een persoon* onder *een regeling* heeft een voorwaarde zonder status weerlegd,
+    *een regeling* combineert haar voorwaarden als *een combinatie*,
+    *een aanvraag* van *een persoon* onder *een regeling* wordt toegekend,
+    *een aanvraag* van *een persoon* onder *een regeling* wordt geweigerd,
+    *een aanvraag* van *een persoon* onder *een regeling* heeft als uitkomst *een uitkomst*,
     *een aanvraag* van *een persoon* onder *een regeling* mist onderbouwing voor *een voorwaarde*,
     *een aanvraag* van *een persoon* komt in aanmerking voor de Europese Handicapkaart.
 
-% --- Koppeling met het RDF-dossier: erkenningen zijn klassen, gelezen met hun graaf ---
+% --- Koppeling met het RDF-dossier: erkenningen zijn xsd:boolean-gegevens, gelezen met hun graaf ---
 
 de prefixen zijn:
     ex is https://example.org/.
@@ -70,7 +81,9 @@ de RDF-eigenschappen zijn:
     *een bevestiging* heeft toetsparameters *een rdf-lijst* in *een graaf* is regels:toetsparameters.
     *een cel* heeft als eerste *een waarde* in *een graaf* is rdf:first.
     *een cel* heeft als rest *een volgende cel* in *een graaf* is rdf:rest.
-    *een persoon* behoort tot *een klasse* in *een bewijsstuk* is rdf:type.
+    *een persoon* is door de FOD erkend met een handicap met antwoord *een antwoord* in *een bewijsstuk* is ex:erkendMetHandicapDoorFod.
+    *een persoon* is ingeschreven bij het VAPH met antwoord *een antwoord* in *een bewijsstuk* is ex:ingeschrevenBijVaph.
+    *een persoon* heeft zorgtoeslag voor een specifieke ondersteuningsbehoefte met antwoord *een antwoord* in *een bewijsstuk* is ex:zorgtoeslagSpecifiekeOndersteuningsbehoefte.
 
 de kennisbank europese-handicapkaart bevat:
 
@@ -81,6 +94,14 @@ de kennisbank europese-handicapkaart bevat:
     EHK-Vlaanderen vereist erkenning-fod met toetsparameters [].
     EHK-Vlaanderen vereist inschrijving-vaph met toetsparameters [].
     EHK-Vlaanderen vereist zorgtoeslag-ondersteuningsbehoefte met toetsparameters [].
+
+    % --- Samenhang: één erkenning volstaat ---
+    EHK-Vlaanderen combineert haar voorwaarden als minstens-een.
+
+    % Welke deelvoorwaarden een aanvraag moet aantonen (deze regel kent geen geldigheid).
+    een aanvraag van een persoon onder een regeling moet een voorwaarde aantonen met toetsparameters een parameters
+        als de aanvraag is ingediend door de persoon voor de regeling
+        en de regeling vereist de voorwaarde met toetsparameters de parameters.
 
     % --- Wat het dossier over een bewijsstuk zegt: enkel uit de standaardgraaf ---
     een bewijsstuk heeft volgens het dossier de soort een soort
@@ -121,21 +142,21 @@ de kennisbank europese-handicapkaart bevat:
     een aanvraag van een persoon onder een regeling toont erkenning-fod aan via authentieke-bron
         als de aanvraag is ingediend door de persoon voor de regeling
         en de regeling vereist erkenning-fod met toetsparameters []
-        en de persoon behoort tot ex:PersoonErkendMetHandicapDoorFod in een bewijsstuk
+        en de persoon is door de FOD erkend met een handicap met antwoord ja in een bewijsstuk
         en het bewijsstuk is toegelaten onder erkenning-fod.
 
     regel deelvoorwaarde-vaph met herkomst richtlijn-2024-2841, vergelijk "art. 4, a)":
     een aanvraag van een persoon onder een regeling toont inschrijving-vaph aan via authentieke-bron
         als de aanvraag is ingediend door de persoon voor de regeling
         en de regeling vereist inschrijving-vaph met toetsparameters []
-        en de persoon behoort tot ex:PersoonIngeschrevenBijVaph in een bewijsstuk
+        en de persoon is ingeschreven bij het VAPH met antwoord ja in een bewijsstuk
         en het bewijsstuk is toegelaten onder erkenning-vaph.
 
     regel deelvoorwaarde-zorgtoeslag met herkomst richtlijn-2024-2841, vergelijk "art. 4, a)":
     een aanvraag van een persoon onder een regeling toont zorgtoeslag-ondersteuningsbehoefte aan via authentieke-bron
         als de aanvraag is ingediend door de persoon voor de regeling
         en de regeling vereist zorgtoeslag-ondersteuningsbehoefte met toetsparameters []
-        en de persoon behoort tot ex:KindMetZorgtoeslagSpecifiekeOndersteuningsbehoefte in een bewijsstuk
+        en de persoon heeft zorgtoeslag voor een specifieke ondersteuningsbehoefte met antwoord ja in een bewijsstuk
         en het bewijsstuk is toegelaten onder zorgtoeslag.
 
     % --- Route 2: bevestigd bewijs ---
@@ -154,17 +175,90 @@ de kennisbank europese-handicapkaart bevat:
         en de bevestiging heeft toetsparameters een rdf-lijst in de bevestiging
         en de rdf-lijst stelt in de bevestiging de lijst de parameters voor.
 
-    % --- Beslissing ---
-    regel toekenning met herkomst richtlijn-2024-2841, vergelijk "art. 4, a)":
+    % --- Weerlegging: een toegelaten bewijsstuk zegt uitdrukkelijk nee ---
+    een aanvraag van een persoon onder een regeling weerlegt erkenning-fod via een bewijsstuk
+        als de aanvraag van de persoon onder de regeling moet erkenning-fod aantonen met toetsparameters []
+        en de persoon is door de FOD erkend met een handicap met antwoord nee in het bewijsstuk
+        en het bewijsstuk is toegelaten onder erkenning-fod.
+
+    een aanvraag van een persoon onder een regeling weerlegt inschrijving-vaph via een bewijsstuk
+        als de aanvraag van de persoon onder de regeling moet inschrijving-vaph aantonen met toetsparameters []
+        en de persoon is ingeschreven bij het VAPH met antwoord nee in het bewijsstuk
+        en het bewijsstuk is toegelaten onder erkenning-vaph.
+
+    een aanvraag van een persoon onder een regeling weerlegt zorgtoeslag-ondersteuningsbehoefte via een bewijsstuk
+        als de aanvraag van de persoon onder de regeling moet zorgtoeslag-ondersteuningsbehoefte aantonen met toetsparameters []
+        en de persoon heeft zorgtoeslag voor een specifieke ondersteuningsbehoefte met antwoord nee in het bewijsstuk
+        en het bewijsstuk is toegelaten onder zorgtoeslag.
+
+    % --- Status per geldende deelvoorwaarde ---
+    % aangetoond: aangetoond en door geen toegelaten gegeven weerlegd;
+    % weerlegd: weerlegd en niet aangetoond; tegenstrijdig: beide (twee toegelaten
+    % bronnen spreken elkaar tegen); open: geen van beide.
+    een aanvraag van een persoon onder een regeling geeft voor een voorwaarde de status aangetoond
+        als de aanvraag van de persoon onder de regeling toont de voorwaarde aan via een onderbouwing
+        en het is niet zo dat de aanvraag van de persoon onder de regeling weerlegt de voorwaarde via een bewijsstuk.
+
+    een aanvraag van een persoon onder een regeling geeft voor een voorwaarde de status weerlegd
+        als de aanvraag van de persoon onder de regeling weerlegt de voorwaarde via een bewijsstuk
+        en het is niet zo dat de aanvraag van de persoon onder de regeling toont de voorwaarde aan via een onderbouwing.
+
+    een aanvraag van een persoon onder een regeling geeft voor een voorwaarde de status tegenstrijdig
+        als de aanvraag van de persoon onder de regeling toont de voorwaarde aan via een onderbouwing
+        en de aanvraag van de persoon onder de regeling weerlegt de voorwaarde via een bewijsstuk.
+
+    een aanvraag van een persoon onder een regeling geeft voor een voorwaarde de status open
+        als de aanvraag van de persoon onder de regeling moet de voorwaarde aantonen met toetsparameters een parameters
+        en het is niet zo dat de aanvraag van de persoon onder de regeling toont de voorwaarde aan via een onderbouwing
+        en het is niet zo dat de aanvraag van de persoon onder de regeling weerlegt de voorwaarde via een bewijsstuk.
+
+    een aanvraag van een persoon onder een regeling heeft een voorwaarde zonder status aangetoond
+        als de aanvraag van de persoon onder de regeling moet een voorwaarde aantonen met toetsparameters een parameters
+        en het is niet zo dat de aanvraag van de persoon onder de regeling geeft voor de voorwaarde de status aangetoond.
+
+    een aanvraag van een persoon onder een regeling heeft een voorwaarde zonder status weerlegd
+        als de aanvraag van de persoon onder de regeling moet een voorwaarde aantonen met toetsparameters een parameters
+        en het is niet zo dat de aanvraag van de persoon onder de regeling geeft voor de voorwaarde de status weerlegd.
+
+    % --- Beslissing: de deelvoorwaarden samen, volgens de combinatie van de regeling ---
+    regel toekenning-minstens-een met herkomst richtlijn-2024-2841, vergelijk "art. 4, a): één erkenning volstaat":
+    een aanvraag van een persoon onder een regeling wordt toegekend
+        als de regeling combineert haar voorwaarden als minstens-een
+        en de aanvraag van de persoon onder de regeling geeft voor een voorwaarde de status aangetoond.
+
+    een aanvraag van een persoon onder een regeling wordt geweigerd
+        als de regeling combineert haar voorwaarden als minstens-een
+        en de aanvraag van de persoon onder de regeling moet een voorwaarde aantonen met toetsparameters een parameters
+        en het is niet zo dat de aanvraag van de persoon onder de regeling heeft een voorwaarde zonder status weerlegd.
+
+    een aanvraag van een persoon onder een regeling wordt toegekend
+        als de regeling combineert haar voorwaarden als alle
+        en de aanvraag van de persoon onder de regeling moet een voorwaarde aantonen met toetsparameters een parameters
+        en het is niet zo dat de aanvraag van de persoon onder de regeling heeft een voorwaarde zonder status aangetoond.
+
+    een aanvraag van een persoon onder een regeling wordt geweigerd
+        als de regeling combineert haar voorwaarden als alle
+        en de aanvraag van de persoon onder de regeling geeft voor een voorwaarde de status weerlegd.
+
+    een aanvraag van een persoon onder een regeling heeft als uitkomst toegekend
+        als de aanvraag van de persoon onder de regeling wordt toegekend.
+
+    een aanvraag van een persoon onder een regeling heeft als uitkomst geweigerd
+        als de aanvraag van de persoon onder de regeling wordt geweigerd.
+
+    een aanvraag van een persoon onder een regeling heeft als uitkomst onvoldoende-bewijs
+        als de aanvraag van de persoon onder de regeling moet een voorwaarde aantonen met toetsparameters een parameters
+        en het is niet zo dat de aanvraag van de persoon onder de regeling wordt toegekend
+        en het is niet zo dat de aanvraag van de persoon onder de regeling wordt geweigerd.
+
     een aanvraag van een persoon komt in aanmerking voor de Europese Handicapkaart
-        als de aanvraag van de persoon onder EHK-Vlaanderen toont een voorwaarde aan via een onderbouwing.
+        als de aanvraag van de persoon onder EHK-Vlaanderen wordt toegekend.
 
     % --- Feedback bij een weigering ---
     een aanvraag van een persoon onder een regeling mist onderbouwing voor een voorwaarde
-        als de aanvraag is ingediend door de persoon voor de regeling
-        en de regeling vereist de voorwaarde met toetsparameters een parameters
-        en het is niet zo dat de aanvraag van de persoon komt in aanmerking voor de Europese Handicapkaart
-        en het is niet zo dat de aanvraag van de persoon onder de regeling toont de voorwaarde aan via een onderbouwing.
+        als de aanvraag van de persoon onder de regeling moet de voorwaarde aantonen met toetsparameters een parameters
+        en het is niet zo dat de aanvraag van de persoon onder de regeling wordt toegekend
+        en het is niet zo dat de aanvraag van de persoon onder de regeling geeft voor de voorwaarde de status aangetoond.
 
 % --- Uitvoer ---
 
@@ -176,3 +270,9 @@ vraag onderbouwing is:
 
 vraag ontbrekend is:
     welke aanvraag van welke persoon onder welke regeling mist onderbouwing voor welke voorwaarde.
+
+vraag uitkomst is:
+    welke aanvraag van welke persoon onder welke regeling heeft als uitkomst welke uitkomst.
+
+vraag status is:
+    welke aanvraag van welke persoon onder welke regeling geeft voor welke voorwaarde de status welke status.

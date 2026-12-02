@@ -48,6 +48,50 @@ _:magda-groeipakket-2 regels:soort ex:vb-magda-groeipakket ;
     regels:afkomstigVan cbb:01858365000060 ;
     regels:verkregenVia ex:magda-dienst-groeipakket ;
     regels:verkregenOp "2026-12-01T09:00:00Z"^^xsd:dateTime .
+_:magda-fod-handicap-7 regels:soort ex:vb-magda-fod-handicap ;
+    regels:afkomstigVan ex:fod-sociale-zekerheid ;
+    regels:verkregenVia ex:magda-dienst-handicap-attesten ;
+    regels:verkregenOp "2026-12-01T09:00:00Z"^^xsd:dateTime .
+_:magda-fod-handicap-8 regels:soort ex:vb-magda-fod-handicap ;
+    regels:afkomstigVan ex:fod-sociale-zekerheid ;
+    regels:verkregenVia ex:magda-dienst-handicap-attesten ;
+    regels:verkregenOp "2026-12-01T09:00:00Z"^^xsd:dateTime .
+_:magda-fod-handicap-9 regels:soort ex:vb-magda-fod-handicap ;
+    regels:afkomstigVan ex:fod-sociale-zekerheid ;
+    regels:verkregenVia ex:magda-dienst-handicap-attesten ;
+    regels:verkregenOp "2026-12-01T09:00:00Z"^^xsd:dateTime .
+_:magda-fod-handicap-10 regels:soort ex:vb-magda-fod-handicap ;
+    regels:afkomstigVan ex:fod-sociale-zekerheid ;
+    regels:verkregenVia ex:magda-dienst-handicap-attesten ;
+    regels:verkregenOp "2026-12-01T09:00:00Z"^^xsd:dateTime .
+_:magda-fod-handicap-11 regels:soort ex:vb-magda-fod-handicap ;
+    regels:afkomstigVan ex:fod-sociale-zekerheid ;
+    regels:verkregenVia ex:magda-dienst-handicap-attesten ;
+    regels:verkregenOp "2026-12-01T09:00:00Z"^^xsd:dateTime .
+_:magda-fod-handicap-12 regels:soort ex:vb-magda-fod-handicap ;
+    regels:afkomstigVan ex:fod-sociale-zekerheid ;
+    regels:verkregenVia ex:magda-dienst-handicap-attesten ;
+    regels:verkregenOp "2026-12-01T09:00:00Z"^^xsd:dateTime .
+_:magda-fod-handicap-13 regels:soort ex:vb-magda-fod-handicap ;
+    regels:afkomstigVan ex:fod-sociale-zekerheid ;
+    regels:verkregenVia ex:magda-dienst-handicap-attesten ;
+    regels:verkregenOp "2026-12-01T09:00:00Z"^^xsd:dateTime .
+_:magda-fod-handicap-14 regels:soort ex:vb-magda-fod-handicap ;
+    regels:afkomstigVan ex:fod-sociale-zekerheid ;
+    regels:verkregenVia ex:magda-dienst-handicap-attesten ;
+    regels:verkregenOp "2026-12-01T09:00:00Z"^^xsd:dateTime .
+_:magda-fod-handicap-15 regels:soort ex:vb-magda-fod-handicap ;
+    regels:afkomstigVan ex:fod-sociale-zekerheid ;
+    regels:verkregenVia ex:magda-dienst-handicap-attesten ;
+    regels:verkregenOp "2026-12-01T09:00:00Z"^^xsd:dateTime .
+_:magda-fod-handicap-16 regels:soort ex:vb-magda-fod-handicap ;
+    regels:afkomstigVan ex:fod-sociale-zekerheid ;
+    regels:verkregenVia ex:magda-dienst-handicap-attesten ;
+    regels:verkregenOp "2026-12-01T09:00:00Z"^^xsd:dateTime .
+_:magda-fod-handicap-17 regels:soort ex:vb-magda-fod-handicap ;
+    regels:afkomstigVan ex:fod-sociale-zekerheid ;
+    regels:verkregenVia ex:magda-dienst-handicap-attesten ;
+    regels:verkregenOp "2026-12-01T09:00:00Z"^^xsd:dateTime .
 _:magda-oorlogsinvaliditeit-1 regels:soort ex:vb-magda-oorlogsinvaliditeit ;
     regels:verkregenVia ex:magda-dienst-oorlogsinvaliditeit ;
     regels:verkregenOp "2026-12-01T09:00:00Z"^^xsd:dateTime .
@@ -96,8 +140,8 @@ _:onbekende-bron-1 { ex:Ella ex:blijvendeInvaliditeit 95 . }
 # b) Gijs: precies op de drempel van de onderste ledematen.
 _:magda-fod-handicap-3 { ex:Gijs ex:blijvendeInvaliditeitOndersteLedematen 50 . }
 
-# c) Jan: verlamming van de bovenste ledematen (ja/nee-gegeven als klasse).
-_:magda-fod-handicap-4 { ex:Jan a ex:PersoonVerlamdOfGeamputeerdBovensteLedematen . }
+# c) Jan: verlamming van de bovenste ledematen (ja/nee-gegeven als xsd:boolean).
+_:magda-fod-handicap-4 { ex:Jan ex:verlamdOfGeamputeerdBovensteLedematen true . }
 
 # e) Kim: verplaatsingsmogelijkheden verminderd met 2 punten.
 _:magda-fod-handicap-5 { ex:Kim ex:verminderingVerplaatsingsmogelijkheden 2 . }
@@ -113,14 +157,14 @@ _:magda-groeipakket-2 { ex:Mo ex:zelfredzaamheidKindVerplaatsing 3 . }
 _:magda-oorlogsinvaliditeit-1 { ex:Noor ex:oorlogsinvaliditeit 55 . }
 
 # i) Omer: pensioenleeftijd, ADL 3, IADL vervoer maximale hulp (5).
-_:magda-pensioendienst-1 { ex:Omer a ex:PersoonOpWettelijkePensioenleeftijd . }
+_:magda-pensioendienst-1 { ex:Omer ex:opWettelijkePensioenleeftijd true . }
 _:magda-belrai-1 {
     ex:Omer ex:belraiAdlScore 3 ;
             ex:belraiIadlVervoerHulpcode 5 .
 }
 
 # i) Paul: hulpcode 8 ("kwam niet voor") telt niet.
-_:magda-pensioendienst-2 { ex:Paul a ex:PersoonOpWettelijkePensioenleeftijd . }
+_:magda-pensioendienst-2 { ex:Paul ex:opWettelijkePensioenleeftijd true . }
 _:magda-belrai-2 {
     ex:Paul ex:belraiAdlScore 4 ;
             ex:belraiIadlVervoerHulpcode 8 .
@@ -197,3 +241,32 @@ _:bevestiging-zelfverklaard-1 {
         regels:levert ex:dc-zelfredzaamheid ;
         regels:toetsparameters ( 12 ) .
 }
+
+# --- Samenhang van deelvoorwaarden (scenario samenhang) ---
+
+# Tom: twee toegelaten FOD-antwoorden spreken elkaar tegen (85 en 60 %).
+_:magda-fod-handicap-7 { ex:Tom ex:blijvendeInvaliditeit 85 . }
+_:magda-fod-handicap-8 { ex:Tom ex:blijvendeInvaliditeit 60 . }
+
+# Ula: twee toegelaten FOD-antwoorden met verschillende waarden, beide boven de drempel.
+_:magda-fod-handicap-9 { ex:Ula ex:blijvendeInvaliditeit 85 . }
+_:magda-fod-handicap-10 { ex:Ula ex:blijvendeInvaliditeit 90 . }
+
+# Vic, Wim, Yara, Zeno en Quinten: voor de proefregelingen met twee deelvoorwaarden.
+_:magda-fod-handicap-11 { ex:Vic ex:blijvendeInvaliditeit 85 ; ex:verminderingZelfredzaamheid 14 . }
+_:magda-fod-handicap-12 { ex:Wim ex:blijvendeInvaliditeit 85 ; ex:verminderingZelfredzaamheid 9 . }
+_:magda-fod-handicap-13 { ex:Yara ex:blijvendeInvaliditeit 70 ; ex:verminderingZelfredzaamheid 9 . }
+_:magda-fod-handicap-14 { ex:Zeno ex:blijvendeInvaliditeit 85 . }
+_:magda-fod-handicap-15 { ex:Quinten ex:blijvendeInvaliditeit 60 . }
+
+# Jo: de standaardgraaf geeft de soort, maar de named graph herhaalt dezelfde triple.
+# Zo'n bewijsstuk is ongeldig (zie de spec, "De standaardgraaf"): het telt niet,
+# ook al staat de uitspraak ook in de standaardgraaf.
+_:magda-fod-handicap-16 {
+    ex:Jo ex:blijvendeInvaliditeit 85 .
+    _:magda-fod-handicap-16 regels:soort ex:vb-magda-fod-handicap .
+}
+
+# Min: een percentage buiten de shape (-1). De validatie vóór de uitvoering weert dit
+# bewijsstuk (scripts/valideer-dossier.js); Min komt in geen scenario voor.
+_:magda-fod-handicap-17 { ex:Min ex:blijvendeInvaliditeit -1 . }

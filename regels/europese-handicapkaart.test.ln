@@ -13,6 +13,9 @@ scenario proefaanvragen is:
     % Gert: VAPH-inschrijving die via een Groeipakket-antwoord binnenkomt: telt niet.
     ex:aanvraag-Gert is ingediend door ex:Gert voor EHK-Vlaanderen.
 
+    % Hanne: VAPH-antwoord met false: telt niet.
+    ex:aanvraag-Hanne is ingediend door ex:Hanne voor EHK-Vlaanderen.
+
     % Hugo: FOD-erkenning als bevestigde verifieerbare verklaring.
     ex:aanvraag-Hugo is ingediend door ex:Hugo voor EHK-Vlaanderen.
     ex:aanvraag-Hugo dient ex:vc-Hugo-erkenning in.
@@ -21,6 +24,15 @@ scenario proefaanvragen is:
     % Attestcontroleur niet toegelaten: telt niet.
     ex:aanvraag-Ines is ingediend door ex:Ines voor EHK-Vlaanderen.
     ex:aanvraag-Ines dient ex:vc-Ines in.
+
+    % Hanne: het VAPH weerlegt de inschrijving, de andere erkenningen zijn open.
+    uitkomst verwacht antwoorden [
+        "ex:aanvraag-Eva van ex:Eva onder EHK-Vlaanderen heeft als uitkomst toegekend",
+        "ex:aanvraag-Fien van ex:Fien onder EHK-Vlaanderen heeft als uitkomst toegekend",
+        "ex:aanvraag-Hugo van ex:Hugo onder EHK-Vlaanderen heeft als uitkomst toegekend",
+        "ex:aanvraag-Gert van ex:Gert onder EHK-Vlaanderen heeft als uitkomst onvoldoende-bewijs",
+        "ex:aanvraag-Hanne van ex:Hanne onder EHK-Vlaanderen heeft als uitkomst onvoldoende-bewijs",
+        "ex:aanvraag-Ines van ex:Ines onder EHK-Vlaanderen heeft als uitkomst onvoldoende-bewijs"].
 
     handicapkaart verwacht antwoorden [
         "ex:aanvraag-Eva van ex:Eva komt in aanmerking voor de Europese Handicapkaart",
@@ -36,6 +48,9 @@ scenario proefaanvragen is:
         "ex:aanvraag-Gert van ex:Gert onder EHK-Vlaanderen mist onderbouwing voor erkenning-fod",
         "ex:aanvraag-Gert van ex:Gert onder EHK-Vlaanderen mist onderbouwing voor inschrijving-vaph",
         "ex:aanvraag-Gert van ex:Gert onder EHK-Vlaanderen mist onderbouwing voor zorgtoeslag-ondersteuningsbehoefte",
+        "ex:aanvraag-Hanne van ex:Hanne onder EHK-Vlaanderen mist onderbouwing voor erkenning-fod",
+        "ex:aanvraag-Hanne van ex:Hanne onder EHK-Vlaanderen mist onderbouwing voor inschrijving-vaph",
+        "ex:aanvraag-Hanne van ex:Hanne onder EHK-Vlaanderen mist onderbouwing voor zorgtoeslag-ondersteuningsbehoefte",
         "ex:aanvraag-Ines van ex:Ines onder EHK-Vlaanderen mist onderbouwing voor erkenning-fod",
         "ex:aanvraag-Ines van ex:Ines onder EHK-Vlaanderen mist onderbouwing voor inschrijving-vaph",
         "ex:aanvraag-Ines van ex:Ines onder EHK-Vlaanderen mist onderbouwing voor zorgtoeslag-ondersteuningsbehoefte"].

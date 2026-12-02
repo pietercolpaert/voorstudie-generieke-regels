@@ -43,6 +43,18 @@ Een gepubliceerde regel bestaat uit drie lagen:
 Wie de regel toepast op een dossier, krijgt een <dfn export>beslissing</dfn>, een uitleg in het
 Nederlands en een <dfn export>bewijs</dfn> dat een aparte controleur zonder de engine kan nagaan.
 
+Twee aanvragen voor een parkeerkaart lopen als voorbeeld door deze specificatie:
+
+* **An** heeft een blijvende invaliditeit van 85 %. De dienst vraagt dat percentage op bij een
+    authentieke bron (via MAGDA) en rekent zelf uit dat An de drempel van 80 % haalt.
+* **Bart** wil zijn score niet delen. Hij dient een zero-knowledge-bewijs in dat zijn
+    zelfredzaamheid de drempel haalt; een toegelaten controleur gaat dat na en bevestigt het.
+    De dienst aanvaardt de *bevestiging* van de voorwaarde, zonder de score te zien.
+
+Dezelfde regel moet dus beide routes aankunnen: een voorwaarde *berekenen* uit vertrouwde gegevens,
+en een voorwaarde als *bewezen* aanvaarden (zie [[#routes]]). In beide gevallen zegt de regel
+vooraf welke bronnen of controleurs ze vertrouwt.
+
 ## Ontwerpprincipes ## {#principes}
 
 : Eigen termen, later aligneren
@@ -118,6 +130,8 @@ Een <dfn export>regel</dfn> is een `regels:Regel`. De [=uitgever=]:
 * **MOET** minstens één `regels:uitdrukking` geven (zie [[#uitdrukking]]).
 * **MOET** elke invoer, deelconditie en uitvoer beschrijven ([[#invoer]], [[#deelcondities]],
     [[#uitvoer]]).
+* **ZOU** met `dct:description` in gewone taal **MOETEN** zeggen hoe de deelcondities samen de
+    uitkomst bepalen (zie [[#samenhang]]).
 
 <div class=example>
 De parkeerkaart (uit `voorbeeld.ttl`, ingekort):
@@ -137,6 +151,7 @@ ex:regel-parkeerkaart a regels:Regel ;
     ] ;
     regels:invoer ex:invoer-invaliditeit , ... ;
     regels:deelconditie ex:dc-invaliditeit , ... ;
+    dct:description "Toegekend als minstens één van de negen categorieën van art. 1, 1° aangetoond is zonder tegenspraak; ..."@nl ;
     regels:uitvoer ex:uitvoer-parkeerkaart .
 </pre>
 </div>
@@ -171,11 +186,18 @@ Een `regels:Invoer` beschrijft gegevens die de regel nodig heeft.
 
 * Een invoer **MOET** een `regels:shape` hebben: een SHACL-shape over OSLO-klassen en
     -eigenschappen die de gegevens beschrijft.
+* De shape **ZOU GEEN** target **MOETEN** hebben (`sh:targetClass`, `sh:targetNode`, ...). Welke
+    knoop gevalideerd wordt, volgt uit de aanvraag: de aangevraagde persoon is de focusnode
+    (zie [[#validatie]]). Met `sh:targetClass person:Person` zou een bewijsstuk zonder
+    `rdf:type` niet gevalideerd worden, zodat zelfs een percentage van `-1` door de validatie
+    raakt.
 * Een invoer **MOET** minstens één `regels:vertrouwensbasis` hebben: de soorten bewijsstukken
     waarlangs de gegevens aanvaard worden.
-* Een ja/nee-gegeven **ZOU MOETEN** als klasse-lidmaatschap uitgedrukt worden
-    (`ex:An a ex:PersoonOpWettelijkePensioenleeftijd`) en niet als `xsd:boolean`, omdat
-    Logisch Nederlands booleans uit RDF niet omzet.
+* Een ja/nee-gegeven **ZOU MOETEN** als `xsd:boolean` uitgedrukt worden
+    (`ex:An ex:opWettelijkePensioenleeftijd true`), met een shape die `sh:datatype xsd:boolean`
+    vraagt. Logisch Nederlands laat `true` en `1` overeenkomen met `ja`, en `false` en `0`
+    met `nee` (vanaf eyemind 0.9.46). Een uitdrukkelijk `false` is iets anders dan een
+    ontbrekend gegeven: geen van beide toont de deelconditie aan.
 
 <div class=example>
 <pre highlight=turtle>
@@ -185,7 +207,6 @@ ex:invoer-invaliditeit a regels:Invoer ;
     regels:vertrouwensbasis ex:vb-magda-fod-handicap .
 
 ex:InvaliditeitShape a sh:NodeShape ;
-    sh:targetClass person:Person ;
     sh:property [ sh:path ex:blijvendeInvaliditeit ; sh:datatype xsd:integer ;
                   sh:minInclusive 0 ; sh:maxInclusive 100 ; sh:maxCount 1 ] .
 </pre>
@@ -228,12 +249,64 @@ ex:dc-invaliditeit a regels:Deelconditie ;
 </pre>
 </div>
 
+## Samenhang van deelcondities ## {#samenhang}
+
+Hoe de deelcondities samen de beslissing vormen, staat in de **uitdrukking**, niet in de RDF. Dat
+volgt het principe dat de RDF beschrijft en de uitdrukking uitvoert ([[#principes]]): een regeling
+kan één deelconditie laten volstaan, alle vereisen, of iets ingewikkelders (genest, "minstens k
+van n", "A tenzij B", voorrang), en een regeltaal drukt dat beter uit dan een vaste lijst
+operatoren. Zo kan de beschrijving ook nooit afwijken van wat uitgevoerd wordt. De RDF beschrijft
+de samenhang in gewone taal met `dct:description` op de regel.
+
+Per aanvraag krijgt elke deelconditie die op de peildatum geldt een <dfn export>status</dfn>:
+
+: aangetoond
+:: aangetoond langs een route, en door geen toegelaten gegeven weerlegd;
+: weerlegd
+:: een toegelaten gegeven toont dat de deelconditie niet gehaald wordt (een score onder de
+    drempel, een uitdrukkelijk `false`), en niets toont haar aan;
+: tegenstrijdig
+:: tegelijk aangetoond en weerlegd, bijvoorbeeld omdat twee toegelaten bronnen verschillende
+    waarden geven aan weerszijden van de drempel;
+: open
+:: geen van beide: er zijn geen (toegelaten) gegevens.
+
+Een bevestiging kan een deelconditie alleen aantonen, nooit weerleggen. Twee toegelaten bronnen
+met verschillende waarden aan dezelfde kant van de drempel geven geen tegenspraak.
+
+De uitdrukking leidt uit die statussen de <dfn export>uitkomst</dfn> af (`regels:uitkomst`):
+
+: `regels:Toegekend`
+:: de deelcondities die de regel vereist, zijn aangetoond;
+: `regels:Geweigerd`
+:: toegelaten gegevens tonen dat de regel niet gehaald wordt, wat er ook nog zou bijkomen;
+: `regels:OnvoldoendeBewijs`
+:: noch toegekend, noch geweigerd.
+
+Leest men aangetoond als waar, weerlegd als onwaar, en open en tegenstrijdig als onbekend, dan is
+dat driewaardige logica (Kleene): de uitkomst is toegekend als de voorwaarde van de regel waar is,
+geweigerd als ze onwaar is, en anders onvoldoende bewijs. Twee gangbare gevallen:
+
+<table class=data>
+<thead><tr><th>Uitkomst<th>één deelconditie volstaat<th>alle deelcondities vereist</thead>
+<tbody>
+<tr><td>`regels:Toegekend`<td>minstens één deelconditie aangetoond<td>elke deelconditie aangetoond
+<tr><td>`regels:Geweigerd`<td>elke deelconditie weerlegd<td>minstens één deelconditie weerlegd
+<tr><td>`regels:OnvoldoendeBewijs`<td colspan=2>noch toegekend, noch geweigerd
+</tbody>
+</table>
+
+Een tegenstrijdige deelconditie telt dus nooit als aangetoond. Een weigering steunt alleen op
+toegelaten gegevens die de regel niet halen, niet op ontbrekende gegevens: wie onvoldoende bewijs
+heeft, krijgt die uitkomst, en de dienst kan bijkomend bewijs vragen of het dossier manueel
+behandelen.
+
 ## Uitvoer ## {#uitvoer}
 
 Een `regels:Uitvoer` noemt met `regels:naamInUitdrukking` de vraag in de uitdrukking die de
 beslissing oplevert, en beschrijft met `regels:shape` de vorm van de `regels:Beslissing`.
 Die shape **ZOU MOETEN** minstens `regels:aanvraag`, `regels:peildatum`, `regels:uitkomst`
-en `regels:bewijs` vereisen.
+(met een waarde uit de codelijst `regels:Uitkomst`) en `regels:bewijs` vereisen.
 
 
 # Vertrouwen # {#vertrouwen}
@@ -303,9 +376,12 @@ De standaardgraaf bevat wat de [=samensteller=] over de bewijsstukken zegt. Voor
     [[#integriteit]]);
 * `regels:controleur`: voor een bevestiging, welke controleur ze leverde.
 
-Deze uitspraken tellen **alleen** als ze in de standaardgraaf staan. Een uitspraak over de soort
-of de controleur die in een named graph staat, **MOET** genegeerd worden of het bewijsstuk
-ongeldig maken. Anders zou een bewijsstuk zichzelf kunnen toelaten (zie [[#veiligheid]]).
+Deze uitspraken tellen **alleen** als ze in de standaardgraaf staan. Een named graph **MOET
+NIET** zelf `regels:soort`, `regels:afkomstigVan`, `regels:verkregenVia`, `regels:verkregenOp`,
+`regels:integriteitsbewijs` of `regels:controleur` geven. Doet ze dat toch, dan is het bewijsstuk
+**ongeldig** en telt het niet, *ook als de standaardgraaf hetzelfde zegt*. Anders zou een
+bewijsstuk zichzelf kunnen toelaten (zie [[#veiligheid]]). De [[#validatie|validatie]] weert
+zo'n bewijsstuk voor de uitvoering; de uitdrukking weigert het ook zelf (zie [[#ln-kaders]]).
 
 <div class=example>
 Het dossier bij de aanvraag van An (`beslissingen/aanvraag-an.trig`, zonder het
@@ -338,6 +414,20 @@ koppeling. Het bewijs zelf **MOET** de structuur van een `sec:DataIntegrityProof
 * De sleutel (`sec:verificationMethod`) **ZOU MOETEN** horen bij de organisatie die
     `regels:afkomstigVan` noemt.
 
+Wat onder de handtekening valt:
+
+* **wel**: de triples van de named graph, als losse graaf gecanonicaliseerd. De graafnaam valt
+    erbuiten: het is een blank node die de samensteller toekent en die niets betekent. Daarnaast
+    de bewijsopties zelf (`sec:cryptosuite`, `sec:verificationMethod`, `sec:proofPurpose`,
+    `dct:created`), zoals Data Integrity voorschrijft.
+* **niet**: wat de samensteller in de standaardgraaf over het bewijsstuk zegt (`regels:soort`,
+    `regels:verkregenVia`, `regels:verkregenOp`, `regels:afkomstigVan`). Dat zijn uitspraken van
+    de samensteller, niet van de bron. `regels:afkomstigVan` **MOET** wel overeenkomen met de
+    houder van de sleutel.
+
+Wil een samensteller ook haar eigen uitspraken ondertekenen, dan **MAG** ze het hele dossier
+(standaardgraaf en named graphs) als dataset ondertekenen; dat valt buiten deze specificatie.
+
 <div class=example>
 <pre highlight=turtle>
 _:magda-fod-handicap-1 regels:integriteitsbewijs [
@@ -352,10 +442,9 @@ _:magda-fod-handicap-1 regels:integriteitsbewijs [
 In dit voorbeeld zijn de sleutel en de handtekening plaatshouders.
 </div>
 
-Issue: Data Integrity is ontworpen voor een verifieerbare verklaring als document. Hoe een bewijs
-over één named graph binnen een dataset gecanonicaliseerd en ondertekend wordt, en of de
-graafnaam (een blank node) daarbij meetelt, moet nog vastgelegd en met een echte implementatie
-getest worden.
+Issue: Data Integrity is ontworpen voor een verifieerbare verklaring als document. Het
+canonicaliseren en ondertekenen van één named graph als losse graaf, zoals hierboven, moet nog
+met een echte implementatie getest worden.
 
 ## Bevestigingen ## {#bevestigingen}
 
@@ -383,6 +472,44 @@ _:bevestiging-attestcontroleur-1 {
 Aanvragen en bewijsreferenties **MOETEN** IRI's hebben, zodat een bevestiging ernaar kan
 verwijzen.
 
+## Validatie van het dossier ## {#validatie}
+
+Voor de uitdrukking uitgevoerd wordt, **MOET** de [=uitvoerder=] het dossier valideren. Voor elke
+named graph:
+
+1. Zegt de graaf zelf iets wat alleen in de standaardgraaf thuishoort ([[#standaardgraaf]]), dan
+    is het bewijsstuk **ongeldig**.
+2. Anders wordt de inhoud van de graaf, als losse graaf, gevalideerd tegen de `regels:shape` van
+    elke invoer van de regel waarvan een `regels:vertrouwensbasis` de `regels:soort` van het
+    bewijsstuk is. De **focusnode is de aangevraagde persoon**: de validatie voegt
+    `sh:targetNode` met die persoon toe aan de shape. Een schending maakt het bewijsstuk
+    **niet conform**.
+
+Een ongeldig of niet-conform bewijsstuk **MOET** geweerd worden: het en wat de standaardgraaf
+erover zegt, worden niet aan de uitdrukking gegeven. Voor de deelconditie is het alsof het
+bewijsstuk er niet was; ze is dan *open* of steunt op andere bewijsstukken
+([[#samenhang]]). Een geweerd bewijsstuk kan een deelconditie dus nooit aantonen of weerleggen.
+Het validatierapport **ZOU** bij de beslissing bewaard **MOETEN** worden
+(`regels:validatierapport`).
+
+<div class=example>
+`scripts/valideer-dossier.js` voert deze stappen uit met de SHACL-validatie van eyemind
+(`eyemind --shacl`). Met `--uit` schrijft het het dossier zonder de geweerde bewijsstukken:
+
+<pre>
+node scripts/valideer-dossier.js https://example.org/regel-parkeerkaart \
+    regels/parkeerkaart.test.trig https://example.org/Min
+</pre>
+
+geeft onder meer:
+
+<pre>
+_:zelfverklaard-1        ongeldig      de graaf zegt zelf regels:soort
+_:magda-fod-handicap-16  ongeldig      de graaf zegt zelf regels:soort
+_:magda-fod-handicap-17  niet conform  ex:invoer-invaliditeit: &lt;https://example.org/blijvendeInvaliditeit> = -1
+</pre>
+</div>
+
 ## De aanvraag ## {#aanvraag}
 
 De aanvraag zelf (wie, voor welke regeling, op welke peildatum, welke bewijsreferenties) staat
@@ -397,7 +524,7 @@ volledig RDF.
 Deze sectie beschrijft hoe een [=auteur=] een regel in Logisch Nederlands schrijft zodat ze aan
 deze specificatie voldoet. De taal zelf is beschreven in de
 [LN-specificatie](https://eyereasoner.github.io/eyemind/LN-SPEC). Deze sectie vereist
-eyemind 0.9.45 of later.
+eyemind 0.9.46 of later.
 
 ## Opbouw van het bestand ## {#ln-opbouw}
 
@@ -488,8 +615,14 @@ de RDF-eigenschappen zijn:
 
 ## Vertrouwenskaders ## {#ln-kaders}
 
-De soort van een bewijsstuk telt alleen als ze in de standaardgraaf staat. Dat wordt uitgedrukt
-als: de uitspraak geldt over alle grafen, maar staat in geen enkele named graph.
+De soort van een bewijsstuk telt alleen als ze in de standaardgraaf staat. Een sjabloon met twee
+plaatsen leest alle grafen samen, een sjabloon met drie plaatsen alleen de named graphs; LN kan de
+standaardgraaf niet rechtstreeks selecteren. Daarom wordt het uitgedrukt als: de uitspraak geldt
+over alle grafen, maar staat in geen enkele named graph.
+
+Staat dezelfde triple zowel in de standaardgraaf als in een named graph, dan telt ze dus niet. Dat
+is gewild: zo'n bewijsstuk is ongeldig ([[#standaardgraaf]]), en de regel faalt dan veilig. De
+validatie weert het al eerder ([[#validatie]]); de testgevallen bevatten het geval (Jo).
 
 <pre>
 een bewijsstuk heeft volgens het dossier de soort een soort
@@ -542,17 +675,49 @@ een aanvraag van een persoon onder een regeling toont een voorwaarde aan via een
 
 ## Beslissing en feedback ## {#ln-beslissing}
 
-De beslissing volgt uit de deelcondities. Daarnaast **ZOU** een regel een vraag **MOETEN**
-hebben die bij een weigering zegt welke deelcondities die op de peildatum van kracht waren, niet
-aangetoond zijn. Elke vraag die de uitvoer oplevert, **MOET** de naam dragen die
-`regels:Uitvoer` noemt.
+De beslissing volgt uit de deelcondities, zoals de uitdrukking ze samen vereist ([[#samenhang]]).
+Een uitdrukking:
+
+* **MOET** per deelconditie zeggen wanneer ze *weerlegd* is: welke toegelaten gegevens tonen dat
+    ze niet gehaald wordt;
+* **MOET** per geldende deelconditie een status afleiden (aangetoond, weerlegd, tegenstrijdig,
+    open) en daaruit de uitkomst (toegekend, geweigerd, onvoldoende-bewijs);
+* **ZOU** een vraag **MOETEN** hebben die zegt welke geldende deelcondities niet aangetoond zijn
+    als de aanvraag niet toegekend wordt.
+
+Elke vraag die de uitvoer oplevert, **MOET** de naam dragen die `regels:Uitvoer` noemt.
+
+<pre>
+een aanvraag van een persoon onder een regeling weerlegt invaliditeit-minstens via een bewijsstuk
+    als de aanvraag van de persoon onder de regeling moet invaliditeit-minstens aantonen met toetsparameters &bs[;G]
+    en de persoon heeft een blijvende invaliditeit van een percentage procent in het bewijsstuk
+    en het bewijsstuk is toegelaten onder attest-handicap
+    en het percentage is kleiner dan G.
+
+een aanvraag van een persoon onder een regeling geeft voor een voorwaarde de status tegenstrijdig
+    als de aanvraag van de persoon onder de regeling toont de voorwaarde aan via een onderbouwing
+    en de aanvraag van de persoon onder de regeling weerlegt de voorwaarde via een bewijsstuk.
+
+een aanvraag van een persoon onder een regeling wordt geweigerd
+    als de regeling combineert haar voorwaarden als minstens-een
+    en de aanvraag van de persoon onder de regeling moet een voorwaarde aantonen met toetsparameters een parameters
+    en het is niet zo dat de aanvraag van de persoon onder de regeling heeft een voorwaarde zonder status weerlegd.
+</pre>
+
+De statussen zijn generiek: ze hangen alleen af van "toont aan" en "weerlegt". De voorbeeldregels
+kennen twee manieren om ze te combineren (`minstens-een` en `alle`), als feit in de LN-regel
+(`Parkeerkaart-1999 combineert haar voorwaarden als minstens-een.`). Een regel met een andere
+samenhang schrijft haar eigen regels voor "wordt toegekend" en "wordt geweigerd".
 
 <pre>
 een aanvraag van een persoon komt in aanmerking voor de parkeerkaart
-    als de aanvraag van de persoon onder Parkeerkaart-1999 toont een voorwaarde aan via een onderbouwing.
+    als de aanvraag van de persoon onder Parkeerkaart-1999 wordt toegekend.
 
-vraag parkeerkaart is:
-    welke aanvraag van welke persoon komt in aanmerking voor de parkeerkaart.
+vraag uitkomst is:
+    welke aanvraag van welke persoon onder welke regeling heeft als uitkomst welke uitkomst.
+
+vraag status is:
+    welke aanvraag van welke persoon onder welke regeling geeft voor welke voorwaarde de status welke status.
 
 vraag ontbrekend is:
     welke aanvraag van welke persoon onder welke regeling mist onderbouwing voor welke voorwaarde.
@@ -560,8 +725,9 @@ vraag ontbrekend is:
 
 ## Rekenen ## {#ln-rekenen}
 
-Vanaf eyemind 0.9.45 rekent Logisch Nederlands met getallen met een komma en met `xsd:decimal`
-exact decimaal; `round` rondt een halve stap van nul weg af. Een regel die anders moet afronden,
+Vanaf eyemind 0.9.45 rekent Logisch Nederlands met getallen met een decimaalpunt (`12.5`) en met
+`xsd:decimal` exact decimaal. Voor zulke exacte decimalen rondt `round` een halve stap van nul weg
+af; voor `xsd:double` en `xsd:float` geldt die standaardafronding niet. Een regel die anders moet afronden,
 **MOET** dat uitdrukkelijk zeggen, bijvoorbeeld `round(X, 2, half_even)`. Bedragen **ZOUDEN**
 in één eenheid **MOETEN** staan; de eenheid **ZOU** in de SHACL-shape van de invoer genoemd
 **MOETEN** worden.
@@ -579,21 +745,32 @@ Elke regel **MOET** testgevallen hebben als LN-scenario's met verwachte antwoord
 * een bevestiging voor een andere aanvraag, een andere persoon, andere toetsparameters, en van
     een niet-toegelaten controleur;
 * de dag vóór en de dag van elke inwerkingtreding, en (eventueel hypothetisch) van een
-    opheffing.
+    opheffing;
+* dezelfde uitspraak over een bewijsstuk zowel in de standaardgraaf als in de named graph;
+* per deelconditie een weerlegging, en twee toegelaten bronnen met verschillende waarden, aan
+    dezelfde en aan weerszijden van de drempel;
+* elke uitkomst (toegekend, geweigerd, onvoldoende-bewijs). Een HYPOTHETISCHE proefregeling in
+    een scenario **MAG** een andere samenhang testen;
+* een bewijsstuk dat niet conform is aan de shape van zijn invoer (in de validatie).
 
 <pre>
 eyemind regels/parkeerkaart.ln regels/parkeerkaart.test.ln regels/parkeerkaart.test.trig
 </pre>
 
-Een testrun slaagt als er geen regel `% afwijking:` in de uitvoer staat.
+Een testrun slaagt als er geen regel `% afwijking:` in de uitvoer staat. eyemind begrenst het
+redeneerwerk per run (standaard een miljoen inferenties); testgevallen **MOGEN** daarom over
+meerdere bestanden verdeeld worden, zoals `regels/parkeerkaart.samenhang.test.ln`.
 
 
 # Een beslissing nemen en bewijzen # {#beslissen}
 
-Een [=uitvoerder=] neemt een beslissing door de uitdrukking toe te passen op het dossier en de
-aanvraag:
+Een [=uitvoerder=] neemt een beslissing in drie stappen: het dossier valideren
+([[#validatie]]), de uitdrukking toepassen op het gevalideerde dossier en de aanvraag, en een
+bewijs maken.
 
 <pre>
+node scripts/valideer-dossier.js https://example.org/regel-parkeerkaart beslissingen/aanvraag-an.trig https://example.org/An > aanvraag-an.validatie.txt
+
 eyemind           regels/parkeerkaart.ln beslissingen/aanvraag-an.ln beslissingen/aanvraag-an.trig
 eyemind --explain regels/parkeerkaart.ln beslissingen/aanvraag-an.ln beslissingen/aanvraag-an.trig
 eyemind --proof   regels/parkeerkaart.ln beslissingen/aanvraag-an.ln beslissingen/aanvraag-an.trig > aanvraag-an.proof.js
@@ -612,11 +789,48 @@ weergeeft, zegt het niet.
 De beslissing wordt in RDF beschreven als `regels:Beslissing`:
 
 * `regels:volgensRegel`, `regels:aanvraag`, `regels:betrokkene`, `regels:uitkomst`;
-* `regels:peildatum`: de datum waarop de regel toegepast werd; die bepaalt wat van kracht was.
-    `regels:beslistOp` is het tijdstip van de beslissing;
-* `regels:bewijs` met `regels:bewijsformaat` (bijvoorbeeld `regels:EyemindBewijs`) en
-    `regels:bestand`;
+* <dfn export>peildatum</dfn> (`regels:peildatum`): de datum waartegen de voorwaarden getoetst
+    worden. Ze bepaalt welke versie van de regel en welke deelcondities van kracht zijn;
+* `regels:beslistOp`: het moment waarop de dienst beslist. Het verandert niets aan wat van kracht
+    is. Een beslissing van vandaag over een aanvraag van vorige maand gebruikt de peildatum van
+    vorige maand;
+* `regels:bewijs` met `regels:bewijsformaat` (bijvoorbeeld `regels:EyemindBewijs`),
+    `regels:bestand`, `regels:digest` en `regels:uitgevoerdMet` (de engine en haar versie);
 * `regels:steuntOp` per gebruikt bewijsstuk, met `regels:soort` en `regels:aanvaardVolgens`.
+
+Om een beslissing later exact te kunnen herhalen, **MOET** ze ook vastleggen:
+
+* `regels:volgensUitdrukking`: de toegepaste uitdrukking, met `regels:bestand` en
+    `regels:digest`, en eventueel een leesbare `regels:versie`;
+* `regels:gebruikteInvoer`: elk bestand dat aan de uitdrukking gegeven werd (de aanvraag en het
+    gevalideerde dossier), met `regels:bestand` en `regels:digest`;
+* `regels:validatierapport`, met `regels:bestand` en `regels:digest`.
+
+Een <dfn export>digest</dfn> (`regels:digest`) is de SHA-256 van de bytes van het bestand in de
+vorm van Subresource Integrity: `sha256-` gevolgd door de base64-waarde. Wie de bestanden met die
+digests en dezelfde engineversie opnieuw uitvoert, krijgt dezelfde beslissing en hetzelfde
+bewijs. `npm test` gaat na dat de digests in `voorbeeld.ttl` kloppen.
+
+<div class=example>
+De beslissing over An (uit `voorbeeld.ttl`, ingekort):
+
+<pre highlight=turtle>
+ex:beslissing-an a regels:Beslissing ;
+    regels:volgensRegel ex:regel-parkeerkaart ;
+    regels:aanvraag ex:aanvraag-An ;
+    regels:uitkomst regels:Toegekend ;
+    regels:peildatum "2026-12-01"^^xsd:date ;
+    regels:beslistOp "2026-12-01T10:00:00Z"^^xsd:dateTime ;
+    regels:bewijs [ regels:bewijsformaat regels:EyemindBewijs ;
+        regels:bestand &lt;beslissingen/aanvraag-an.proof.js> ;
+        regels:digest "sha256-…" ;
+        regels:uitgevoerdMet "eyemind 0.9.46" ] ;
+    regels:volgensUitdrukking [ regels:bestand &lt;regels/parkeerkaart.ln> ; regels:digest "sha256-…" ] ;
+    regels:gebruikteInvoer [ regels:bestand &lt;beslissingen/aanvraag-an.ln> ; regels:digest "sha256-…" ] ,
+        [ regels:bestand &lt;beslissingen/aanvraag-an.trig> ; regels:digest "sha256-…" ] ;
+    regels:validatierapport [ regels:bestand &lt;beslissingen/aanvraag-an.validatie.txt> ; regels:digest "sha256-…" ] .
+</pre>
+</div>
 
 Wordt de beslissing in dezelfde uitwisseling gepubliceerd als het dossier, dan verwijst
 `regels:steuntOp` naar de blank node van het bewijsstuk. Daarbuiten kan dat niet.
@@ -656,6 +870,10 @@ Een informatieve mapping naar IBM ODM staat als commentaar in hetzelfde bestand.
     die zelf haar controleur noemt, mag niets toelaten. Daarom tellen `regels:soort` en
     `regels:controleur` alleen uit de standaardgraaf ([[#standaardgraaf]]). De testgevallen Zoe
     en Xan bewaken dit.
+: Dezelfde uitspraak in beide grafen
+:: Staat `regels:soort` of `regels:controleur` zowel in de standaardgraaf als in de named graph,
+    dan is het bewijsstuk ongeldig en telt het niet ([[#standaardgraaf]]). Zo faalt de regel
+    veilig. De testgevallen Jo en Min bewaken dit, en de validatie weert zulke bewijsstukken.
 : Sjablonen met twee plaatsen
 :: Een LN-sjabloon met twee plaatsen leest ook uit named graphs. Gebruikt voor invoer met een
     vertrouwensbasis, omzeilt het de vertrouwenscontrole ([[#ln-invoer]]).
@@ -706,8 +924,9 @@ Een informatieve mapping naar IBM ODM staat als commentaar in hetzelfde bestand.
 <tr><td>`regels:toetsparameters`, `regels:berekendUit`, `regels:bewijsbaarDoor`, `regels:vertrouwenskader`, `regels:vertrouwensbasis`<td>eigenschappen<td>Hoe een deelconditie aangetoond wordt.
 <tr><td>`regels:dienst`, `regels:authentiekeBron`, `regels:verklaringstype`, `regels:vertrouwdeUitgever`, `regels:toegelatenControleur`, `regels:onthulling`, `regels:levertBeslissingVan`<td>eigenschappen<td>Beschrijving van een vertrouwensbasis.
 <tr><td>`regels:volgensRegel`, `regels:aanvraag`, `regels:betrokkene`, `regels:uitkomst`, `regels:peildatum`, `regels:beslistOp`, `regels:bewijs`, `regels:bewijsformaat`, `regels:steuntOp`<td>eigenschappen<td>Beschrijving van een beslissing.
+<tr><td>`regels:volgensUitdrukking`, `regels:gebruikteInvoer`, `regels:validatierapport`, `regels:digest`, `regels:versie`, `regels:uitgevoerdMet`<td>eigenschappen<td>Een beslissing exact herhalen.
 <tr><td>`regels:soort`, `regels:afkomstigVan`, `regels:verkregenVia`, `regels:verkregenOp`, `regels:integriteitsbewijs`, `regels:aanvaardVolgens`, `regels:levert`, `regels:bevestigt`, `regels:controleur`<td>eigenschappen<td>Bewijsstukken, hun herkomst en integriteit, en bevestigingen.
-<tr><td>`regels:Regeltaal`, `regels:Onthulling`, `regels:Bewijsformaat`<td>codelijsten<td>Regeltalen, onthullingswijzen en bewijsformaten.
+<tr><td>`regels:Regeltaal`, `regels:Onthulling`, `regels:Bewijsformaat`, `regels:Uitkomst`<td>codelijsten<td>Regeltalen, onthullingswijzen, bewijsformaten en uitkomsten (`regels:Toegekend`, `regels:Geweigerd`, `regels:OnvoldoendeBewijs`).
 </tbody>
 </table>
 
@@ -721,3 +940,6 @@ Een informatieve mapping naar IBM ODM staat als commentaar in hetzelfde bestand.
 * Een structurele vertaling van `regels:vertrouwensbasis` naar
     `cccev:hasEvidenceTypeList`/`cccev:specifiesEvidenceType`.
 * OSLO-termen voor de domeineigenschappen in de voorbeelden, die nu onder `ex:` staan.
+* De standaardgraaf rechtstreeks selecteren in Logisch Nederlands, in plaats van "in geen
+    enkele named graph" ([[#ln-kaders]]). Dat vraagt een uitbreiding van eyemind.
+* Een validatierapport in RDF (`sh:ValidationReport` per bewijsstuk) in plaats van tekst.

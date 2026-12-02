@@ -109,7 +109,7 @@
         "ex:aanvraag-Eva van ex:Eva komt in aanmerking voor de Europese Handicapkaart"
       ],
       "stappen": {
-        "dossier": "Een ja/nee-gegeven staat als klasse: `ex:Eva a ex:PersoonIngeschrevenBijVaph`, in een bewijsstuk van de soort `ex:vb-magda-vaph`. In de RDF-beschrijving levert die vertrouwensbasis de beslissing van een andere regel (`regels:levertBeslissingVan`).",
+        "dossier": "Een ja/nee-gegeven is een `xsd:boolean`: `ex:Eva ex:ingeschrevenBijVaph true`, in een bewijsstuk van de soort `ex:vb-magda-vaph`. In de RDF-beschrijving levert die vertrouwensbasis de beslissing van een andere regel (`regels:levertBeslissingVan`).",
         "aanvraag": "Eva vraagt de Europese Handicapkaart aan.",
         "beslissing": "Eva komt in aanmerking op grond van haar VAPH-inschrijving. Zet de soort op `ex:vb-magda-groeipakket`: dezelfde inschrijving telt dan niet, want ze komt van de verkeerde bron."
       }

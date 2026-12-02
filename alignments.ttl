@@ -73,6 +73,10 @@ regels:verkregenOp  rdfs:subPropertyOf prov:generatedAtTime .
 # regels:integriteitsbewijs komt overeen met sec:proof (W3C VC Data Integrity),
 # maar dan over een named graph in plaats van over een verifieerbare verklaring.
 regels:integriteitsbewijs skos:closeMatch <https://w3id.org/security#proof> .
+
+# regels:digest (Subresource Integrity, "sha256-<base64>") komt overeen met
+# sec:digestMultibase (VC Data Integrity), dat dezelfde hash als multibase schrijft.
+regels:digest skos:closeMatch <https://w3id.org/security#digestMultibase> .
 regels:beslissendeDienst rdfs:subPropertyOf dct:publisher .  # de beslissende dienst publiceert de regel zelf
 
 #################################################################

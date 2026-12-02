@@ -89,10 +89,19 @@ de sjablonen zijn:
     *een persoon* heeft op de schaal van zelfredzaamheid voor kinderen *een aantal* punten voor verplaatsing in *een bewijsstuk*,
     *een persoon* heeft op de BelRAI Screener een ADL-score van *een score* in *een bewijsstuk*,
     *een persoon* heeft op de BelRAI Screener voor IADL vervoer hulpcode *een code* in *een bewijsstuk*,
-    *een persoon* behoort tot *een klasse* in *een bewijsstuk*,
+    *een persoon* is verlamd of geamputeerd aan de bovenste ledematen met antwoord *een antwoord* in *een bewijsstuk*,
+    *een persoon* heeft de wettelijke pensioenleeftijd bereikt met antwoord *een antwoord* in *een bewijsstuk*,
     *een aanvraag* dient *een bewijs* in,
     *een controleur* is onder *een regeling* toegelaten voor *een voorwaarde*,
     *een aanvraag* van *een persoon* onder *een regeling* toont *een voorwaarde* aan via *een onderbouwing*,
+    *een aanvraag* van *een persoon* onder *een regeling* weerlegt *een voorwaarde* via *een bewijsstuk*,
+    *een aanvraag* van *een persoon* onder *een regeling* geeft voor *een voorwaarde* de status *een status*,
+    *een aanvraag* van *een persoon* onder *een regeling* heeft een voorwaarde zonder status aangetoond,
+    *een aanvraag* van *een persoon* onder *een regeling* heeft een voorwaarde zonder status weerlegd,
+    *een regeling* combineert haar voorwaarden als *een combinatie*,
+    *een aanvraag* van *een persoon* onder *een regeling* wordt toegekend,
+    *een aanvraag* van *een persoon* onder *een regeling* wordt geweigerd,
+    *een aanvraag* van *een persoon* onder *een regeling* heeft als uitkomst *een uitkomst*,
     *een aanvraag* van *een persoon* onder *een regeling* mist onderbouwing voor *een voorwaarde*,
     *een aanvraag* van *een persoon* komt in aanmerking voor de parkeerkaart.
 
@@ -124,8 +133,9 @@ de RDF-eigenschappen zijn:
     *een persoon* heeft op de schaal van zelfredzaamheid voor kinderen *een aantal* punten voor verplaatsing in *een bewijsstuk* is ex:zelfredzaamheidKindVerplaatsing.
     *een persoon* heeft op de BelRAI Screener een ADL-score van *een score* in *een bewijsstuk* is ex:belraiAdlScore.
     *een persoon* heeft op de BelRAI Screener voor IADL vervoer hulpcode *een code* in *een bewijsstuk* is ex:belraiIadlVervoerHulpcode.
-    % Ja/nee-gegevens als klasse: eyemind zet xsd:boolean niet om naar een waarde.
-    *een persoon* behoort tot *een klasse* in *een bewijsstuk* is rdf:type.
+    % Ja/nee-gegevens zijn xsd:boolean: true of 1 is ja, false of 0 is nee.
+    *een persoon* is verlamd of geamputeerd aan de bovenste ledematen met antwoord *een antwoord* in *een bewijsstuk* is ex:verlamdOfGeamputeerdBovensteLedematen.
+    *een persoon* heeft de wettelijke pensioenleeftijd bereikt met antwoord *een antwoord* in *een bewijsstuk* is ex:opWettelijkePensioenleeftijd.
 
 de kennisbank parkeerkaart bevat:
 
@@ -138,6 +148,9 @@ de kennisbank parkeerkaart bevat:
 
     % --- Geldigheid van de regeling (inwerkingtreding MB, art. 9) ---
     Parkeerkaart-1999 geldt vanaf 2000-01-01.
+
+    % --- Samenhang: één categorie van art. 1, 1° volstaat ---
+    Parkeerkaart-1999 combineert haar voorwaarden als minstens-een.
 
     % --- Deelvoorwaarden, hun toetsparameters en hun geldigheid (één volstaat) ---
     Parkeerkaart-1999 vereist invaliditeit-minstens met toetsparameters [80].
@@ -263,7 +276,7 @@ de kennisbank parkeerkaart bevat:
     regel deelvoorwaarde-verlamming met herkomst mb-1999-parkeerkaart-art-1, vergelijk "art. 1, 1°, c)":
     een aanvraag van een persoon onder een regeling toont verlamming-bovenste-ledematen aan via attestgegevens
         als de aanvraag van de persoon onder de regeling moet verlamming-bovenste-ledematen aantonen met toetsparameters []
-        en de persoon behoort tot ex:PersoonVerlamdOfGeamputeerdBovensteLedematen in een bewijsstuk
+        en de persoon is verlamd of geamputeerd aan de bovenste ledematen met antwoord ja in een bewijsstuk
         en het bewijsstuk is toegelaten onder attest-handicap.
 
     regel deelvoorwaarde-zelfredzaamheid met herkomst mb-1999-parkeerkaart-art-1, vergelijk "art. 1, 1°, d)":
@@ -304,7 +317,7 @@ de kennisbank parkeerkaart bevat:
     regel deelvoorwaarde-belrai met herkomst mb-2026-09-16, vergelijk "art. 1, 1°, i)":
     een aanvraag van een persoon onder een regeling toont belrai-na-pensioenleeftijd aan via belrai-gegevens
         als de aanvraag van de persoon onder de regeling moet belrai-na-pensioenleeftijd aantonen met toetsparameters [A, H]
-        en de persoon behoort tot ex:PersoonOpWettelijkePensioenleeftijd in een eerste bewijsstuk
+        en de persoon heeft de wettelijke pensioenleeftijd bereikt met antwoord ja in een eerste bewijsstuk
         en het eerste bewijsstuk is toegelaten onder pensioen
         en de persoon heeft op de BelRAI Screener een ADL-score van een score in een tweede bewijsstuk
         en het tweede bewijsstuk is toegelaten onder belrai
@@ -329,16 +342,147 @@ de kennisbank parkeerkaart bevat:
         en de bevestiging heeft toetsparameters een rdf-lijst in de bevestiging
         en de rdf-lijst stelt in de bevestiging de lijst de parameters voor.
 
-    % --- Beslissing ---
-    regel toekenning met herkomst mb-1999-parkeerkaart-art-1, vergelijk "art. 1, 1°: één categorie volstaat":
+
+    % --- Weerlegging: een toegelaten gegeven dat de deelvoorwaarde niet haalt ---
+    % Een bevestiging kan een deelvoorwaarde enkel aantonen, nooit weerleggen.
+    een aanvraag van een persoon onder een regeling weerlegt invaliditeit-minstens via een bewijsstuk
+        als de aanvraag van de persoon onder de regeling moet invaliditeit-minstens aantonen met toetsparameters [G]
+        en de persoon heeft een blijvende invaliditeit van een percentage procent in het bewijsstuk
+        en het bewijsstuk is toegelaten onder attest-handicap
+        en het percentage is kleiner dan G.
+
+    een aanvraag van een persoon onder een regeling weerlegt onderste-ledematen-minstens via een bewijsstuk
+        als de aanvraag van de persoon onder de regeling moet onderste-ledematen-minstens aantonen met toetsparameters [G]
+        en de persoon heeft een blijvende invaliditeit door de onderste ledematen van een percentage procent in het bewijsstuk
+        en het bewijsstuk is toegelaten onder attest-handicap
+        en het percentage is kleiner dan G.
+
+    een aanvraag van een persoon onder een regeling weerlegt verlamming-bovenste-ledematen via een bewijsstuk
+        als de aanvraag van de persoon onder de regeling moet verlamming-bovenste-ledematen aantonen met toetsparameters []
+        en de persoon is verlamd of geamputeerd aan de bovenste ledematen met antwoord nee in het bewijsstuk
+        en het bewijsstuk is toegelaten onder attest-handicap.
+
+    een aanvraag van een persoon onder een regeling weerlegt zelfredzaamheid-minstens via een bewijsstuk
+        als de aanvraag van de persoon onder de regeling moet zelfredzaamheid-minstens aantonen met toetsparameters [G]
+        en de persoon heeft een vermindering van zelfredzaamheid van een aantal punten in het bewijsstuk
+        en het bewijsstuk is toegelaten onder attest-handicap
+        en het aantal is kleiner dan G.
+
+    een aanvraag van een persoon onder een regeling weerlegt verplaatsing-minstens via een bewijsstuk
+        als de aanvraag van de persoon onder de regeling moet verplaatsing-minstens aantonen met toetsparameters [G]
+        en de persoon heeft een vermindering van verplaatsingsmogelijkheden van een aantal punten in het bewijsstuk
+        en het bewijsstuk is toegelaten onder attest-handicap
+        en het aantal is kleiner dan G.
+
+    een aanvraag van een persoon onder een regeling weerlegt kind-mobiliteit-minstens via een bewijsstuk
+        als de aanvraag van de persoon onder de regeling moet kind-mobiliteit-minstens aantonen met toetsparameters [G]
+        en de persoon heeft op de medico-sociale schaal een aantal punten voor mobiliteit en verplaatsing in het bewijsstuk
+        en het bewijsstuk is toegelaten onder kinderschaal
+        en het aantal is kleiner dan G.
+
+    een aanvraag van een persoon onder een regeling weerlegt kind-verplaatsing-minstens via een bewijsstuk
+        als de aanvraag van de persoon onder de regeling moet kind-verplaatsing-minstens aantonen met toetsparameters [G]
+        en de persoon heeft op de schaal van zelfredzaamheid voor kinderen een aantal punten voor verplaatsing in het bewijsstuk
+        en het bewijsstuk is toegelaten onder kinderschaal
+        en het aantal is kleiner dan G.
+
+    een aanvraag van een persoon onder een regeling weerlegt oorlogsinvaliditeit-minstens via een bewijsstuk
+        als de aanvraag van de persoon onder de regeling moet oorlogsinvaliditeit-minstens aantonen met toetsparameters [G]
+        en de persoon heeft een oorlogsinvaliditeit van een percentage procent in het bewijsstuk
+        en het bewijsstuk is toegelaten onder oorlogsinvaliditeit
+        en het percentage is kleiner dan G.
+
+    een aanvraag van een persoon onder een regeling weerlegt belrai-na-pensioenleeftijd via een bewijsstuk
+        als de aanvraag van de persoon onder de regeling moet belrai-na-pensioenleeftijd aantonen met toetsparameters [A, H]
+        en de persoon heeft de wettelijke pensioenleeftijd bereikt met antwoord nee in het bewijsstuk
+        en het bewijsstuk is toegelaten onder pensioen.
+
+    een aanvraag van een persoon onder een regeling weerlegt belrai-na-pensioenleeftijd via een bewijsstuk
+        als de aanvraag van de persoon onder de regeling moet belrai-na-pensioenleeftijd aantonen met toetsparameters [A, H]
+        en de persoon heeft op de BelRAI Screener een ADL-score van een score in het bewijsstuk
+        en het bewijsstuk is toegelaten onder belrai
+        en de score is kleiner dan A.
+
+    een aanvraag van een persoon onder een regeling weerlegt belrai-na-pensioenleeftijd via een bewijsstuk
+        als de aanvraag van de persoon onder de regeling moet belrai-na-pensioenleeftijd aantonen met toetsparameters [A, H]
+        en de persoon heeft op de BelRAI Screener voor IADL vervoer hulpcode een code in het bewijsstuk
+        en het bewijsstuk is toegelaten onder belrai
+        en de code is kleiner dan H.
+
+    een aanvraag van een persoon onder een regeling weerlegt belrai-na-pensioenleeftijd via een bewijsstuk
+        als de aanvraag van de persoon onder de regeling moet belrai-na-pensioenleeftijd aantonen met toetsparameters [A, H]
+        en de persoon heeft op de BelRAI Screener voor IADL vervoer hulpcode een code in het bewijsstuk
+        en het bewijsstuk is toegelaten onder belrai
+        en de code is groter dan 6.
+
+    % --- Status per geldende deelvoorwaarde ---
+    % aangetoond: aangetoond en door geen toegelaten gegeven weerlegd;
+    % weerlegd: weerlegd en niet aangetoond; tegenstrijdig: beide (twee toegelaten
+    % bronnen spreken elkaar tegen); open: geen van beide.
+    een aanvraag van een persoon onder een regeling geeft voor een voorwaarde de status aangetoond
+        als de aanvraag van de persoon onder de regeling toont de voorwaarde aan via een onderbouwing
+        en het is niet zo dat de aanvraag van de persoon onder de regeling weerlegt de voorwaarde via een bewijsstuk.
+
+    een aanvraag van een persoon onder een regeling geeft voor een voorwaarde de status weerlegd
+        als de aanvraag van de persoon onder de regeling weerlegt de voorwaarde via een bewijsstuk
+        en het is niet zo dat de aanvraag van de persoon onder de regeling toont de voorwaarde aan via een onderbouwing.
+
+    een aanvraag van een persoon onder een regeling geeft voor een voorwaarde de status tegenstrijdig
+        als de aanvraag van de persoon onder de regeling toont de voorwaarde aan via een onderbouwing
+        en de aanvraag van de persoon onder de regeling weerlegt de voorwaarde via een bewijsstuk.
+
+    een aanvraag van een persoon onder een regeling geeft voor een voorwaarde de status open
+        als de aanvraag van de persoon onder de regeling moet de voorwaarde aantonen met toetsparameters een parameters
+        en het is niet zo dat de aanvraag van de persoon onder de regeling toont de voorwaarde aan via een onderbouwing
+        en het is niet zo dat de aanvraag van de persoon onder de regeling weerlegt de voorwaarde via een bewijsstuk.
+
+    een aanvraag van een persoon onder een regeling heeft een voorwaarde zonder status aangetoond
+        als de aanvraag van de persoon onder de regeling moet een voorwaarde aantonen met toetsparameters een parameters
+        en het is niet zo dat de aanvraag van de persoon onder de regeling geeft voor de voorwaarde de status aangetoond.
+
+    een aanvraag van een persoon onder een regeling heeft een voorwaarde zonder status weerlegd
+        als de aanvraag van de persoon onder de regeling moet een voorwaarde aantonen met toetsparameters een parameters
+        en het is niet zo dat de aanvraag van de persoon onder de regeling geeft voor de voorwaarde de status weerlegd.
+
+    % --- Beslissing: de deelvoorwaarden samen, volgens de combinatie van de regeling ---
+    regel toekenning-minstens-een met herkomst mb-1999-parkeerkaart-art-1, vergelijk "art. 1, 1°: één categorie volstaat":
+    een aanvraag van een persoon onder een regeling wordt toegekend
+        als de regeling combineert haar voorwaarden als minstens-een
+        en de aanvraag van de persoon onder de regeling geeft voor een voorwaarde de status aangetoond.
+
+    een aanvraag van een persoon onder een regeling wordt geweigerd
+        als de regeling combineert haar voorwaarden als minstens-een
+        en de aanvraag van de persoon onder de regeling moet een voorwaarde aantonen met toetsparameters een parameters
+        en het is niet zo dat de aanvraag van de persoon onder de regeling heeft een voorwaarde zonder status weerlegd.
+
+    een aanvraag van een persoon onder een regeling wordt toegekend
+        als de regeling combineert haar voorwaarden als alle
+        en de aanvraag van de persoon onder de regeling moet een voorwaarde aantonen met toetsparameters een parameters
+        en het is niet zo dat de aanvraag van de persoon onder de regeling heeft een voorwaarde zonder status aangetoond.
+
+    een aanvraag van een persoon onder een regeling wordt geweigerd
+        als de regeling combineert haar voorwaarden als alle
+        en de aanvraag van de persoon onder de regeling geeft voor een voorwaarde de status weerlegd.
+
+    een aanvraag van een persoon onder een regeling heeft als uitkomst toegekend
+        als de aanvraag van de persoon onder de regeling wordt toegekend.
+
+    een aanvraag van een persoon onder een regeling heeft als uitkomst geweigerd
+        als de aanvraag van de persoon onder de regeling wordt geweigerd.
+
+    een aanvraag van een persoon onder een regeling heeft als uitkomst onvoldoende-bewijs
+        als de aanvraag van de persoon onder de regeling moet een voorwaarde aantonen met toetsparameters een parameters
+        en het is niet zo dat de aanvraag van de persoon onder de regeling wordt toegekend
+        en het is niet zo dat de aanvraag van de persoon onder de regeling wordt geweigerd.
+
     een aanvraag van een persoon komt in aanmerking voor de parkeerkaart
-        als de aanvraag van de persoon onder Parkeerkaart-1999 toont een voorwaarde aan via een onderbouwing.
+        als de aanvraag van de persoon onder Parkeerkaart-1999 wordt toegekend.
 
     % --- Feedback: welke geldende deelvoorwaarden niet aangetoond zijn bij een weigering ---
     een aanvraag van een persoon onder een regeling mist onderbouwing voor een voorwaarde
         als de aanvraag van de persoon onder de regeling moet de voorwaarde aantonen met toetsparameters een parameters
-        en het is niet zo dat de aanvraag van de persoon komt in aanmerking voor de parkeerkaart
-        en het is niet zo dat de aanvraag van de persoon onder de regeling toont de voorwaarde aan via een onderbouwing.
+        en het is niet zo dat de aanvraag van de persoon onder de regeling wordt toegekend
+        en het is niet zo dat de aanvraag van de persoon onder de regeling geeft voor de voorwaarde de status aangetoond.
 
 % --- Uitvoer: de vragen die de beslissing en haar onderbouwing opleveren ---
 
@@ -350,3 +494,9 @@ vraag onderbouwing is:
 
 vraag ontbrekend is:
     welke aanvraag van welke persoon onder welke regeling mist onderbouwing voor welke voorwaarde.
+
+vraag uitkomst is:
+    welke aanvraag van welke persoon onder welke regeling heeft als uitkomst welke uitkomst.
+
+vraag status is:
+    welke aanvraag van welke persoon onder welke regeling geeft voor welke voorwaarde de status welke status.

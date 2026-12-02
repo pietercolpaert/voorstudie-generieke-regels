@@ -21,10 +21,13 @@ skinparam class {
     regels:geldigTot : xsd:date [0..1]
     regels:ingevoerdDoor / opgehevenDoor : ELI
     regels:naamInUitdrukking
+    dct:description
   }
   class "regels:Uitdrukking" as Uitdrukking {
     regels:regeltaal : regels:Regeltaal
     regels:bestand : IRI
+    regels:digest [0..1]
+    regels:versie [0..1]
   }
   class "regels:Invoer" as Invoer {
     regels:naamInUitdrukking
@@ -61,11 +64,15 @@ skinparam class {
     regels:betrokkene
     regels:peildatum : xsd:date
     regels:beslistOp : xsd:dateTime
-    regels:uitkomst
+    regels:uitkomst : regels:Uitkomst
+    regels:gebruikteInvoer : bestand + digest
+    regels:validatierapport : bestand + digest
   }
   class "regels:Bewijs" as Bewijs #FFF6E6 {
     regels:bewijsformaat : regels:Bewijsformaat
     regels:bestand : IRI
+    regels:digest
+    regels:uitgevoerdMet
   }
   class "regels:Bewijsstuk" as Bewijsstuk #FFF6E6 {
     regels:soort : regels:Vertrouwensbasis
@@ -98,6 +105,7 @@ Vertrouwensbasis <|-down- VerifieerbareVerklaring
 
 Beslissing -up-> "1" Regel : regels:volgensRegel
 Beslissing -down-> "1..*" Bewijs : regels:bewijs
+Beslissing -up-> "1" Uitdrukking : regels:volgensUitdrukking
 Beslissing -down-> "*" Bewijsstuk : regels:steuntOp
 Bewijsstuk -up-> Invoer : regels:levert
 Bewijsstuk <|-down- Bewijsreferentie

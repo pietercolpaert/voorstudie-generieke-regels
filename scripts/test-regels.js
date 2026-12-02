@@ -2,11 +2,15 @@
 //  1. de testgevallen van elke regel (geen "% afwijking" in de uitvoer);
 //  2. het bewijs van die testgevallen (eyemind --prove-and-check);
 //  3. elk voorbeeld van de playground geeft de verwachte antwoorden;
-//  4. het bewijs van elke voorbeeldbeslissing in beslissingen/ klopt.
+//  4. het bewijs van elke voorbeeldbeslissing in beslissingen/ klopt;
+//  5. de validatie vóór de uitvoering weert precies de verwachte bewijsstukken;
+//  6. de digests in voorbeeld.ttl horen bij de bestanden waarop de beslissingen steunen.
 import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { valideer } from './valideer-dossier.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const eyemind = path.join(root, 'node_modules', 'eyemind', 'bin', 'eyemind.js');
@@ -36,12 +40,14 @@ function answers(output, vraag) {
 }
 
 // 1 en 2: testgevallen per regel.
-for (const regel of ['parkeerkaart', 'europese-handicapkaart']) {
-  const files = [`regels/${regel}.ln`, `regels/${regel}.test.ln`, `regels/${regel}.test.trig`];
-  const tests = run(files);
-  check(`${regel}: testgevallen`, tests.code === 0 && !tests.out.includes('% afwijking'), tests.err || tests.out.split('\n').filter((l) => l.includes('afwijking')).join('\n'));
-  const proof = run(['--prove-and-check', ...files]);
-  check(`${regel}: bewijs van de testgevallen`, proof.code === 0 && proof.out.trim().endsWith("verdict('checked')"), proof.err);
+for (const [regel, testbestanden] of [['parkeerkaart', ['test', 'samenhang.test']], ['europese-handicapkaart', ['test']]]) {
+  for (const test of testbestanden) {
+    const files = [`regels/${regel}.ln`, `regels/${regel}.${test}.ln`, `regels/${regel}.test.trig`];
+    const tests = run(files);
+    check(`${regel}: ${test}`, tests.code === 0 && !tests.out.includes('% afwijking'), tests.err || tests.out.split('\n').filter((l) => l.includes('afwijking')).join('\n'));
+    const proof = run(['--prove-and-check', ...files]);
+    check(`${regel}: bewijs van ${test}`, proof.code === 0 && proof.out.trim().endsWith("verdict('checked')"), proof.err);
+  }
 }
 
 // 3: de voorbeelden van de playground.
@@ -59,6 +65,34 @@ for (const naam of ['aanvraag-an', 'aanvraag-bart']) {
   if (!existsSync(path.join(root, proofFile))) continue;
   const result = run(['--check-proof', proofFile, 'regels/parkeerkaart.ln', `beslissingen/${naam}.ln`, `beslissingen/${naam}.trig`]);
   check(`bewijs ${proofFile}`, result.code === 0 && result.out.trim().endsWith("verdict('checked')"), result.err || result.out.slice(-300));
+}
+
+// 5: validatie van het dossier vóór de uitvoering.
+const beschrijving = readFileSync(path.join(root, 'voorbeeld.ttl'), 'utf8');
+const regelIri = { 'regels/parkeerkaart.ln': 'https://example.org/regel-parkeerkaart', 'regels/europese-handicapkaart.ln': 'https://example.org/regel-europese-handicapkaart' };
+const validaties = [
+  // Het testdossier, voor Min (een percentage van -1): de graaf van Min is niet conform;
+  // drie grafen zeggen zelf iets wat enkel in de standaardgraaf thuishoort.
+  { regel: 'regels/parkeerkaart.ln', dossier: 'regels/parkeerkaart.test.trig', persoon: 'Min',
+    geweerd: ['_:bevestiging-zelfverklaard-1', '_:magda-fod-handicap-16', '_:magda-fod-handicap-17', '_:zelfverklaard-1'] },
+  ...voorbeelden.map((v) => ({
+    regel: v.regel, dossier: v.dossier,
+    persoon: readFileSync(path.join(root, v.aanvraag), 'utf8').match(/ingediend door ex:(\w+)/)[1],
+    geweerd: v.id === 'zoe' ? ['_:zelfverklaard-1'] : [],
+  })),
+];
+for (const v of validaties) {
+  const { resultaten } = valideer({ regel: regelIri[v.regel], beschrijving, dossier: readFileSync(path.join(root, v.dossier), 'utf8'), persoon: `https://example.org/${v.persoon}` });
+  const geweerd = resultaten.filter((r) => r.oordeel === 'ongeldig' || r.oordeel === 'niet conform').map((r) => r.label).sort();
+  check(`validatie ${v.dossier} voor ${v.persoon}`, JSON.stringify(geweerd) === JSON.stringify(v.geweerd), `verwacht ${JSON.stringify(v.geweerd)}, gekregen ${JSON.stringify(geweerd)}`);
+}
+
+// 6: elke regels:digest in voorbeeld.ttl is de SHA-256 van het bestand ernaast.
+const digests = [...beschrijving.matchAll(/regels:bestand <([^>]+)> ;\s*regels:digest "([^"]+)"/g)];
+check('digests in voorbeeld.ttl gevonden', digests.length > 0);
+for (const [, bestand, digest] of digests) {
+  const echt = `sha256-${createHash('sha256').update(readFileSync(path.join(root, bestand))).digest('base64')}`;
+  check(`digest ${bestand}`, echt === digest, `verwacht ${echt}, in voorbeeld.ttl ${digest}`);
 }
 
 if (failures) {

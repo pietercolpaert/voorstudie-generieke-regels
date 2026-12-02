@@ -1,24 +1,28 @@
 % vraag parkeerkaart bij scenario aanvraag-an
 ex:aanvraag-An van ex:An komt in aanmerking voor de parkeerkaart
-    omdat ex:aanvraag-An van ex:An onder Parkeerkaart-1999 toont invaliditeit-minstens aan via attestgegevens
-        omdat ex:aanvraag-An van ex:An onder Parkeerkaart-1999 moet invaliditeit-minstens aantonen met toetsparameters [80]
-            omdat ex:aanvraag-An is ingediend door ex:An voor Parkeerkaart-1999
-            en ex:aanvraag-An heeft als peildatum 2026-12-01
-            en Parkeerkaart-1999 is van kracht op 2026-12-01
-                omdat Parkeerkaart-1999 geldt vanaf 2000-01-01
-                en 2026-12-01 valt na 2000-01-01
-                en het is niet zo dat Parkeerkaart-1999 geldt tot en met een einde en 2026-12-01 valt na het einde
-            en Parkeerkaart-1999 vereist invaliditeit-minstens met toetsparameters [80]
-            en invaliditeit-minstens is onder Parkeerkaart-1999 van kracht op 2026-12-01
-                omdat invaliditeit-minstens geldt onder Parkeerkaart-1999 vanaf 2000-01-01
-                en 2026-12-01 valt na 2000-01-01
-                en het is niet zo dat invaliditeit-minstens geldt onder Parkeerkaart-1999 tot en met een einde en 2026-12-01 valt na het einde
-        en ex:An heeft een blijvende invaliditeit van 85 procent in bnode('aanvraag-an.trig', 'magda-fod-handicap-1')
-        en bnode('aanvraag-an.trig', 'magda-fod-handicap-1') is toegelaten onder attest-handicap
-            omdat bnode('aanvraag-an.trig', 'magda-fod-handicap-1') heeft volgens het dossier de soort ex:vb-magda-fod-handicap
-                omdat bnode('aanvraag-an.trig', 'magda-fod-handicap-1') is van de soort ex:vb-magda-fod-handicap
-                en het is niet zo dat bnode('aanvraag-an.trig', 'magda-fod-handicap-1') is van de soort ex:vb-magda-fod-handicap in een graaf
-        en 85 >= 80.
+    omdat ex:aanvraag-An van ex:An onder Parkeerkaart-1999 wordt toegekend
+        omdat Parkeerkaart-1999 combineert haar voorwaarden als minstens-een
+        en ex:aanvraag-An van ex:An onder Parkeerkaart-1999 geeft voor invaliditeit-minstens de status aangetoond
+            omdat ex:aanvraag-An van ex:An onder Parkeerkaart-1999 toont invaliditeit-minstens aan via attestgegevens
+                omdat ex:aanvraag-An van ex:An onder Parkeerkaart-1999 moet invaliditeit-minstens aantonen met toetsparameters [80]
+                    omdat ex:aanvraag-An is ingediend door ex:An voor Parkeerkaart-1999
+                    en ex:aanvraag-An heeft als peildatum 2026-12-01
+                    en Parkeerkaart-1999 is van kracht op 2026-12-01
+                        omdat Parkeerkaart-1999 geldt vanaf 2000-01-01
+                        en 2026-12-01 valt na 2000-01-01
+                        en het is niet zo dat Parkeerkaart-1999 geldt tot en met een einde en 2026-12-01 valt na het einde
+                    en Parkeerkaart-1999 vereist invaliditeit-minstens met toetsparameters [80]
+                    en invaliditeit-minstens is onder Parkeerkaart-1999 van kracht op 2026-12-01
+                        omdat invaliditeit-minstens geldt onder Parkeerkaart-1999 vanaf 2000-01-01
+                        en 2026-12-01 valt na 2000-01-01
+                        en het is niet zo dat invaliditeit-minstens geldt onder Parkeerkaart-1999 tot en met een einde en 2026-12-01 valt na het einde
+                en ex:An heeft een blijvende invaliditeit van 85 procent in bnode('aanvraag-an.trig', 'magda-fod-handicap-1')
+                en bnode('aanvraag-an.trig', 'magda-fod-handicap-1') is toegelaten onder attest-handicap
+                    omdat bnode('aanvraag-an.trig', 'magda-fod-handicap-1') heeft volgens het dossier de soort ex:vb-magda-fod-handicap
+                        omdat bnode('aanvraag-an.trig', 'magda-fod-handicap-1') is van de soort ex:vb-magda-fod-handicap
+                        en het is niet zo dat bnode('aanvraag-an.trig', 'magda-fod-handicap-1') is van de soort ex:vb-magda-fod-handicap in een graaf
+                en 85 >= 80
+            en het is niet zo dat ex:aanvraag-An van ex:An onder Parkeerkaart-1999 weerlegt invaliditeit-minstens via een bewijsstuk.
 
 % vraag onderbouwing bij scenario aanvraag-an
 ex:aanvraag-An van ex:An onder Parkeerkaart-1999 toont invaliditeit-minstens aan via attestgegevens
@@ -43,3 +47,180 @@ ex:aanvraag-An van ex:An onder Parkeerkaart-1999 toont invaliditeit-minstens aan
 
 % vraag ontbrekend bij scenario aanvraag-an
 % geen antwoorden
+
+% vraag uitkomst bij scenario aanvraag-an
+ex:aanvraag-An van ex:An onder Parkeerkaart-1999 heeft als uitkomst toegekend
+    omdat ex:aanvraag-An van ex:An onder Parkeerkaart-1999 wordt toegekend
+        omdat Parkeerkaart-1999 combineert haar voorwaarden als minstens-een
+        en ex:aanvraag-An van ex:An onder Parkeerkaart-1999 geeft voor invaliditeit-minstens de status aangetoond
+            omdat ex:aanvraag-An van ex:An onder Parkeerkaart-1999 toont invaliditeit-minstens aan via attestgegevens
+                omdat ex:aanvraag-An van ex:An onder Parkeerkaart-1999 moet invaliditeit-minstens aantonen met toetsparameters [80]
+                    omdat ex:aanvraag-An is ingediend door ex:An voor Parkeerkaart-1999
+                    en ex:aanvraag-An heeft als peildatum 2026-12-01
+                    en Parkeerkaart-1999 is van kracht op 2026-12-01
+                        omdat Parkeerkaart-1999 geldt vanaf 2000-01-01
+                        en 2026-12-01 valt na 2000-01-01
+                        en het is niet zo dat Parkeerkaart-1999 geldt tot en met een einde en 2026-12-01 valt na het einde
+                    en Parkeerkaart-1999 vereist invaliditeit-minstens met toetsparameters [80]
+                    en invaliditeit-minstens is onder Parkeerkaart-1999 van kracht op 2026-12-01
+                        omdat invaliditeit-minstens geldt onder Parkeerkaart-1999 vanaf 2000-01-01
+                        en 2026-12-01 valt na 2000-01-01
+                        en het is niet zo dat invaliditeit-minstens geldt onder Parkeerkaart-1999 tot en met een einde en 2026-12-01 valt na het einde
+                en ex:An heeft een blijvende invaliditeit van 85 procent in bnode('aanvraag-an.trig', 'magda-fod-handicap-1')
+                en bnode('aanvraag-an.trig', 'magda-fod-handicap-1') is toegelaten onder attest-handicap
+                    omdat bnode('aanvraag-an.trig', 'magda-fod-handicap-1') heeft volgens het dossier de soort ex:vb-magda-fod-handicap
+                        omdat bnode('aanvraag-an.trig', 'magda-fod-handicap-1') is van de soort ex:vb-magda-fod-handicap
+                        en het is niet zo dat bnode('aanvraag-an.trig', 'magda-fod-handicap-1') is van de soort ex:vb-magda-fod-handicap in een graaf
+                en 85 >= 80
+            en het is niet zo dat ex:aanvraag-An van ex:An onder Parkeerkaart-1999 weerlegt invaliditeit-minstens via een bewijsstuk.
+
+% vraag status bij scenario aanvraag-an
+ex:aanvraag-An van ex:An onder Parkeerkaart-1999 geeft voor invaliditeit-minstens de status aangetoond
+    omdat ex:aanvraag-An van ex:An onder Parkeerkaart-1999 toont invaliditeit-minstens aan via attestgegevens
+        omdat ex:aanvraag-An van ex:An onder Parkeerkaart-1999 moet invaliditeit-minstens aantonen met toetsparameters [80]
+            omdat ex:aanvraag-An is ingediend door ex:An voor Parkeerkaart-1999
+            en ex:aanvraag-An heeft als peildatum 2026-12-01
+            en Parkeerkaart-1999 is van kracht op 2026-12-01
+                omdat Parkeerkaart-1999 geldt vanaf 2000-01-01
+                en 2026-12-01 valt na 2000-01-01
+                en het is niet zo dat Parkeerkaart-1999 geldt tot en met een einde en 2026-12-01 valt na het einde
+            en Parkeerkaart-1999 vereist invaliditeit-minstens met toetsparameters [80]
+            en invaliditeit-minstens is onder Parkeerkaart-1999 van kracht op 2026-12-01
+                omdat invaliditeit-minstens geldt onder Parkeerkaart-1999 vanaf 2000-01-01
+                en 2026-12-01 valt na 2000-01-01
+                en het is niet zo dat invaliditeit-minstens geldt onder Parkeerkaart-1999 tot en met een einde en 2026-12-01 valt na het einde
+        en ex:An heeft een blijvende invaliditeit van 85 procent in bnode('aanvraag-an.trig', 'magda-fod-handicap-1')
+        en bnode('aanvraag-an.trig', 'magda-fod-handicap-1') is toegelaten onder attest-handicap
+            omdat bnode('aanvraag-an.trig', 'magda-fod-handicap-1') heeft volgens het dossier de soort ex:vb-magda-fod-handicap
+                omdat bnode('aanvraag-an.trig', 'magda-fod-handicap-1') is van de soort ex:vb-magda-fod-handicap
+                en het is niet zo dat bnode('aanvraag-an.trig', 'magda-fod-handicap-1') is van de soort ex:vb-magda-fod-handicap in een graaf
+        en 85 >= 80
+    en het is niet zo dat ex:aanvraag-An van ex:An onder Parkeerkaart-1999 weerlegt invaliditeit-minstens via een bewijsstuk.
+
+ex:aanvraag-An van ex:An onder Parkeerkaart-1999 geeft voor onderste-ledematen-minstens de status open
+    omdat ex:aanvraag-An van ex:An onder Parkeerkaart-1999 moet onderste-ledematen-minstens aantonen met toetsparameters [50]
+        omdat ex:aanvraag-An is ingediend door ex:An voor Parkeerkaart-1999
+        en ex:aanvraag-An heeft als peildatum 2026-12-01
+        en Parkeerkaart-1999 is van kracht op 2026-12-01
+            omdat Parkeerkaart-1999 geldt vanaf 2000-01-01
+            en 2026-12-01 valt na 2000-01-01
+            en het is niet zo dat Parkeerkaart-1999 geldt tot en met een einde en 2026-12-01 valt na het einde
+        en Parkeerkaart-1999 vereist onderste-ledematen-minstens met toetsparameters [50]
+        en onderste-ledematen-minstens is onder Parkeerkaart-1999 van kracht op 2026-12-01
+            omdat onderste-ledematen-minstens geldt onder Parkeerkaart-1999 vanaf 2000-01-01
+            en 2026-12-01 valt na 2000-01-01
+            en het is niet zo dat onderste-ledematen-minstens geldt onder Parkeerkaart-1999 tot en met een einde en 2026-12-01 valt na het einde
+    en het is niet zo dat ex:aanvraag-An van ex:An onder Parkeerkaart-1999 toont onderste-ledematen-minstens aan via een onderbouwing
+    en het is niet zo dat ex:aanvraag-An van ex:An onder Parkeerkaart-1999 weerlegt onderste-ledematen-minstens via een bewijsstuk.
+
+ex:aanvraag-An van ex:An onder Parkeerkaart-1999 geeft voor verlamming-bovenste-ledematen de status open
+    omdat ex:aanvraag-An van ex:An onder Parkeerkaart-1999 moet verlamming-bovenste-ledematen aantonen met toetsparameters []
+        omdat ex:aanvraag-An is ingediend door ex:An voor Parkeerkaart-1999
+        en ex:aanvraag-An heeft als peildatum 2026-12-01
+        en Parkeerkaart-1999 is van kracht op 2026-12-01
+            omdat Parkeerkaart-1999 geldt vanaf 2000-01-01
+            en 2026-12-01 valt na 2000-01-01
+            en het is niet zo dat Parkeerkaart-1999 geldt tot en met een einde en 2026-12-01 valt na het einde
+        en Parkeerkaart-1999 vereist verlamming-bovenste-ledematen met toetsparameters []
+        en verlamming-bovenste-ledematen is onder Parkeerkaart-1999 van kracht op 2026-12-01
+            omdat verlamming-bovenste-ledematen geldt onder Parkeerkaart-1999 vanaf 2000-01-01
+            en 2026-12-01 valt na 2000-01-01
+            en het is niet zo dat verlamming-bovenste-ledematen geldt onder Parkeerkaart-1999 tot en met een einde en 2026-12-01 valt na het einde
+    en het is niet zo dat ex:aanvraag-An van ex:An onder Parkeerkaart-1999 toont verlamming-bovenste-ledematen aan via een onderbouwing
+    en het is niet zo dat ex:aanvraag-An van ex:An onder Parkeerkaart-1999 weerlegt verlamming-bovenste-ledematen via een bewijsstuk.
+
+ex:aanvraag-An van ex:An onder Parkeerkaart-1999 geeft voor zelfredzaamheid-minstens de status open
+    omdat ex:aanvraag-An van ex:An onder Parkeerkaart-1999 moet zelfredzaamheid-minstens aantonen met toetsparameters [12]
+        omdat ex:aanvraag-An is ingediend door ex:An voor Parkeerkaart-1999
+        en ex:aanvraag-An heeft als peildatum 2026-12-01
+        en Parkeerkaart-1999 is van kracht op 2026-12-01
+            omdat Parkeerkaart-1999 geldt vanaf 2000-01-01
+            en 2026-12-01 valt na 2000-01-01
+            en het is niet zo dat Parkeerkaart-1999 geldt tot en met een einde en 2026-12-01 valt na het einde
+        en Parkeerkaart-1999 vereist zelfredzaamheid-minstens met toetsparameters [12]
+        en zelfredzaamheid-minstens is onder Parkeerkaart-1999 van kracht op 2026-12-01
+            omdat zelfredzaamheid-minstens geldt onder Parkeerkaart-1999 vanaf 2000-01-01
+            en 2026-12-01 valt na 2000-01-01
+            en het is niet zo dat zelfredzaamheid-minstens geldt onder Parkeerkaart-1999 tot en met een einde en 2026-12-01 valt na het einde
+    en het is niet zo dat ex:aanvraag-An van ex:An onder Parkeerkaart-1999 toont zelfredzaamheid-minstens aan via een onderbouwing
+    en het is niet zo dat ex:aanvraag-An van ex:An onder Parkeerkaart-1999 weerlegt zelfredzaamheid-minstens via een bewijsstuk.
+
+ex:aanvraag-An van ex:An onder Parkeerkaart-1999 geeft voor verplaatsing-minstens de status open
+    omdat ex:aanvraag-An van ex:An onder Parkeerkaart-1999 moet verplaatsing-minstens aantonen met toetsparameters [2]
+        omdat ex:aanvraag-An is ingediend door ex:An voor Parkeerkaart-1999
+        en ex:aanvraag-An heeft als peildatum 2026-12-01
+        en Parkeerkaart-1999 is van kracht op 2026-12-01
+            omdat Parkeerkaart-1999 geldt vanaf 2000-01-01
+            en 2026-12-01 valt na 2000-01-01
+            en het is niet zo dat Parkeerkaart-1999 geldt tot en met een einde en 2026-12-01 valt na het einde
+        en Parkeerkaart-1999 vereist verplaatsing-minstens met toetsparameters [2]
+        en verplaatsing-minstens is onder Parkeerkaart-1999 van kracht op 2026-12-01
+            omdat verplaatsing-minstens geldt onder Parkeerkaart-1999 vanaf 2003-03-01
+            en 2026-12-01 valt na 2003-03-01
+            en het is niet zo dat verplaatsing-minstens geldt onder Parkeerkaart-1999 tot en met een einde en 2026-12-01 valt na het einde
+    en het is niet zo dat ex:aanvraag-An van ex:An onder Parkeerkaart-1999 toont verplaatsing-minstens aan via een onderbouwing
+    en het is niet zo dat ex:aanvraag-An van ex:An onder Parkeerkaart-1999 weerlegt verplaatsing-minstens via een bewijsstuk.
+
+ex:aanvraag-An van ex:An onder Parkeerkaart-1999 geeft voor oorlogsinvaliditeit-minstens de status open
+    omdat ex:aanvraag-An van ex:An onder Parkeerkaart-1999 moet oorlogsinvaliditeit-minstens aantonen met toetsparameters [50]
+        omdat ex:aanvraag-An is ingediend door ex:An voor Parkeerkaart-1999
+        en ex:aanvraag-An heeft als peildatum 2026-12-01
+        en Parkeerkaart-1999 is van kracht op 2026-12-01
+            omdat Parkeerkaart-1999 geldt vanaf 2000-01-01
+            en 2026-12-01 valt na 2000-01-01
+            en het is niet zo dat Parkeerkaart-1999 geldt tot en met een einde en 2026-12-01 valt na het einde
+        en Parkeerkaart-1999 vereist oorlogsinvaliditeit-minstens met toetsparameters [50]
+        en oorlogsinvaliditeit-minstens is onder Parkeerkaart-1999 van kracht op 2026-12-01
+            omdat oorlogsinvaliditeit-minstens geldt onder Parkeerkaart-1999 vanaf 2000-01-01
+            en 2026-12-01 valt na 2000-01-01
+            en het is niet zo dat oorlogsinvaliditeit-minstens geldt onder Parkeerkaart-1999 tot en met een einde en 2026-12-01 valt na het einde
+    en het is niet zo dat ex:aanvraag-An van ex:An onder Parkeerkaart-1999 toont oorlogsinvaliditeit-minstens aan via een onderbouwing
+    en het is niet zo dat ex:aanvraag-An van ex:An onder Parkeerkaart-1999 weerlegt oorlogsinvaliditeit-minstens via een bewijsstuk.
+
+ex:aanvraag-An van ex:An onder Parkeerkaart-1999 geeft voor kind-mobiliteit-minstens de status open
+    omdat ex:aanvraag-An van ex:An onder Parkeerkaart-1999 moet kind-mobiliteit-minstens aantonen met toetsparameters [2]
+        omdat ex:aanvraag-An is ingediend door ex:An voor Parkeerkaart-1999
+        en ex:aanvraag-An heeft als peildatum 2026-12-01
+        en Parkeerkaart-1999 is van kracht op 2026-12-01
+            omdat Parkeerkaart-1999 geldt vanaf 2000-01-01
+            en 2026-12-01 valt na 2000-01-01
+            en het is niet zo dat Parkeerkaart-1999 geldt tot en met een einde en 2026-12-01 valt na het einde
+        en Parkeerkaart-1999 vereist kind-mobiliteit-minstens met toetsparameters [2]
+        en kind-mobiliteit-minstens is onder Parkeerkaart-1999 van kracht op 2026-12-01
+            omdat kind-mobiliteit-minstens geldt onder Parkeerkaart-1999 vanaf 2005-10-13
+            en 2026-12-01 valt na 2005-10-13
+            en het is niet zo dat kind-mobiliteit-minstens geldt onder Parkeerkaart-1999 tot en met een einde en 2026-12-01 valt na het einde
+    en het is niet zo dat ex:aanvraag-An van ex:An onder Parkeerkaart-1999 toont kind-mobiliteit-minstens aan via een onderbouwing
+    en het is niet zo dat ex:aanvraag-An van ex:An onder Parkeerkaart-1999 weerlegt kind-mobiliteit-minstens via een bewijsstuk.
+
+ex:aanvraag-An van ex:An onder Parkeerkaart-1999 geeft voor kind-verplaatsing-minstens de status open
+    omdat ex:aanvraag-An van ex:An onder Parkeerkaart-1999 moet kind-verplaatsing-minstens aantonen met toetsparameters [2]
+        omdat ex:aanvraag-An is ingediend door ex:An voor Parkeerkaart-1999
+        en ex:aanvraag-An heeft als peildatum 2026-12-01
+        en Parkeerkaart-1999 is van kracht op 2026-12-01
+            omdat Parkeerkaart-1999 geldt vanaf 2000-01-01
+            en 2026-12-01 valt na 2000-01-01
+            en het is niet zo dat Parkeerkaart-1999 geldt tot en met een einde en 2026-12-01 valt na het einde
+        en Parkeerkaart-1999 vereist kind-verplaatsing-minstens met toetsparameters [2]
+        en kind-verplaatsing-minstens is onder Parkeerkaart-1999 van kracht op 2026-12-01
+            omdat kind-verplaatsing-minstens geldt onder Parkeerkaart-1999 vanaf 2005-10-13
+            en 2026-12-01 valt na 2005-10-13
+            en het is niet zo dat kind-verplaatsing-minstens geldt onder Parkeerkaart-1999 tot en met een einde en 2026-12-01 valt na het einde
+    en het is niet zo dat ex:aanvraag-An van ex:An onder Parkeerkaart-1999 toont kind-verplaatsing-minstens aan via een onderbouwing
+    en het is niet zo dat ex:aanvraag-An van ex:An onder Parkeerkaart-1999 weerlegt kind-verplaatsing-minstens via een bewijsstuk.
+
+ex:aanvraag-An van ex:An onder Parkeerkaart-1999 geeft voor belrai-na-pensioenleeftijd de status open
+    omdat ex:aanvraag-An van ex:An onder Parkeerkaart-1999 moet belrai-na-pensioenleeftijd aantonen met toetsparameters [3, 5]
+        omdat ex:aanvraag-An is ingediend door ex:An voor Parkeerkaart-1999
+        en ex:aanvraag-An heeft als peildatum 2026-12-01
+        en Parkeerkaart-1999 is van kracht op 2026-12-01
+            omdat Parkeerkaart-1999 geldt vanaf 2000-01-01
+            en 2026-12-01 valt na 2000-01-01
+            en het is niet zo dat Parkeerkaart-1999 geldt tot en met een einde en 2026-12-01 valt na het einde
+        en Parkeerkaart-1999 vereist belrai-na-pensioenleeftijd met toetsparameters [3, 5]
+        en belrai-na-pensioenleeftijd is onder Parkeerkaart-1999 van kracht op 2026-12-01
+            omdat belrai-na-pensioenleeftijd geldt onder Parkeerkaart-1999 vanaf 2026-10-15
+            en 2026-12-01 valt na 2026-10-15
+            en het is niet zo dat belrai-na-pensioenleeftijd geldt onder Parkeerkaart-1999 tot en met een einde en 2026-12-01 valt na het einde
+    en het is niet zo dat ex:aanvraag-An van ex:An onder Parkeerkaart-1999 toont belrai-na-pensioenleeftijd aan via een onderbouwing
+    en het is niet zo dat ex:aanvraag-An van ex:An onder Parkeerkaart-1999 weerlegt belrai-na-pensioenleeftijd via een bewijsstuk.

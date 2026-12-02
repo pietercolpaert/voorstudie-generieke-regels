@@ -21,7 +21,7 @@ Regels worden samengesteld via `regels:levertBeslissingVan`: een erkenning is de
 
 **Twee routes per deelconditie** (patroon uit eyemind's [deelvoorwaarden-bewijs-ln](https://eyereasoner.github.io/eyemind/examples/deck/deelvoorwaarden-bewijs-ln)):
 
-1. *Berekend* uit gegevens in een RDF-dossier (TriG). Elk bewijsstuk is een **named graph**, bij voorkeur een **blank node**, zodat de triples enkel binnen die uitwisseling gelden. Het label draagt geen betekenis: de standaardgraaf geeft per bewijsstuk zijn `regels:soort` (een vertrouwensbasis) en zijn herkomst (`regels:afkomstigVan`, `regels:verkregenVia`, `regels:verkregenOp`), en eventueel een `regels:integriteitsbewijs` volgens W3C VC Data Integrity. Een gegeven telt enkel als zijn bewijsstuk onder het kader van de deelconditie toegelaten is; een eigen verklaring of een bewijsstuk zonder soort toont niets aan. Ja/nee-gegevens zijn klassen (`ex:An a ex:PersoonOpWettelijkePensioenleeftijd`), omdat eyemind `xsd:boolean` niet omzet.
+1. *Berekend* uit gegevens in een RDF-dossier (TriG). Elk bewijsstuk is een **named graph**, bij voorkeur een **blank node**, zodat de triples enkel binnen die uitwisseling gelden. Het label draagt geen betekenis: de standaardgraaf geeft per bewijsstuk zijn `regels:soort` (een vertrouwensbasis) en zijn herkomst (`regels:afkomstigVan`, `regels:verkregenVia`, `regels:verkregenOp`), en eventueel een `regels:integriteitsbewijs` volgens W3C VC Data Integrity. Een gegeven telt enkel als zijn bewijsstuk onder het kader van de deelconditie toegelaten is; een eigen verklaring of een bewijsstuk zonder soort toont niets aan. Ja/nee-gegevens zijn `xsd:boolean` (`ex:An ex:opWettelijkePensioenleeftijd true`); in Logisch Nederlands komt `true` overeen met `ja` en `false` met `nee`.
 2. *Bevestigd*: de burger dient een bewijsreferentie in, een toegelaten controleur verifieert die cryptografisch buiten de regel en levert een **bevestiging als named graph** die zichzelf beschrijft (`regels:bevestigt`, `regels:betrokkene`, `regels:aanvraag`, `regels:levert`, `regels:toetsparameters`). Ze telt alleen voor dezelfde persoon, aanvraag, deelconditie en toetsparameters. Hergebruik voor een andere aanvraag, een ander persoon of een andere drempel faalt.
 
 **Wat het dossier over een bewijsstuk zegt, telt enkel uit de standaardgraaf.** De soort van een bewijsstuk en de controleur van een bevestiging tellen alleen als ze in de standaardgraaf staan en in geen enkele named graph. Een bewijsstuk kan zichzelf dus geen soort of controleur toekennen (testgevallen Zoe en Xan).
@@ -47,7 +47,7 @@ Bij een weigering zegt de vraag `ontbrekend` welke deelcondities niet aangetoond
 | [assets/regels-overzicht.puml](assets/regels-overzicht.puml) | UML-klassediagram van het vocabularium (PlantUML) |
 | [playground/](playground/) | Playground die stap voor stap door de voorbeelden leidt; eyemind draait in de browser |
 | [voorbeelden/](voorbeelden/) | Voorbeelden van de playground ([voorbeelden.json](voorbeelden/voorbeelden.json)), met verwachte uitkomst |
-| [scripts/](scripts/) | `test-regels.js` (npm test) en `build-playground.js` (npm run build) |
+| [scripts/](scripts/) | `test-regels.js` (npm test), `valideer-dossier.js` (validatie vóór de uitvoering) en `build-playground.js` (npm run build) |
 | [.github/workflows/](.github/workflows/) | Bouwt diagram, specificatie en playground, en publiceert ze op GitHub Pages |
 
 ## Site: specificatie en playground
@@ -68,12 +68,18 @@ npm start                     # bouwt de playground en opent ze
 
 ## Uitvoeren
 
-Vereist [eyemind](https://github.com/eyereasoner/eyemind) 0.9.45 of later (`npm install --global eyemind`). Die versie lost drie problemen op die deze voorstudie aankaartte: leesbare uitleg bij negatie, een duidelijke melding bij een cyclus via negatie, en exacte decimale rekenkunde met `round` van nul weg (of `round(X, N, half_even)`).
+Vereist [eyemind](https://github.com/eyereasoner/eyemind) 0.9.46 of later (`npm install --global eyemind`). 0.9.45 loste drie problemen op die deze voorstudie aankaartte: leesbare uitleg bij negatie, een duidelijke melding bij een cyclus via negatie, en exacte decimale rekenkunde met `round` van nul weg (of `round(X, N, half_even)`). 0.9.46 zet `xsd:boolean` om naar `ja`/`nee`.
+
+Een beslissing gaat in drie stappen: het dossier valideren (SHACL, met de aangevraagde persoon als focusnode; ongeldige bewijsstukken worden geweerd), de regel uitvoeren, en een bewijs maken. De uitkomst is `toegekend`, `geweigerd` of `onvoldoende-bewijs`, volgens hoe de regel de deelvoorwaarden samen vereist (in de uitdrukking; de RDF beschrijft het in `dct:description`) en hun status (aangetoond, weerlegd, tegenstrijdig, open).
 
 ```sh
 # testgevallen
 eyemind regels/parkeerkaart.ln regels/parkeerkaart.test.ln regels/parkeerkaart.test.trig
+eyemind regels/parkeerkaart.ln regels/parkeerkaart.samenhang.test.ln regels/parkeerkaart.test.trig
 eyemind regels/europese-handicapkaart.ln regels/europese-handicapkaart.test.ln regels/europese-handicapkaart.test.trig
+
+# het dossier valideren (schrijft met --uit een dossier zonder geweerde bewijsstukken)
+node scripts/valideer-dossier.js https://example.org/regel-parkeerkaart beslissingen/aanvraag-bart.trig https://example.org/Bart
 
 # een beslissing nemen, uitleggen, bewijzen en controleren
 # (aanvraag-an: berekend uit een MAGDA-bewijsstuk; aanvraag-bart: bevestiging van een zero-knowledge-bewijs; beide in een .trig-dossier)
@@ -85,8 +91,9 @@ eyemind --check-proof beslissingen/aanvraag-bart.proof.js \
 
 ## Open punten
 
-- **RDF-lijsten** (`regels:toetsparameters ( 12 )`) komen in eyemind binnen als `rdf:first`/`rdf:rest`-cellen en worden in de LN-regel zelf naar een LN-lijst omgezet; ook `xsd:boolean` wordt niet omgezet (daarom ja/nee-gegevens als klasse).
+- **RDF-lijsten** (`regels:toetsparameters ( 12 )`) komen in eyemind binnen als `rdf:first`/`rdf:rest`-cellen en worden in de LN-regel zelf naar een LN-lijst omgezet. Sinds eyemind 0.9.46 worden `xsd:boolean`-waarden wel rechtstreeks omgezet naar `ja`/`nee`.
 - De bevestigingslogica (standaardgraaf, RDF-lijsten, bevestiging) staat in beide LN-regels; een gedeeld LN-bestand zou dat vermijden.
+- **LN kan de standaardgraaf niet rechtstreeks selecteren.** "Volgens het dossier" betekent daarom: geldt over alle grafen en staat in geen enkele named graph. Staat dezelfde triple ook in de named graph, dan telt het bewijsstuk niet; de validatie weert zo'n bewijsstuk vooraf.
 - **Een sjabloon met twee plaatsen leest uit alle grafen** en omzeilt zo de vertrouwenscontrole. Invoer met een vertrouwensbasis moet altijd via het sjabloon met graaf gelezen worden.
 - De parkeerkaart toont de bevestigingsroute; de Europese Handicapkaart heeft ze enkel voor `erkenning-fod`.
 - **Parkeerkaart** bevat alle negen categorieën van art. 1, 1° van het [MB van 7 mei 1999](https://www.ejustice.just.fgov.be/eli/besluit/1999/05/07/1999022429/justel), met hun inwerkingtreding uit de wijzigingsbesluiten van [2003](https://www.ejustice.just.fgov.be/eli/besluit/2003/03/03/2003022284/justel), [2005](https://www.ejustice.just.fgov.be/eli/besluit/2005/09/26/2005022829/justel) en [2026](https://www.ejustice.just.fgov.be/eli/besluit/2026/09/16/2026202579/justel). Nog niet gemodelleerd: de *formulering* van een categorie die wijzigt zonder dat de voorwaarde verandert (oorlogsinvaliden 1999 vs. 2003), en of i) de pensioenleeftijd zelf moet berekenen (nu een invoer).

@@ -15,6 +15,6 @@
     "esbuild": "0.28.2"
   },
   "dependencies": {
-    "eyemind": "^0.9.45"
+    "eyemind": "^0.9.46"
   }
 }

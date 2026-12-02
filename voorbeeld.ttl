@@ -56,6 +56,7 @@ ex:regel-parkeerkaart a regels:Regel ;
     ] ;
     regels:invoer ex:invoer-invaliditeit , ex:invoer-ondersteLedematen , ex:invoer-verlamming , ex:invoer-zelfredzaamheid , ex:invoer-verplaatsing , ex:invoer-oorlogsinvaliditeit , ex:invoer-kindMobiliteit , ex:invoer-kindVerplaatsing , ex:invoer-pensioenleeftijd , ex:invoer-belraiAdl , ex:invoer-belraiIadlVervoer ;
     regels:deelconditie ex:dc-invaliditeit , ex:dc-ondersteLedematen , ex:dc-verlamming , ex:dc-zelfredzaamheid , ex:dc-verplaatsing , ex:dc-oorlogsinvaliditeit , ex:dc-kindMobiliteit , ex:dc-kindVerplaatsing , ex:dc-belrai ;
+    dct:description "Toegekend als minstens één van de negen categorieën van art. 1, 1° aangetoond is zonder tegenspraak; geweigerd als toegelaten gegevens elke geldende categorie weerleggen; anders onvoldoende bewijs. De logica staat in de uitdrukking."@nl ;
     regels:uitvoer ex:uitvoer-parkeerkaart .
 
 # --- Invoer ---
@@ -66,7 +67,6 @@ ex:invoer-invaliditeit a regels:Invoer ;
     regels:vertrouwensbasis ex:vb-magda-fod-handicap .
 
 ex:InvaliditeitShape a sh:NodeShape ;
-    sh:targetClass person:Person ;
     sh:property [ sh:path ex:blijvendeInvaliditeit ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 100 ; sh:maxCount 1 ] .
 
 ex:invoer-ondersteLedematen a regels:Invoer ;
@@ -75,18 +75,15 @@ ex:invoer-ondersteLedematen a regels:Invoer ;
     regels:vertrouwensbasis ex:vb-magda-fod-handicap .
 
 ex:OndersteLedematenShape a sh:NodeShape ;
-    sh:targetClass person:Person ;
     sh:property [ sh:path ex:blijvendeInvaliditeitOndersteLedematen ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 100 ; sh:maxCount 1 ] .
 
 ex:invoer-verlamming a regels:Invoer ;
-    regels:naamInUitdrukking "*een persoon* behoort tot *een klasse* in *een bewijsstuk*" ;   # met klasse ex:PersoonVerlamdOfGeamputeerdBovensteLedematen
+    regels:naamInUitdrukking "*een persoon* is verlamd of geamputeerd aan de bovenste ledematen met antwoord *een antwoord* in *een bewijsstuk*" ;
     regels:shape ex:VerlammingShape ;
     regels:vertrouwensbasis ex:vb-magda-fod-handicap .
 
 ex:VerlammingShape a sh:NodeShape ;
-    sh:targetClass person:Person ;
-    sh:targetClass ex:PersoonVerlamdOfGeamputeerdBovensteLedematen ;
-    sh:class person:Person .
+    sh:property [ sh:path ex:verlamdOfGeamputeerdBovensteLedematen ; sh:datatype xsd:boolean ; sh:maxCount 1 ] .
 
 ex:invoer-zelfredzaamheid a regels:Invoer ;
     regels:naamInUitdrukking "*een persoon* heeft een vermindering van zelfredzaamheid van *een aantal* punten in *een bewijsstuk*" ;
@@ -94,7 +91,6 @@ ex:invoer-zelfredzaamheid a regels:Invoer ;
     regels:vertrouwensbasis ex:vb-magda-fod-handicap .
 
 ex:ZelfredzaamheidShape a sh:NodeShape ;
-    sh:targetClass person:Person ;
     sh:property [ sh:path ex:verminderingZelfredzaamheid ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 18 ; sh:maxCount 1 ] .
 
 ex:invoer-verplaatsing a regels:Invoer ;
@@ -103,7 +99,6 @@ ex:invoer-verplaatsing a regels:Invoer ;
     regels:vertrouwensbasis ex:vb-magda-fod-handicap .
 
 ex:VerplaatsingShape a sh:NodeShape ;
-    sh:targetClass person:Person ;
     sh:property [ sh:path ex:verminderingVerplaatsingsmogelijkheden ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 3 ; sh:maxCount 1 ] .
 
 ex:invoer-oorlogsinvaliditeit a regels:Invoer ;
@@ -112,7 +107,6 @@ ex:invoer-oorlogsinvaliditeit a regels:Invoer ;
     regels:vertrouwensbasis ex:vb-magda-oorlogsinvaliditeit .
 
 ex:OorlogsinvaliditeitShape a sh:NodeShape ;
-    sh:targetClass person:Person ;
     sh:property [ sh:path ex:oorlogsinvaliditeit ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 100 ; sh:maxCount 1 ] .
 
 ex:invoer-kindMobiliteit a regels:Invoer ;
@@ -121,7 +115,6 @@ ex:invoer-kindMobiliteit a regels:Invoer ;
     regels:vertrouwensbasis ex:vb-magda-groeipakket .
 
 ex:KindMobiliteitShape a sh:NodeShape ;
-    sh:targetClass person:Person ;
     sh:property [ sh:path ex:medicoSocialeSchaalMobiliteit ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] .
 
 ex:invoer-kindVerplaatsing a regels:Invoer ;
@@ -130,18 +123,15 @@ ex:invoer-kindVerplaatsing a regels:Invoer ;
     regels:vertrouwensbasis ex:vb-magda-groeipakket .
 
 ex:KindVerplaatsingShape a sh:NodeShape ;
-    sh:targetClass person:Person ;
     sh:property [ sh:path ex:zelfredzaamheidKindVerplaatsing ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 3 ; sh:maxCount 1 ] .
 
 ex:invoer-pensioenleeftijd a regels:Invoer ;
-    regels:naamInUitdrukking "*een persoon* behoort tot *een klasse* in *een bewijsstuk*" ;   # met klasse ex:PersoonOpWettelijkePensioenleeftijd
+    regels:naamInUitdrukking "*een persoon* heeft de wettelijke pensioenleeftijd bereikt met antwoord *een antwoord* in *een bewijsstuk*" ;
     regels:shape ex:PensioenleeftijdShape ;
     regels:vertrouwensbasis ex:vb-magda-pensioendienst .
 
 ex:PensioenleeftijdShape a sh:NodeShape ;
-    sh:targetClass person:Person ;
-    sh:targetClass ex:PersoonOpWettelijkePensioenleeftijd ;
-    sh:class person:Person .
+    sh:property [ sh:path ex:opWettelijkePensioenleeftijd ; sh:datatype xsd:boolean ; sh:maxCount 1 ] .
 
 ex:invoer-belraiAdl a regels:Invoer ;
     regels:naamInUitdrukking "*een persoon* heeft op de BelRAI Screener een ADL-score van *een score* in *een bewijsstuk*" ;
@@ -149,7 +139,6 @@ ex:invoer-belraiAdl a regels:Invoer ;
     regels:vertrouwensbasis ex:vb-magda-belrai .
 
 ex:BelraiAdlShape a sh:NodeShape ;
-    sh:targetClass person:Person ;
     sh:property [ sh:path ex:belraiAdlScore ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 6 ; sh:maxCount 1 ] .
 
 ex:invoer-belraiIadlVervoer a regels:Invoer ;
@@ -158,7 +147,6 @@ ex:invoer-belraiIadlVervoer a regels:Invoer ;
     regels:vertrouwensbasis ex:vb-magda-belrai .
 
 ex:BelraiIadlVervoerShape a sh:NodeShape ;
-    sh:targetClass person:Person ;
     sh:property [ sh:path ex:belraiIadlVervoerHulpcode ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 8 ; sh:maxCount 1 ] .
 
 # --- Deelcondities: stabiele naam, toetsparameters, juridische basis en geldigheid ---
@@ -252,14 +240,14 @@ ex:dc-belrai a regels:Deelconditie ;
 # --- Uitvoer ---
 
 ex:uitvoer-parkeerkaart a regels:Uitvoer ;
-    regels:naamInUitdrukking "parkeerkaart" ;   # de vraag in parkeerkaart.ln
+    regels:naamInUitdrukking "uitkomst" ;   # de vraag in parkeerkaart.ln
     regels:shape ex:ToekenningShape .
 
 ex:ToekenningShape a sh:NodeShape ;
     sh:targetClass regels:Beslissing ;
     sh:property [ sh:path regels:aanvraag ; sh:minCount 1 ; sh:maxCount 1 ] ;
     sh:property [ sh:path regels:peildatum ; sh:datatype xsd:date ; sh:minCount 1 ; sh:maxCount 1 ] ;
-    sh:property [ sh:path regels:uitkomst ; sh:in ( ex:InAanmerking ex:NietInAanmerking ) ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path regels:uitkomst ; sh:in ( regels:Toegekend regels:Geweigerd regels:OnvoldoendeBewijs ) ; sh:minCount 1 ; sh:maxCount 1 ] ;
     sh:property [ sh:path regels:bewijs ; sh:minCount 1 ] .
 
 #################################################################
@@ -280,38 +268,36 @@ ex:regel-europese-handicapkaart a regels:Regel ;
     ] ;
     regels:invoer ex:invoer-erkenning-fod , ex:invoer-inschrijving-vaph , ex:invoer-zorgtoeslag ;
     regels:deelconditie ex:dc-erkenning-fod , ex:dc-inschrijving-vaph , ex:dc-zorgtoeslag ;
+    dct:description "Toegekend als minstens één erkenning (FOD, VAPH of zorgtoeslag) aangetoond is zonder tegenspraak; geweigerd als toegelaten gegevens elke erkenning weerleggen; anders onvoldoende bewijs. De logica staat in de uitdrukking."@nl ;
     regels:uitvoer [
         a regels:Uitvoer ;
-        regels:naamInUitdrukking "handicapkaart" ;
+        regels:naamInUitdrukking "uitkomst" ;
         regels:shape ex:ToekenningShape
     ] .
 
 ex:invoer-erkenning-fod a regels:Invoer ;
-    regels:naamInUitdrukking "*een persoon* behoort tot *een klasse* in *een bewijsstuk*" ;
+    regels:naamInUitdrukking "*een persoon* is door de FOD erkend met een handicap met antwoord *een antwoord* in *een bewijsstuk*" ;
     regels:shape ex:ErkenningFodShape ;
     regels:vertrouwensbasis ex:vb-magda-fod-handicap .
 
 ex:ErkenningFodShape a sh:NodeShape ;
-    sh:targetClass ex:PersoonErkendMetHandicapDoorFod ;
-    sh:class person:Person .
+    sh:property [ sh:path ex:erkendMetHandicapDoorFod ; sh:datatype xsd:boolean ; sh:maxCount 1 ] .
 
 ex:invoer-inschrijving-vaph a regels:Invoer ;
-    regels:naamInUitdrukking "*een persoon* behoort tot *een klasse* in *een bewijsstuk*" ;
+    regels:naamInUitdrukking "*een persoon* is ingeschreven bij het VAPH met antwoord *een antwoord* in *een bewijsstuk*" ;
     regels:shape ex:InschrijvingVaphShape ;
     regels:vertrouwensbasis ex:vb-magda-vaph .
 
 ex:InschrijvingVaphShape a sh:NodeShape ;
-    sh:targetClass ex:PersoonIngeschrevenBijVaph ;
-    sh:class person:Person .
+    sh:property [ sh:path ex:ingeschrevenBijVaph ; sh:datatype xsd:boolean ; sh:maxCount 1 ] .
 
 ex:invoer-zorgtoeslag a regels:Invoer ;
-    regels:naamInUitdrukking "*een persoon* behoort tot *een klasse* in *een bewijsstuk*" ;
+    regels:naamInUitdrukking "*een persoon* heeft zorgtoeslag voor een specifieke ondersteuningsbehoefte met antwoord *een antwoord* in *een bewijsstuk*" ;
     regels:shape ex:ZorgtoeslagShape ;
     regels:vertrouwensbasis ex:vb-magda-groeipakket .
 
 ex:ZorgtoeslagShape a sh:NodeShape ;
-    sh:targetClass ex:KindMetZorgtoeslagSpecifiekeOndersteuningsbehoefte ;
-    sh:class person:Person .
+    sh:property [ sh:path ex:zorgtoeslagSpecifiekeOndersteuningsbehoefte ; sh:datatype xsd:boolean ; sh:maxCount 1 ] .
 
 ex:dc-erkenning-fod a regels:Deelconditie ;
     regels:naamInUitdrukking "erkenning-fod" ;
@@ -395,13 +381,34 @@ ex:beslissing-an a regels:Beslissing ;
     regels:volgensRegel ex:regel-parkeerkaart ;
     regels:aanvraag ex:aanvraag-An ;
     regels:betrokkene ex:An ;
-    regels:uitkomst ex:InAanmerking ;
+    regels:uitkomst regels:Toegekend ;
     regels:peildatum "2026-12-01"^^xsd:date ;
     regels:beslistOp "2026-12-01T10:00:00Z"^^xsd:dateTime ;
     regels:bewijs [
         a regels:Bewijs ;
         regels:bewijsformaat regels:EyemindBewijs ;
-        regels:bestand <beslissingen/aanvraag-an.proof.js>
+        regels:bestand <beslissingen/aanvraag-an.proof.js> ;
+        regels:digest "sha256-bv1PM2gpO+ilOw5Iw5/6/ifuvsWphrjZ2PA287uOxV4=" ;
+        regels:uitgevoerdMet "eyemind 0.9.46"
+    ] ;
+    # Om de beslissing exact te herhalen: de uitdrukking, de invoer en de validatie,
+    # elk met de SHA-256 van het bestand (npm test controleert deze digests).
+    regels:volgensUitdrukking [
+        a regels:Uitdrukking ;
+        regels:regeltaal regels:LogischNederlands ;
+        regels:bestand <regels/parkeerkaart.ln> ;
+        regels:digest "sha256-7hxgQYPg1fNCyT003ptyZaqDoIVOC0L6QoZm99RlA3U="
+    ] ;
+    regels:gebruikteInvoer [
+        regels:bestand <beslissingen/aanvraag-an.ln> ;
+        regels:digest "sha256-c1TqH8FTRMcD08oUcnK9kivyrekfDfwdz8Nk71K/Hbo="
+    ] , [
+        regels:bestand <beslissingen/aanvraag-an.trig> ;
+        regels:digest "sha256-sS14HFxK6X8a0GURJ24ZOyWMaemRG9kD5KBhZJILmc4="
+    ] ;
+    regels:validatierapport [
+        regels:bestand <beslissingen/aanvraag-an.validatie.txt> ;
+        regels:digest "sha256-OvFJCHOm+aM1C7gikVPepE1bvA9SvAC7T9lbe0J8Voc="
     ] ;
     # In de uitwisseling (beslissingen/aanvraag-an.trig) is dit bewijsstuk de named
     # graph _:magda-fod-handicap-1; als blank node bestaat het enkel binnen die uitwisseling.
@@ -427,13 +434,34 @@ ex:beslissing-bart a regels:Beslissing ;
     regels:volgensRegel ex:regel-parkeerkaart ;
     regels:aanvraag ex:aanvraag-Bart ;
     regels:betrokkene ex:Bart ;
-    regels:uitkomst ex:InAanmerking ;
+    regels:uitkomst regels:Toegekend ;
     regels:peildatum "2026-12-01"^^xsd:date ;
     regels:beslistOp "2026-12-01T10:05:00Z"^^xsd:dateTime ;
     regels:bewijs [
         a regels:Bewijs ;
         regels:bewijsformaat regels:EyemindBewijs ;
-        regels:bestand <beslissingen/aanvraag-bart.proof.js>
+        regels:bestand <beslissingen/aanvraag-bart.proof.js> ;
+        regels:digest "sha256-TSByRmIDTDInWsR8BKtcrBh6L7Dgfg0ES/VgssLVPNg=" ;
+        regels:uitgevoerdMet "eyemind 0.9.46"
+    ] ;
+    # Om de beslissing exact te herhalen: de uitdrukking, de invoer en de validatie,
+    # elk met de SHA-256 van het bestand (npm test controleert deze digests).
+    regels:volgensUitdrukking [
+        a regels:Uitdrukking ;
+        regels:regeltaal regels:LogischNederlands ;
+        regels:bestand <regels/parkeerkaart.ln> ;
+        regels:digest "sha256-7hxgQYPg1fNCyT003ptyZaqDoIVOC0L6QoZm99RlA3U="
+    ] ;
+    regels:gebruikteInvoer [
+        regels:bestand <beslissingen/aanvraag-bart.ln> ;
+        regels:digest "sha256-7D+0LbREl3v92+vlU7DDFiPxUExk0EIwSZkJ6VbeeEQ="
+    ] , [
+        regels:bestand <beslissingen/aanvraag-bart.trig> ;
+        regels:digest "sha256-r6LAIzf5JWfJHw1H1MQiOuASKm3eu7NcWZpirAtFUC0="
+    ] ;
+    regels:validatierapport [
+        regels:bestand <beslissingen/aanvraag-bart.validatie.txt> ;
+        regels:digest "sha256-1Wjdf0DxDbyT1d0A30ERL5oyxeOcjC+RK85hBzTrzdM="
     ] ;
     regels:steuntOp ex:zkp-Bart-zelfredzaamheid ,
         # In de uitwisseling (beslissingen/aanvraag-bart.trig) is deze bevestiging de

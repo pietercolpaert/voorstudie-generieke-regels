@@ -188,6 +188,7 @@ regels:uitvoer a rdf:Property ;
     rdfs:range regels:Uitvoer ;
     rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
 
+
 #################################################################
 # Eigenschappen van uitdrukking, invoer, deelconditie, uitvoer
 #################################################################
@@ -195,6 +196,18 @@ regels:uitvoer a rdf:Property ;
 regels:bestand a rdf:Property ;
     rdfs:label "bestand"@nl , "file"@en ;
     rdfs:comment "De IRI waar het bestand met de uitdrukking of het bewijs gepubliceerd is."@nl ;
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
+
+regels:digest a rdf:Property ;
+    rdfs:label "digest"@nl , "digest"@en ;
+    rdfs:comment "De cryptografische hash van de bytes van het bestand (regels:bestand), in de vorm van Subresource Integrity: het algoritme, een streepje en de base64-waarde, bv. \"sha256-…\". Zo verwijst een beslissing naar precies de versie van een bestand die gebruikt werd."@nl ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
+
+regels:versie a rdf:Property ;
+    rdfs:label "versie"@nl , "version"@en ;
+    rdfs:comment "Een leesbare versieaanduiding van een uitdrukking. De digest bepaalt de versie; dit label helpt mensen."@nl ;
+    rdfs:domain regels:Uitdrukking ;
     rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
 
 regels:regeltaal a rdf:Property ;
@@ -318,18 +331,19 @@ regels:aanvraag a rdf:Property ;
 
 regels:uitkomst a rdf:Property ;
     rdfs:label "uitkomst"@nl , "outcome"@en ;
-    rdfs:comment "De uitkomst van de beslissing, zoals beschreven door de uitvoer van de regel."@nl ;
+    rdfs:comment "De uitkomst van de beslissing: toegekend, geweigerd of onvoldoende bewijs (codelijst regels:Uitkomst)."@nl ;
     rdfs:domain regels:Beslissing ;
     rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
 
 regels:peildatum a rdf:Property ;
     rdfs:label "peildatum"@nl , "reference date"@en ;
-    rdfs:comment "De datum waarop de regel toegepast wordt. Ze bepaalt welke regel en welke deelcondities van kracht zijn (regels:geldigVanaf, regels:geldigTot), los van de datum waarop beslist wordt."@nl ;
+    rdfs:comment "De datum waartegen de voorwaarden getoetst worden. Ze bepaalt welke regel en welke deelcondities van kracht zijn (regels:geldigVanaf, regels:geldigTot). Meestal de datum van de aanvraag; ze staat los van het moment waarop beslist wordt (regels:beslistOp)."@nl ;
     rdfs:range xsd:date ;
     rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
 
 regels:beslistOp a rdf:Property ;
     rdfs:label "beslist op"@nl , "decided at"@en ;
+    rdfs:comment "Het moment waarop de beslissende dienst de beslissing nam. Het verandert niets aan wat van kracht is: dat bepaalt de peildatum."@nl ;
     rdfs:domain regels:Beslissing ;
     rdfs:range xsd:dateTime ;
     rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
@@ -345,6 +359,31 @@ regels:bewijsformaat a rdf:Property ;
     rdfs:comment "Het formaat van het bewijs en dus de controleur waarmee het nagegaan kan worden (bv. eyemind-bewijs)."@nl ;
     rdfs:domain regels:Bewijs ;
     rdfs:range skos:Concept ;
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
+
+regels:volgensUitdrukking a rdf:Property ;
+    rdfs:label "volgens uitdrukking"@nl , "according to expression"@en ;
+    rdfs:comment "De uitdrukking die toegepast werd, met regels:bestand en regels:digest, zodat de beslissing later met precies dezelfde versie herhaald kan worden."@nl ;
+    rdfs:domain regels:Beslissing ;
+    rdfs:range regels:Uitdrukking ;
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
+
+regels:gebruikteInvoer a rdf:Property ;
+    rdfs:label "gebruikte invoer"@nl , "input used"@en ;
+    rdfs:comment "Een bestand dat aan de uitdrukking gegeven werd (de aanvraag, het gevalideerde dossier), met regels:bestand en regels:digest."@nl ;
+    rdfs:domain regels:Beslissing ;
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
+
+regels:validatierapport a rdf:Property ;
+    rdfs:label "validatierapport"@nl , "validation report"@en ;
+    rdfs:comment "Het verslag van de validatie van het dossier vóór de uitvoering: welke bewijsstukken conform waren en welke geweerd werden, met regels:bestand en regels:digest."@nl ;
+    rdfs:domain regels:Beslissing ;
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
+
+regels:uitgevoerdMet a rdf:Property ;
+    rdfs:label "uitgevoerd met"@nl , "executed with"@en ;
+    rdfs:comment "De engine en haar versie waarmee het bewijs gemaakt werd, bv. \"eyemind 0.9.46\". Een controle van het bewijs gebruikt dezelfde versie."@nl ;
+    rdfs:domain regels:Bewijs ;
     rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
 
 regels:steuntOp a rdf:Property ;
@@ -453,3 +492,22 @@ regels:EyemindBewijs a skos:Concept ;
     skos:prefLabel "eyemind-bewijs"@nl ;
     skos:definition "Een bewijsdocument van eyemind (--proof), te controleren met eyemind --check-proof tegen de uitdrukking van de regel."@nl ;
     rdfs:seeAlso <https://eyereasoner.github.io/eyemind/LS-SPEC> .
+
+
+regels:Uitkomst a skos:ConceptScheme ;
+    skos:prefLabel "Uitkomsten"@nl .
+
+regels:Toegekend a skos:Concept ;
+    skos:inScheme regels:Uitkomst ;
+    skos:prefLabel "toegekend"@nl ;
+    skos:definition "De deelcondities zijn aangetoond zoals de uitdrukking van de regel ze samen vereist."@nl .
+
+regels:Geweigerd a skos:Concept ;
+    skos:inScheme regels:Uitkomst ;
+    skos:prefLabel "geweigerd"@nl ;
+    skos:definition "Toegelaten gegevens tonen aan dat de regel niet gehaald wordt, wat er ook nog zou bijkomen."@nl .
+
+regels:OnvoldoendeBewijs a skos:Concept ;
+    skos:inScheme regels:Uitkomst ;
+    skos:prefLabel "onvoldoende bewijs"@nl ;
+    skos:definition "Noch toegekend, noch geweigerd: er ontbreken gegevens, of toegelaten bronnen spreken elkaar tegen. De dienst kan bijkomend bewijs vragen of het dossier manueel behandelen."@nl .
