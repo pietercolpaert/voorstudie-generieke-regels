@@ -1,13 +1,24 @@
 # Testdossier voor europese-handicapkaart.ln: één named graph per bewijsstuk.
-# Graafnamen zijn blank nodes met een leesbaar label: _:<soort bewijsstuk>-<volgnummer>.
+# Graafnamen zijn blank nodes; het label draagt geen betekenis. Soort en herkomst
+# staan als triples in de standaardgraaf.
 
 @prefix ex:     <https://example.org/> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix cbb:    <https://data.cbb.omgeving.vlaanderen.be/id/exploitant/> .
 @prefix regels: <https://example.org/data.vlaanderen.be/ns/regels#> .
 
-_:magda-vaph-1        regels:soort ex:vb-magda-vaph .
-_:magda-groeipakket-1 regels:soort ex:vb-magda-groeipakket .
-_:magda-groeipakket-2 regels:soort ex:vb-magda-groeipakket .
-
+_:magda-vaph-1 regels:soort ex:vb-magda-vaph ;
+    regels:afkomstigVan cbb:01859826000017 ;
+    regels:verkregenVia ex:magda-dienst-vaph ;
+    regels:verkregenOp "2026-12-01T09:00:00Z"^^xsd:dateTime .
+_:magda-groeipakket-1 regels:soort ex:vb-magda-groeipakket ;
+    regels:afkomstigVan cbb:01858365000060 ;
+    regels:verkregenVia ex:magda-dienst-groeipakket ;
+    regels:verkregenOp "2026-12-01T09:00:00Z"^^xsd:dateTime .
+_:magda-groeipakket-2 regels:soort ex:vb-magda-groeipakket ;
+    regels:afkomstigVan cbb:01858365000060 ;
+    regels:verkregenVia ex:magda-dienst-groeipakket ;
+    regels:verkregenOp "2026-12-01T09:00:00Z"^^xsd:dateTime .
 # Eva: VAPH-inschrijving uit een VAPH-antwoord.
 _:magda-vaph-1 { ex:Eva a ex:PersoonIngeschrevenBijVaph . }
 
@@ -19,9 +30,10 @@ _:magda-groeipakket-2 { ex:Gert a ex:PersoonIngeschrevenBijVaph . }
 
 # --- Bevestigingen van controleurs (named graphs die zichzelf beschrijven) ---
 
-_:bevestiging-attestcontroleur-1 regels:controleur ex:attestcontroleur .
-_:bevestiging-attestcontroleur-2 regels:controleur ex:attestcontroleur .
-
+_:bevestiging-attestcontroleur-1 regels:controleur ex:attestcontroleur ;
+    regels:verkregenOp "2026-12-01T09:00:00Z"^^xsd:dateTime .
+_:bevestiging-attestcontroleur-2 regels:controleur ex:attestcontroleur ;
+    regels:verkregenOp "2026-12-01T09:00:00Z"^^xsd:dateTime .
 # Hugo: FOD-erkenning als bevestigde verifieerbare verklaring.
 _:bevestiging-attestcontroleur-1 {
     _:bevestiging-attestcontroleur-1 regels:bevestigt ex:vc-Hugo-erkenning ;

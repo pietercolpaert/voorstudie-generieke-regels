@@ -408,6 +408,9 @@ ex:beslissing-an a regels:Beslissing ;
     regels:steuntOp [
         a regels:Bewijsstuk ;
         regels:soort ex:vb-magda-fod-handicap ;
+        regels:afkomstigVan ex:fod-sociale-zekerheid ;
+        regels:verkregenVia ex:magda-dienst-handicap-attesten ;
+        regels:verkregenOp "2026-12-01T09:00:00Z"^^xsd:dateTime ;
         regels:aanvaardVolgens ex:vb-magda-fod-handicap ;
         regels:levert ex:invoer-invaliditeit
     ] .
@@ -504,6 +507,10 @@ cbb:01858365000060
 ex:fod-sociale-zekerheid
     rdfs:label "Federale Overheidsdienst Sociale Zekerheid (DG Personen met een handicap)"@nl ;
     org:identifier "0367.303.366" .   # KBO
+
+# Wie de BelRAI-gegevens beheert, is nog na te gaan.
+ex:beheerder-belrai
+    rdfs:label "Beheerder van de BelRAI Screener-gegevens (plaatshouder)"@nl .
 
 # Niet in het CBB. Het CBB heeft wel een "Rijksdienst voor Pensioenen" met
 # nummer 0902.004.285, maar dat nummer bestaat niet in de KBO.

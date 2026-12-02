@@ -1,7 +1,11 @@
 @prefix ex:     <https://example.org/> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix cbb:    <https://data.cbb.omgeving.vlaanderen.be/id/exploitant/> .
 @prefix regels: <https://example.org/data.vlaanderen.be/ns/regels#> .
 
 # De VAPH-inschrijving van Eva: de beslissing van een andere dienst, als invoer.
-_:magda-vaph-1 regels:soort ex:vb-magda-vaph .
-
+_:magda-vaph-1 regels:soort ex:vb-magda-vaph ;
+    regels:afkomstigVan cbb:01859826000017 ;
+    regels:verkregenVia ex:magda-dienst-vaph ;
+    regels:verkregenOp "2026-12-01T09:00:00Z"^^xsd:dateTime .
 _:magda-vaph-1 { ex:Eva a ex:PersoonIngeschrevenBijVaph . }

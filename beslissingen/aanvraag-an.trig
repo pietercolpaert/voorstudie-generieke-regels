@@ -3,8 +3,26 @@
 # node als naam: de triples gelden enkel binnen deze uitwisseling.
 
 @prefix ex:     <https://example.org/> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix sec:    <https://w3id.org/security#> .
+@prefix dct:    <http://purl.org/dc/terms/> .
 @prefix regels: <https://example.org/data.vlaanderen.be/ns/regels#> .
 
-_:magda-fod-handicap-1 regels:soort ex:vb-magda-fod-handicap .
+_:magda-fod-handicap-1 regels:soort ex:vb-magda-fod-handicap ;
+    regels:afkomstigVan ex:fod-sociale-zekerheid ;
+    regels:verkregenVia ex:magda-dienst-handicap-attesten ;
+    regels:verkregenOp "2026-12-01T09:00:00Z"^^xsd:dateTime ;
+    # Integriteitsbewijs over de named graph, volgens W3C VC Data Integrity
+    # (cryptosuite ecdsa-rdfc-2019: de graaf wordt gecanonicaliseerd met RDFC-1.0
+    # en ondertekend). ILLUSTRATIEF: de sleutel en de handtekening zijn plaatshouders.
+    # Wie het dossier samenstelt, gaat het bewijs na; de regel doet geen cryptografie.
+    regels:integriteitsbewijs [
+        a sec:DataIntegrityProof ;
+        sec:cryptosuite "ecdsa-rdfc-2019" ;
+        sec:proofPurpose sec:assertionMethod ;
+        sec:verificationMethod <https://example.org/fod-sociale-zekerheid/sleutels#sleutel-1> ;
+        dct:created "2026-12-01T09:00:00Z"^^xsd:dateTime ;
+        sec:proofValue "zPLAATSHOUDER-geen-echte-handtekening"^^sec:multibase
+    ] .
 
 _:magda-fod-handicap-1 { ex:An ex:blijvendeInvaliditeit 85 . }

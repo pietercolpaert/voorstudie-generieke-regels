@@ -69,6 +69,10 @@ skinparam class {
   }
   class "regels:Bewijsstuk" as Bewijsstuk #FFF6E6 {
     regels:soort : regels:Vertrouwensbasis
+    regels:afkomstigVan
+    regels:verkregenVia
+    regels:verkregenOp : xsd:dateTime
+    regels:integriteitsbewijs : sec:DataIntegrityProof
     regels:aanvaardVolgens : regels:Vertrouwensbasis
   }
   class "regels:Bewijsreferentie" as Bewijsreferentie #FFF6E6
@@ -106,9 +110,9 @@ VerifieerbareVerklaring -[hidden]down- Beslissing
 
 note right of Bewijsstuk
   In een dossier (TriG) is elk bewijsstuk een named graph,
-  bij voorkeur een blank node (_:magda-antwoord-1).
-  regels:soort en regels:controleur tellen alleen
-  uit de standaardgraaf.
+  bij voorkeur een blank node. Het label draagt geen betekenis:
+  soort, herkomst, integriteitsbewijs en controleur staan
+  als triples in de standaardgraaf, en tellen alleen daar.
 end note
 legend top left
   <back:#FFFFFF> de regel </back>  <back:#EEF4FB> vertrouwen </back>  <back:#FFF6E6> de beslissing </back>

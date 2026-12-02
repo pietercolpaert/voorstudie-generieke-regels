@@ -68,6 +68,11 @@ regels:shape    rdfs:subPropertyOf fno-steps:hasStateShape .
 regels:Beslissing rdfs:subClassOf prov:Entity .
 regels:Bewijsstuk rdfs:subClassOf prov:Entity .
 regels:steuntOp   rdfs:subPropertyOf prov:wasDerivedFrom .
+regels:afkomstigVan rdfs:subPropertyOf prov:wasAttributedTo .
+regels:verkregenOp  rdfs:subPropertyOf prov:generatedAtTime .
+# regels:integriteitsbewijs komt overeen met sec:proof (W3C VC Data Integrity),
+# maar dan over een named graph in plaats van over een verifieerbare verklaring.
+regels:integriteitsbewijs skos:closeMatch <https://w3id.org/security#proof> .
 regels:beslissendeDienst rdfs:subPropertyOf dct:publisher .  # de beslissende dienst publiceert de regel zelf
 
 #################################################################

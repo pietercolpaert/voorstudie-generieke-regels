@@ -1,10 +1,16 @@
 @prefix ex:     <https://example.org/> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
 @prefix regels: <https://example.org/data.vlaanderen.be/ns/regels#> .
 
 # Twee bewijsstukken: de pensioendienst en de BelRAI Screener.
-_:magda-pensioendienst-1 regels:soort ex:vb-magda-pensioendienst .
-_:magda-belrai-1         regels:soort ex:vb-magda-belrai .
-
+_:magda-pensioendienst-1 regels:soort ex:vb-magda-pensioendienst ;
+    regels:afkomstigVan ex:federale-pensioendienst ;
+    regels:verkregenVia ex:magda-dienst-pensioen ;
+    regels:verkregenOp "2026-12-01T09:00:00Z"^^xsd:dateTime .
+_:magda-belrai-1 regels:soort ex:vb-magda-belrai ;
+    regels:afkomstigVan ex:beheerder-belrai ;
+    regels:verkregenVia ex:magda-dienst-belrai ;
+    regels:verkregenOp "2026-12-01T09:00:00Z"^^xsd:dateTime .
 _:magda-pensioendienst-1 { ex:Omer a ex:PersoonOpWettelijkePensioenleeftijd . }
 _:magda-belrai-1 {
     ex:Omer ex:belraiAdlScore 3 ;

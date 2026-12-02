@@ -1,10 +1,11 @@
 @prefix ex:     <https://example.org/> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
 @prefix regels: <https://example.org/data.vlaanderen.be/ns/regels#> .
 
 # De Attestcontroleur bevestigt een bewijs, maar voor een drempel van 10 punten.
 # De regel vraagt 12: de toetsparameters komen niet overeen.
-_:bevestiging-attestcontroleur-1 regels:controleur ex:attestcontroleur .
-
+_:bevestiging-attestcontroleur-1 regels:controleur ex:attestcontroleur ;
+    regels:verkregenOp "2026-12-01T09:00:00Z"^^xsd:dateTime .
 _:bevestiging-attestcontroleur-1 {
     _:bevestiging-attestcontroleur-1 regels:bevestigt ex:zkp-Evi ;
         regels:betrokkene ex:Evi ;

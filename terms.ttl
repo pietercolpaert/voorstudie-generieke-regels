@@ -112,7 +112,7 @@ regels:Bewijs a rdfs:Class ;
 
 regels:Bewijsstuk a rdfs:Class ;
     rdfs:label "Bewijsstuk"@nl , "Piece of evidence"@en ;
-    rdfs:comment "Een concreet stuk dat bij een beslissing gebruikt werd, bv. een MAGDA-antwoord, aanvaard volgens een vertrouwensbasis van de regel. In een uitwisseling is een bewijsstuk een named graph met de gegevens die het aanlevert; bij voorkeur een blank node met een leesbaar label (bv. _:magda-antwoord-1: soort en volgnummer, zonder persoonsgegevens), zodat die gegevens enkel binnen die uitwisseling gelden."@nl ;
+    rdfs:comment "Een concreet stuk dat bij een beslissing gebruikt werd, bv. een MAGDA-antwoord, aanvaard volgens een vertrouwensbasis van de regel. In een uitwisseling is een bewijsstuk een named graph met de gegevens die het aanlevert; bij voorkeur een blank node, zodat die gegevens enkel binnen die uitwisseling gelden. Het label van die blank node draagt geen betekenis: soort, herkomst en integriteitsbewijs staan als triples in de standaardgraaf (regels:soort, regels:afkomstigVan, regels:verkregenVia, regels:verkregenOp, regels:integriteitsbewijs)."@nl ;
     rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
 
 regels:Bewijsreferentie a rdfs:Class ;
@@ -356,9 +356,34 @@ regels:steuntOp a rdf:Property ;
 
 regels:soort a rdf:Property ;
     rdfs:label "soort"@nl , "kind"@en ;
-    rdfs:comment "De soort bewijsstuk, als vertrouwensbasis, zoals opgegeven door wie het dossier samenstelt. Een regel laat de gegevens van het bewijsstuk enkel toe als die soort een vertrouwensbasis van de invoer is. Staat in dezelfde uitwisseling als het bewijsstuk zelf."@nl ;
+    rdfs:comment "De soort bewijsstuk, als vertrouwensbasis, zoals opgegeven door wie het dossier samenstelt. Een regel laat de gegevens van het bewijsstuk enkel toe als die soort een vertrouwensbasis van de invoer is. Staat in dezelfde uitwisseling als het bewijsstuk zelf, in de standaardgraaf."@nl ;
     rdfs:domain regels:Bewijsstuk ;
     rdfs:range regels:Vertrouwensbasis ;
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
+
+regels:afkomstigVan a rdf:Property ;
+    rdfs:label "afkomstig van"@nl , "originates from"@en ;
+    rdfs:comment "De organisatie of persoon waarvan de gegevens van dit bewijsstuk afkomstig zijn, bv. de authentieke bron of de betrokkene zelf. Staat in de standaardgraaf; de naam (het label) van de graaf draagt geen betekenis."@nl ;
+    rdfs:domain regels:Bewijsstuk ;
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
+
+regels:verkregenVia a rdf:Property ;
+    rdfs:label "verkregen via"@nl , "obtained through"@en ;
+    rdfs:comment "De dienst waarlangs de gegevens van dit bewijsstuk verkregen werden, bv. een MAGDA-dienst. Staat in de standaardgraaf."@nl ;
+    rdfs:domain regels:Bewijsstuk ;
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
+
+regels:verkregenOp a rdf:Property ;
+    rdfs:label "verkregen op"@nl , "obtained at"@en ;
+    rdfs:comment "Het tijdstip waarop de gegevens van dit bewijsstuk verkregen werden. Staat in de standaardgraaf."@nl ;
+    rdfs:domain regels:Bewijsstuk ;
+    rdfs:range xsd:dateTime ;
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
+
+regels:integriteitsbewijs a rdf:Property ;
+    rdfs:label "integriteitsbewijs"@nl , "integrity proof"@en ;
+    rdfs:comment "Een cryptografisch bewijs over de inhoud van de named graph van dit bewijsstuk, volgens W3C Verifiable Credential Data Integrity (een sec:DataIntegrityProof, bv. met cryptosuite ecdsa-rdfc-2019 over de gecanonicaliseerde graaf). Wie het dossier samenstelt of een controleur gaat het na; de regel zelf voert geen cryptografie uit. Staat in de standaardgraaf."@nl ;
+    rdfs:domain regels:Bewijsstuk ;
     rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
 
 regels:aanvaardVolgens a rdf:Property ;

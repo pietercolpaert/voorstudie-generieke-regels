@@ -1,8 +1,10 @@
 @prefix ex:     <https://example.org/> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
 @prefix regels: <https://example.org/data.vlaanderen.be/ns/regels#> .
 
 # Dirk geeft zelf een percentage op. Het bewijsstuk is van de soort "eigen verklaring",
 # en die soort laat geen enkele deelconditie toe.
-_:eigen-verklaring-1 regels:soort ex:vb-eigen-verklaring .
-
+_:eigen-verklaring-1 regels:soort ex:vb-eigen-verklaring ;
+    regels:afkomstigVan ex:Dirk ;
+    regels:verkregenOp "2026-12-01T09:00:00Z"^^xsd:dateTime .
 _:eigen-verklaring-1 { ex:Dirk ex:blijvendeInvaliditeit 90 . }

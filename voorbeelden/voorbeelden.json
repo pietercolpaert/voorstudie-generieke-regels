@@ -9,9 +9,11 @@
       "aanvraag": "beslissingen/aanvraag-an.ln",
       "dossier": "beslissingen/aanvraag-an.trig",
       "vraag": "parkeerkaart",
-      "verwacht": ["ex:aanvraag-An van ex:An komt in aanmerking voor de parkeerkaart"],
+      "verwacht": [
+        "ex:aanvraag-An van ex:An komt in aanmerking voor de parkeerkaart"
+      ],
       "stappen": {
-        "dossier": "Het dossier bevat één bewijsstuk: een named graph met een blank node als naam, `_:magda-fod-handicap-1`. Daarin staat het percentage van An. De standaardgraaf zegt van welke soort dat bewijsstuk is: een MAGDA-antwoord van de FOD (`ex:vb-magda-fod-handicap`).",
+        "dossier": "Het dossier bevat één bewijsstuk: een named graph met een blank node als naam, met daarin het percentage van An. De naam draagt geen betekenis: de standaardgraaf zegt van welke soort het bewijsstuk is (`ex:vb-magda-fod-handicap`), van wie het komt, via welke MAGDA-dienst en wanneer. Het draagt ook een integriteitsbewijs volgens W3C VC Data Integrity (hier met een plaatshouder als handtekening).",
         "aanvraag": "An vraagt de parkeerkaart aan op peildatum 1 december 2026. De peildatum bepaalt welke categorieën van het ministerieel besluit van kracht zijn.",
         "beslissing": "85 % is minstens de drempel van 80 % (categorie a), en het bewijsstuk is toegelaten onder het kader `attest-handicap`. An komt in aanmerking. Lees in de uitleg hoe elke stap verantwoord wordt, tot de soort van het bewijsstuk."
       }
@@ -24,7 +26,9 @@
       "aanvraag": "beslissingen/aanvraag-bart.ln",
       "dossier": "beslissingen/aanvraag-bart.trig",
       "vraag": "parkeerkaart",
-      "verwacht": ["ex:aanvraag-Bart van ex:Bart komt in aanmerking voor de parkeerkaart"],
+      "verwacht": [
+        "ex:aanvraag-Bart van ex:Bart komt in aanmerking voor de parkeerkaart"
+      ],
       "stappen": {
         "dossier": "Er staat geen score in het dossier. Wel een bevestiging: een named graph die zichzelf beschrijft. Ze noemt het bewijs, de persoon, de aanvraag, de deelconditie (`ex:dc-zelfredzaamheid`) en de toetsparameters `( 12 )`. Welke controleur ze leverde, zegt de standaardgraaf.",
         "aanvraag": "Bart dient de bewijsreferentie `ex:zkp-Bart-zelfredzaamheid` in. De controleur heeft het bewijs cryptografisch nagegaan, buiten de regel.",
@@ -84,7 +88,9 @@
       "aanvraag": "voorbeelden/omer/aanvraag.ln",
       "dossier": "voorbeelden/omer/dossier.trig",
       "vraag": "parkeerkaart",
-      "verwacht": ["ex:aanvraag-Omer-oktober-15 van ex:Omer komt in aanmerking voor de parkeerkaart"],
+      "verwacht": [
+        "ex:aanvraag-Omer-oktober-15 van ex:Omer komt in aanmerking voor de parkeerkaart"
+      ],
       "stappen": {
         "dossier": "Twee bewijsstukken van twee bronnen: de pensioendienst (pensioenleeftijd bereikt) en de BelRAI Screener (ADL-score 3, hulpcode 5 voor vervoer). Elk heeft een eigen soort en kader.",
         "aanvraag": "Twee aanvragen met dezelfde gegevens: peildatum 14 oktober en 15 oktober 2026.",
@@ -99,7 +105,9 @@
       "aanvraag": "voorbeelden/eva/aanvraag.ln",
       "dossier": "voorbeelden/eva/dossier.trig",
       "vraag": "handicapkaart",
-      "verwacht": ["ex:aanvraag-Eva van ex:Eva komt in aanmerking voor de Europese Handicapkaart"],
+      "verwacht": [
+        "ex:aanvraag-Eva van ex:Eva komt in aanmerking voor de Europese Handicapkaart"
+      ],
       "stappen": {
         "dossier": "Een ja/nee-gegeven staat als klasse: `ex:Eva a ex:PersoonIngeschrevenBijVaph`, in een bewijsstuk van de soort `ex:vb-magda-vaph`. In de RDF-beschrijving levert die vertrouwensbasis de beslissing van een andere regel (`regels:levertBeslissingVan`).",
         "aanvraag": "Eva vraagt de Europese Handicapkaart aan.",

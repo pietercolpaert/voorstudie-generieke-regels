@@ -1,34 +1,79 @@
 # Testdossier voor parkeerkaart.ln: één named graph per bewijsstuk.
 #
 # Graafnamen zijn blank nodes: hun triples gelden enkel binnen deze uitwisseling.
-# Conventie voor het label: _:<soort bewijsstuk>-<volgnummer>, zonder persoonsgegevens,
-# zodat een mens het bewijsstuk herkent. De regel leest het label nooit: wat telt is
-# de soort (regels:soort) in de standaardgraaf. Een blank node geldt binnen één bestand,
-# dus de soort en de graaf moeten in hetzelfde bestand staan.
+# Het label draagt geen betekenis en is alleen leesbaar voor wie het dossier naleest.
+# Soort, herkomst (afkomstig van, verkregen via, verkregen op) en controleur staan als
+# triples in de standaardgraaf, en tellen alleen daar. Een blank node geldt binnen één
+# bestand, dus die triples en de graaf moeten in hetzelfde bestand staan.
 #
 # Uitvoeren met:
 #   eyemind parkeerkaart.ln parkeerkaart.test.ln parkeerkaart.test.trig
 
 @prefix ex:     <https://example.org/> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix cbb:    <https://data.cbb.omgeving.vlaanderen.be/id/exploitant/> .
 @prefix regels: <https://example.org/data.vlaanderen.be/ns/regels#> .
 
 # --- Standaardgraaf: van welke soort is elk bewijsstuk ---
 
-_:magda-fod-handicap-1        regels:soort ex:vb-magda-fod-handicap .
-_:magda-fod-handicap-2        regels:soort ex:vb-magda-fod-handicap .
-_:magda-fod-handicap-3        regels:soort ex:vb-magda-fod-handicap .
-_:magda-fod-handicap-4        regels:soort ex:vb-magda-fod-handicap .
-_:magda-fod-handicap-5        regels:soort ex:vb-magda-fod-handicap .
-_:magda-fod-handicap-6        regels:soort ex:vb-magda-fod-handicap .
-_:magda-groeipakket-1         regels:soort ex:vb-magda-groeipakket .
-_:magda-groeipakket-2         regels:soort ex:vb-magda-groeipakket .
-_:magda-oorlogsinvaliditeit-1 regels:soort ex:vb-magda-oorlogsinvaliditeit .
-_:magda-belrai-1              regels:soort ex:vb-magda-belrai .
-_:magda-belrai-2              regels:soort ex:vb-magda-belrai .
-_:magda-belrai-3              regels:soort ex:vb-magda-belrai .
-_:magda-pensioendienst-1      regels:soort ex:vb-magda-pensioendienst .
-_:magda-pensioendienst-2      regels:soort ex:vb-magda-pensioendienst .
-_:eigen-verklaring-1          regels:soort ex:vb-eigen-verklaring .
+_:magda-fod-handicap-1 regels:soort ex:vb-magda-fod-handicap ;
+    regels:afkomstigVan ex:fod-sociale-zekerheid ;
+    regels:verkregenVia ex:magda-dienst-handicap-attesten ;
+    regels:verkregenOp "2026-12-01T09:00:00Z"^^xsd:dateTime .
+_:magda-fod-handicap-2 regels:soort ex:vb-magda-fod-handicap ;
+    regels:afkomstigVan ex:fod-sociale-zekerheid ;
+    regels:verkregenVia ex:magda-dienst-handicap-attesten ;
+    regels:verkregenOp "2026-12-01T09:00:00Z"^^xsd:dateTime .
+_:magda-fod-handicap-3 regels:soort ex:vb-magda-fod-handicap ;
+    regels:afkomstigVan ex:fod-sociale-zekerheid ;
+    regels:verkregenVia ex:magda-dienst-handicap-attesten ;
+    regels:verkregenOp "2026-12-01T09:00:00Z"^^xsd:dateTime .
+_:magda-fod-handicap-4 regels:soort ex:vb-magda-fod-handicap ;
+    regels:afkomstigVan ex:fod-sociale-zekerheid ;
+    regels:verkregenVia ex:magda-dienst-handicap-attesten ;
+    regels:verkregenOp "2026-12-01T09:00:00Z"^^xsd:dateTime .
+_:magda-fod-handicap-5 regels:soort ex:vb-magda-fod-handicap ;
+    regels:afkomstigVan ex:fod-sociale-zekerheid ;
+    regels:verkregenVia ex:magda-dienst-handicap-attesten ;
+    regels:verkregenOp "2026-12-01T09:00:00Z"^^xsd:dateTime .
+_:magda-fod-handicap-6 regels:soort ex:vb-magda-fod-handicap ;
+    regels:afkomstigVan ex:fod-sociale-zekerheid ;
+    regels:verkregenVia ex:magda-dienst-handicap-attesten ;
+    regels:verkregenOp "2026-12-01T09:00:00Z"^^xsd:dateTime .
+_:magda-groeipakket-1 regels:soort ex:vb-magda-groeipakket ;
+    regels:afkomstigVan cbb:01858365000060 ;
+    regels:verkregenVia ex:magda-dienst-groeipakket ;
+    regels:verkregenOp "2026-12-01T09:00:00Z"^^xsd:dateTime .
+_:magda-groeipakket-2 regels:soort ex:vb-magda-groeipakket ;
+    regels:afkomstigVan cbb:01858365000060 ;
+    regels:verkregenVia ex:magda-dienst-groeipakket ;
+    regels:verkregenOp "2026-12-01T09:00:00Z"^^xsd:dateTime .
+_:magda-oorlogsinvaliditeit-1 regels:soort ex:vb-magda-oorlogsinvaliditeit ;
+    regels:verkregenVia ex:magda-dienst-oorlogsinvaliditeit ;
+    regels:verkregenOp "2026-12-01T09:00:00Z"^^xsd:dateTime .
+_:magda-belrai-1 regels:soort ex:vb-magda-belrai ;
+    regels:afkomstigVan ex:beheerder-belrai ;
+    regels:verkregenVia ex:magda-dienst-belrai ;
+    regels:verkregenOp "2026-12-01T09:00:00Z"^^xsd:dateTime .
+_:magda-belrai-2 regels:soort ex:vb-magda-belrai ;
+    regels:afkomstigVan ex:beheerder-belrai ;
+    regels:verkregenVia ex:magda-dienst-belrai ;
+    regels:verkregenOp "2026-12-01T09:00:00Z"^^xsd:dateTime .
+_:magda-belrai-3 regels:soort ex:vb-magda-belrai ;
+    regels:afkomstigVan ex:beheerder-belrai ;
+    regels:verkregenVia ex:magda-dienst-belrai ;
+    regels:verkregenOp "2026-12-01T09:00:00Z"^^xsd:dateTime .
+_:magda-pensioendienst-1 regels:soort ex:vb-magda-pensioendienst ;
+    regels:afkomstigVan ex:federale-pensioendienst ;
+    regels:verkregenVia ex:magda-dienst-pensioen ;
+    regels:verkregenOp "2026-12-01T09:00:00Z"^^xsd:dateTime .
+_:magda-pensioendienst-2 regels:soort ex:vb-magda-pensioendienst ;
+    regels:afkomstigVan ex:federale-pensioendienst ;
+    regels:verkregenVia ex:magda-dienst-pensioen ;
+    regels:verkregenOp "2026-12-01T09:00:00Z"^^xsd:dateTime .
+_:eigen-verklaring-1 regels:soort ex:vb-eigen-verklaring ;
+    regels:afkomstigVan ex:Dirk ;
+    regels:verkregenOp "2026-12-01T09:00:00Z"^^xsd:dateTime .
 # _:onbekende-bron-1 heeft bewust geen soort.
 
 # --- Bewijsstukken ---
@@ -99,11 +144,14 @@ _:zelfverklaard-1 {
 # Elke bevestiging is een named graph die zichzelf beschrijft. Welke controleur
 # ze leverde, staat in de standaardgraaf (het vertrouwde kanaal van de dienst).
 
-_:bevestiging-attestcontroleur-1 regels:controleur ex:attestcontroleur .
-_:bevestiging-attestcontroleur-2 regels:controleur ex:attestcontroleur .
-_:bevestiging-attestcontroleur-3 regels:controleur ex:attestcontroleur .
-_:bevestiging-leeftijdsloket-1   regels:controleur ex:leeftijdsloket .
-
+_:bevestiging-attestcontroleur-1 regels:controleur ex:attestcontroleur ;
+    regels:verkregenOp "2026-12-01T09:00:00Z"^^xsd:dateTime .
+_:bevestiging-attestcontroleur-2 regels:controleur ex:attestcontroleur ;
+    regels:verkregenOp "2026-12-01T09:00:00Z"^^xsd:dateTime .
+_:bevestiging-attestcontroleur-3 regels:controleur ex:attestcontroleur ;
+    regels:verkregenOp "2026-12-01T09:00:00Z"^^xsd:dateTime .
+_:bevestiging-leeftijdsloket-1 regels:controleur ex:leeftijdsloket ;
+    regels:verkregenOp "2026-12-01T09:00:00Z"^^xsd:dateTime .
 # d) Bart: bevestigd zero-knowledge-bewijs voor zelfredzaamheid >= 12.
 _:bevestiging-attestcontroleur-1 {
     _:bevestiging-attestcontroleur-1 regels:bevestigt ex:zkp-Bart-zelfredzaamheid ;
