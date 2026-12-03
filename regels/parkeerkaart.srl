@@ -1,0 +1,140 @@
+# Toekenningsregel: parkeerkaart voor personen met een handicap, in SPARQL 1.2 RL.
+# Dezelfde regel als parkeerkaart.ln en parkeerkaart.n3, om de regeltalen te vergelijken.
+#
+# Juridische basis: MB van 7 mei 1999 betreffende de parkeerkaart voor personen met een
+# handicap, art. 1, 1°.
+#   ELI: https://www.ejustice.just.fgov.be/eli/besluit/1999/05/07/1999022429/justel
+# Elke regel heeft een naam (een IRI); de juridische basis staat als data bij die naam
+# (rg:herkomst). De naam verschijnt in het bewijs, de herkomst niet.
+#
+# Uitvoeren (het dossier eerst omzetten naar één graaf met triple terms):
+#   node scripts/zet-dossier-om.js DOSSIER.trig > dossier.ttl
+#   eyemind regels/parkeerkaart.srl AANVRAAG.ttl dossier.ttl
+
+IMPORTS <gemeenschappelijk.srl>
+
+PREFIX rg:     <https://example.org/regels/uitdrukking#>
+PREFIX ex:     <https://example.org/>
+PREFIX regels: <https://example.org/data.vlaanderen.be/ns/regels#>
+PREFIX rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX xsd:    <http://www.w3.org/2001/XMLSchema#>
+
+DATA {
+  # --- De regeling, haar geldigheid en hoe de deelvoorwaarden samen tellen ---
+  rg:Parkeerkaart-1999 rg:geldtVanaf "2000-01-01"^^xsd:date ;
+      rg:combineert rg:minstens-een ;   # art. 1, 1°: één categorie volstaat
+      rg:herkomst <https://www.ejustice.just.fgov.be/eli/besluit/1999/05/07/1999022429/justel> .
+
+  # --- Deelvoorwaarden: toetsparameters en geldigheid ---
+  rg:v-a rg:regeling rg:Parkeerkaart-1999 ; rg:voorwaarde rg:invaliditeit-minstens ; rg:toetsparameters ( 80 ) .
+  rg:v-b rg:regeling rg:Parkeerkaart-1999 ; rg:voorwaarde rg:onderste-ledematen-minstens ; rg:toetsparameters ( 50 ) .
+  rg:v-c rg:regeling rg:Parkeerkaart-1999 ; rg:voorwaarde rg:verlamming-bovenste-ledematen ; rg:toetsparameters () .
+  rg:v-d rg:regeling rg:Parkeerkaart-1999 ; rg:voorwaarde rg:zelfredzaamheid-minstens ; rg:toetsparameters ( 12 ) .
+  rg:v-e rg:regeling rg:Parkeerkaart-1999 ; rg:voorwaarde rg:verplaatsing-minstens ; rg:toetsparameters ( 2 ) .
+  rg:v-h rg:regeling rg:Parkeerkaart-1999 ; rg:voorwaarde rg:oorlogsinvaliditeit-minstens ; rg:toetsparameters ( 50 ) .
+  rg:v-f rg:regeling rg:Parkeerkaart-1999 ; rg:voorwaarde rg:kind-mobiliteit-minstens ; rg:toetsparameters ( 2 ) .
+  rg:v-g rg:regeling rg:Parkeerkaart-1999 ; rg:voorwaarde rg:kind-verplaatsing-minstens ; rg:toetsparameters ( 2 ) .
+  rg:v-i rg:regeling rg:Parkeerkaart-1999 ; rg:voorwaarde rg:belrai-na-pensioenleeftijd ; rg:toetsparameters ( 3 5 ) .
+
+  rg:g-a rg:regeling rg:Parkeerkaart-1999 ; rg:voorwaarde rg:invaliditeit-minstens ; rg:geldtVanaf "2000-01-01"^^xsd:date .
+  rg:g-b rg:regeling rg:Parkeerkaart-1999 ; rg:voorwaarde rg:onderste-ledematen-minstens ; rg:geldtVanaf "2000-01-01"^^xsd:date .
+  rg:g-c rg:regeling rg:Parkeerkaart-1999 ; rg:voorwaarde rg:verlamming-bovenste-ledematen ; rg:geldtVanaf "2000-01-01"^^xsd:date .
+  rg:g-d rg:regeling rg:Parkeerkaart-1999 ; rg:voorwaarde rg:zelfredzaamheid-minstens ; rg:geldtVanaf "2000-01-01"^^xsd:date .
+  rg:g-e rg:regeling rg:Parkeerkaart-1999 ; rg:voorwaarde rg:verplaatsing-minstens ; rg:geldtVanaf "2003-03-01"^^xsd:date .
+  rg:g-h rg:regeling rg:Parkeerkaart-1999 ; rg:voorwaarde rg:oorlogsinvaliditeit-minstens ; rg:geldtVanaf "2000-01-01"^^xsd:date .
+  rg:g-f rg:regeling rg:Parkeerkaart-1999 ; rg:voorwaarde rg:kind-mobiliteit-minstens ; rg:geldtVanaf "2005-10-13"^^xsd:date .
+  rg:g-g rg:regeling rg:Parkeerkaart-1999 ; rg:voorwaarde rg:kind-verplaatsing-minstens ; rg:geldtVanaf "2005-10-13"^^xsd:date .
+  rg:g-i rg:regeling rg:Parkeerkaart-1999 ; rg:voorwaarde rg:belrai-na-pensioenleeftijd ; rg:geldtVanaf "2026-10-15"^^xsd:date .
+
+  # --- Deelcondities in voorbeeld.ttl en hun naam in deze regel ---
+  ex:dc-invaliditeit rg:isDeelvoorwaarde rg:invaliditeit-minstens .
+  ex:dc-ondersteLedematen rg:isDeelvoorwaarde rg:onderste-ledematen-minstens .
+  ex:dc-verlamming rg:isDeelvoorwaarde rg:verlamming-bovenste-ledematen .
+  ex:dc-zelfredzaamheid rg:isDeelvoorwaarde rg:zelfredzaamheid-minstens .
+  ex:dc-verplaatsing rg:isDeelvoorwaarde rg:verplaatsing-minstens .
+  ex:dc-oorlogsinvaliditeit rg:isDeelvoorwaarde rg:oorlogsinvaliditeit-minstens .
+  ex:dc-kindMobiliteit rg:isDeelvoorwaarde rg:kind-mobiliteit-minstens .
+  ex:dc-kindVerplaatsing rg:isDeelvoorwaarde rg:kind-verplaatsing-minstens .
+  ex:dc-belrai rg:isDeelvoorwaarde rg:belrai-na-pensioenleeftijd .
+
+  # --- Route 2: toegelaten controleurs per deelvoorwaarde ---
+  rg:c-a rg:controleur ex:attestcontroleur ; rg:regeling rg:Parkeerkaart-1999 ; rg:voorwaarde rg:invaliditeit-minstens .
+  rg:c-b rg:controleur ex:attestcontroleur ; rg:regeling rg:Parkeerkaart-1999 ; rg:voorwaarde rg:onderste-ledematen-minstens .
+  rg:c-c rg:controleur ex:attestcontroleur ; rg:regeling rg:Parkeerkaart-1999 ; rg:voorwaarde rg:verlamming-bovenste-ledematen .
+  rg:c-d rg:controleur ex:attestcontroleur ; rg:regeling rg:Parkeerkaart-1999 ; rg:voorwaarde rg:zelfredzaamheid-minstens .
+  rg:c-e rg:controleur ex:attestcontroleur ; rg:regeling rg:Parkeerkaart-1999 ; rg:voorwaarde rg:verplaatsing-minstens .
+
+  # --- Route 1: per voorwaarde met één drempel, welk gegeven uit welk kader ---
+  rg:invaliditeit-minstens rg:gegeven ex:blijvendeInvaliditeit ; rg:kader rg:attest-handicap .
+  rg:onderste-ledematen-minstens rg:gegeven ex:blijvendeInvaliditeitOndersteLedematen ; rg:kader rg:attest-handicap .
+  rg:zelfredzaamheid-minstens rg:gegeven ex:verminderingZelfredzaamheid ; rg:kader rg:attest-handicap .
+  rg:verplaatsing-minstens rg:gegeven ex:verminderingVerplaatsingsmogelijkheden ; rg:kader rg:attest-handicap .
+  rg:oorlogsinvaliditeit-minstens rg:gegeven ex:oorlogsinvaliditeit ; rg:kader rg:oorlogsinvaliditeit .
+  rg:kind-mobiliteit-minstens rg:gegeven ex:medicoSocialeSchaalMobiliteit ; rg:kader rg:kinderschaal .
+  rg:kind-verplaatsing-minstens rg:gegeven ex:zelfredzaamheidKindVerplaatsing ; rg:kader rg:kinderschaal .
+
+  # --- Juridische basis per regel ---
+  rg:drempel-aangetoond rg:herkomst <https://www.ejustice.just.fgov.be/eli/besluit/1999/05/07/1999022429/justel> .
+  rg:verlamming-aangetoond rg:herkomst <https://www.ejustice.just.fgov.be/eli/besluit/1999/05/07/1999022429/justel> .
+  rg:belrai-aangetoond rg:herkomst <https://www.ejustice.just.fgov.be/eli/besluit/2026/09/16/2026202579/justel> .
+}
+
+# --- Route 1: toegelaten soorten bewijsstukken per kader ----------------------------
+
+RULE rg:kader-attest-handicap { ?b rg:toegelatenOnder rg:attest-handicap } WHERE { ?b rg:geldigeSoort ex:vb-magda-fod-handicap }
+RULE rg:kader-oorlogsinvaliditeit { ?b rg:toegelatenOnder rg:oorlogsinvaliditeit } WHERE { ?b rg:geldigeSoort ex:vb-magda-oorlogsinvaliditeit }
+RULE rg:kader-kinderschaal { ?b rg:toegelatenOnder rg:kinderschaal } WHERE { ?b rg:geldigeSoort ex:vb-magda-groeipakket }
+RULE rg:kader-belrai { ?b rg:toegelatenOnder rg:belrai } WHERE { ?b rg:geldigeSoort ex:vb-magda-belrai }
+RULE rg:kader-pensioen { ?b rg:toegelatenOnder rg:pensioen } WHERE { ?b rg:geldigeSoort ex:vb-magda-pensioendienst }
+
+# --- Een drempel op één gegeven, aangetoond of weerlegd (a, b, d, e, f, g, h) ----------
+
+RULE rg:drempel-aangetoond { ?a rg:toontAan ?v }
+WHERE { ?a rg:moet ?x ; rg:ingediendDoor ?p . ?x rg:voorwaarde ?v ; rg:toetsparameters ?par . ?par rdf:first ?G .
+        ?v rg:gegeven ?eig ; rg:kader ?k .
+        ?b rg:toegelatenOnder ?k ; rg:bevat <<( ?p ?eig ?w )>> .
+        FILTER(?w >= ?G) }
+
+RULE rg:drempel-weerlegd { ?a rg:weerlegt ?v }
+WHERE { ?a rg:moet ?x ; rg:ingediendDoor ?p . ?x rg:voorwaarde ?v ; rg:toetsparameters ?par . ?par rdf:first ?G .
+        ?v rg:gegeven ?eig ; rg:kader ?k .
+        ?b rg:toegelatenOnder ?k ; rg:bevat <<( ?p ?eig ?w )>> .
+        FILTER(?w < ?G) }
+
+# --- c) verlamming of amputatie van de bovenste ledematen: een ja/nee-gegeven --------
+
+RULE rg:verlamming-aangetoond { ?a rg:toontAan rg:verlamming-bovenste-ledematen }
+WHERE { ?a rg:moet ?x ; rg:ingediendDoor ?p . ?x rg:voorwaarde rg:verlamming-bovenste-ledematen .
+        ?b rg:toegelatenOnder rg:attest-handicap ; rg:bevat <<( ?p ex:verlamdOfGeamputeerdBovensteLedematen true )>> }
+
+RULE rg:verlamming-weerlegd { ?a rg:weerlegt rg:verlamming-bovenste-ledematen }
+WHERE { ?a rg:moet ?x ; rg:ingediendDoor ?p . ?x rg:voorwaarde rg:verlamming-bovenste-ledematen .
+        ?b rg:toegelatenOnder rg:attest-handicap ; rg:bevat <<( ?p ex:verlamdOfGeamputeerdBovensteLedematen false )>> }
+
+# --- i) BelRAI na de pensioenleeftijd: drie gegevens uit twee soorten bewijsstukken ----
+# Hulpcode 5 = maximale hulp, 6 = volledig afhankelijk (8 = kwam niet voor, telt niet).
+
+RULE rg:belrai-aangetoond { ?a rg:toontAan rg:belrai-na-pensioenleeftijd }
+WHERE { ?a rg:moet ?x ; rg:ingediendDoor ?p . ?x rg:voorwaarde rg:belrai-na-pensioenleeftijd ; rg:toetsparameters ?par .
+        ?par rdf:first ?A ; rdf:rest ?t . ?t rdf:first ?H .
+        ?b1 rg:toegelatenOnder rg:pensioen ; rg:bevat <<( ?p ex:opWettelijkePensioenleeftijd true )>> .
+        ?b2 rg:toegelatenOnder rg:belrai ; rg:bevat <<( ?p ex:belraiAdlScore ?s )>> .
+        FILTER(?s >= ?A)
+        ?b3 rg:toegelatenOnder rg:belrai ; rg:bevat <<( ?p ex:belraiIadlVervoerHulpcode ?c )>> .
+        FILTER(?c >= ?H && ?c <= 6) }
+
+RULE rg:belrai-geen-pensioen { ?a rg:weerlegt rg:belrai-na-pensioenleeftijd }
+WHERE { ?a rg:moet ?x ; rg:ingediendDoor ?p . ?x rg:voorwaarde rg:belrai-na-pensioenleeftijd .
+        ?b rg:toegelatenOnder rg:pensioen ; rg:bevat <<( ?p ex:opWettelijkePensioenleeftijd false )>> }
+
+RULE rg:belrai-adl-te-laag { ?a rg:weerlegt rg:belrai-na-pensioenleeftijd }
+WHERE { ?a rg:moet ?x ; rg:ingediendDoor ?p . ?x rg:voorwaarde rg:belrai-na-pensioenleeftijd ; rg:toetsparameters ?par .
+        ?par rdf:first ?A .
+        ?b rg:toegelatenOnder rg:belrai ; rg:bevat <<( ?p ex:belraiAdlScore ?s )>> .
+        FILTER(?s < ?A) }
+
+RULE rg:belrai-hulpcode-buiten-bereik { ?a rg:weerlegt rg:belrai-na-pensioenleeftijd }
+WHERE { ?a rg:moet ?x ; rg:ingediendDoor ?p . ?x rg:voorwaarde rg:belrai-na-pensioenleeftijd ; rg:toetsparameters ?par .
+        ?par rdf:rest ?t . ?t rdf:first ?H .
+        ?b rg:toegelatenOnder rg:belrai ; rg:bevat <<( ?p ex:belraiIadlVervoerHulpcode ?c )>> .
+        FILTER(?c < ?H || ?c > 6) }

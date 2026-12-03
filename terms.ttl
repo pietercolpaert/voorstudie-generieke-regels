@@ -481,6 +481,17 @@ regels:Notation3 a skos:Concept ;
     skos:definition "Notation3 (N3), een uitbreiding van Turtle met regels, geciteerde formules en ingebouwde functies; uitvoerbaar met eyemind of EYE."@nl ;
     rdfs:seeAlso <https://w3c.github.io/N3/spec/> .
 
+regels:SparqlRL a skos:Concept ;
+    skos:inScheme regels:Regeltaal ;
+    skos:prefLabel "SPARQL 1.2 RL"@nl ;
+    skos:definition "SPARQL 1.2 Rule Language: regels in SPARQL-syntaxis over één RDF-graaf; uitvoerbaar met eyemind. Named graphs van een dossier worden daarvoor triple terms (RDF 1.2)."@nl ;
+    rdfs:seeAlso <https://www.w3.org/TR/sparql12-rl/> .
+
+regels:IbmOdmBal a skos:Concept ;
+    skos:inScheme regels:Regeltaal ;
+    skos:prefLabel "IBM ODM Business Action Language"@nl ;
+    skos:definition "De regeltaal van IBM Operational Decision Manager: als-dan-regels in een verwoording van het Business Object Model, met beslissingstabellen en ruleflows. Enkel uitvoerbaar in de decision engine van IBM ODM."@nl .
+
 regels:Onthulling a skos:ConceptScheme ;
     skos:prefLabel "Onthullingswijzen"@nl .
 

@@ -1,0 +1,31 @@
+// Toekenningsregel: Europese Handicapkaart (Vlaanderen), in RegelSpraak v2.3.0.
+//
+// ONTWERP, NIET UITGEVOERD. Dezelfde regel als europese-handicapkaart.ln en
+// europese-handicapkaart.n3, om de regeltalen naast elkaar te leggen.
+//
+// Juridische basis: Richtlijn (EU) 2024/2841, art. 4, a).
+//   ELI: http://data.europa.eu/eli/dir/2024/2841/oj
+// De richtlijn moet nog omgezet worden; welke erkenningen meetellen is VEREENVOUDIGD.
+//
+// Niet uitdrukbaar in RegelSpraak, wel in de LN- en N3-versie:
+//  - de vertrouwensbasis: een erkenning telt enkel als ze uit het juiste soort
+//    bewijsstuk komt (FOD, VAPH, Groeipakket). RegelSpraak kent geen bron per feit;
+//    dat moet buiten de regel afgedwongen worden;
+//  - de bevestigingsroute voor de FOD-erkenning;
+//  - het onderscheid tussen "weerlegd" (een bron zegt nee) en "open" (geen gegeven):
+//    een kenmerk is waar of niet waar.
+
+Objecttype de Aanvrager (mv: Aanvragers) (bezield)
+    is erkend met een handicap door de FOD kenmerk (bijvoeglijk);
+    is ingeschreven bij het VAPH kenmerk (bijvoeglijk);
+    heeft zorgtoeslag voor een specifieke ondersteuningsbehoefte kenmerk (bijvoeglijk);
+    het recht op een Europese Handicapkaart kenmerk (bezittelijk);
+
+// --- Toekenning: één erkenning volstaat ---
+
+Regel recht op een Europese Handicapkaart
+        Een Aanvrager heeft recht op een Europese Handicapkaart
+        indien hij aan ten minste één van de volgende voorwaarden voldoet:
+        - hij is erkend met een handicap door de FOD
+        - hij is ingeschreven bij het VAPH
+        - hij heeft zorgtoeslag voor een specifieke ondersteuningsbehoefte.

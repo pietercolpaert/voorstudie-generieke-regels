@@ -11,17 +11,38 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const site = path.join(root, '_site');
 const read = (file) => readFileSync(path.join(root, file), 'utf8');
 
+// Het stuk van voorbeeld.ttl dat een regel beschrijft: de prefixen, de sectie van de
+// regel (tussen twee kaders van #-tekens) en de vertrouwensbases.
+function beschrijvingVan(regelPad) {
+  const tekst = read('voorbeeld.ttl');
+  const kader = /^#{20,}\n# (.*)\n(?:#.*\n)*?#{20,}\n/gm;
+  const kaders = [...tekst.matchAll(kader)];
+  const secties = kaders.map((k, i) => ({ titel: k[1], tekst: tekst.slice(k.index, kaders[i + 1]?.index ?? tekst.length) }));
+  const prefixen = tekst.slice(0, kaders[0].index).split('\n').filter((l) => l.startsWith('@prefix')).join('\n');
+  const regel = secties.find((s) => s.tekst.includes(`regels:bestand <${regelPad}>`));
+  const vertrouwen = secties.find((s) => s.titel.startsWith('Vertrouwensbases'));
+  if (!regel || !vertrouwen) throw new Error(`geen beschrijving gevonden voor ${regelPad}`);
+  return `# Uit voorbeeld.ttl: de beschrijving van de regel en de vertrouwensbases.\n\n${prefixen}\n\n${regel.tekst.trimEnd()}\n\n${vertrouwen.tekst.trimEnd()}\n`;
+}
+
 // De voorbeelden, met de inhoud van hun bestanden, als module 'regels:voorbeelden'.
+// Elke regel staat in vijf regeltalen naast elkaar.
 function voorbeelden() {
   const { voorbeelden: lijst } = JSON.parse(read('voorbeelden/voorbeelden.json'));
-  return lijst.map((v) => ({
-    ...v,
-    regelTekst: read(v.regel),
-    n3: v.regel.replace(/\.ln$/, '.n3'),
-    n3Tekst: read(v.regel.replace(/\.ln$/, '.n3')),
-    aanvraagTekst: read(v.aanvraag),
-    dossierTekst: read(v.dossier),
-  }));
+  return lijst.map((v) => {
+    const basis = v.regel.replace(/\.ln$/, '');
+    return {
+      ...v,
+      beschrijvingTekst: beschrijvingVan(v.regel),
+      regelTekst: read(v.regel),
+      n3: `${basis}.n3`, n3Tekst: read(`${basis}.n3`),
+      srl: `${basis}.srl`, srlTekst: read(`${basis}.srl`),
+      rgs: `${basis}.rgs`, rgsTekst: read(`${basis}.rgs`),
+      bal: `${basis}.bal`, balTekst: read(`${basis}.bal`),
+      aanvraagTekst: read(v.aanvraag),
+      dossierTekst: read(v.dossier),
+    };
+  });
 }
 
 const manifest = {
@@ -32,7 +53,7 @@ const manifest = {
       contents: JSON.stringify({
         voorbeelden: voorbeelden(),
         gemeenschappelijkN3: read('regels/gemeenschappelijk.n3'),
-        beschrijving: read('voorbeeld.ttl'),
+        gemeenschappelijkSrl: read('regels/gemeenschappelijk.srl'),
       }),
       loader: 'json',
     }));

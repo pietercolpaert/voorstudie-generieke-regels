@@ -41,39 +41,71 @@
   <p id="status" role="status" aria-live="polite">Laden…</p>
 
   <section class="panel step" aria-labelledby="regel-title">
-    <h2 id="regel-title"><span class="step-number">1</span> de regel <span class="hint" id="regel-hint"></span></h2>
+    <h2 id="regel-title"><span class="step-number">1</span> de regel, beschreven in RDF <span class="hint" id="regel-hint"></span></h2>
     <p class="explain">
-      Een beslissende dienst publiceert de regel als een beschrijving in RDF (juridische basis, geldigheid, invoer,
-      deelcondities en welke bewijsstukken ze aanvaardt) en een of meer uitvoerbare uitdrukkingen. Deze regel bestaat in
-      Logisch Nederlands en in Notation3; de RDF verklaart ze equivalent (<code>regels:equivalentMet</code>) en de tests
-      gaan na dat ze dezelfde uitkomsten geven. Zie de <a href="../">specificatie</a>.
+      De beslissende dienst publiceert eerst een beschrijving van de regel in RDF, met het vocabularium
+      <code>regels:</code>. Die beschrijving zegt <em>wat</em> de regel nodig heeft en <em>waarop</em> ze steunt;
+      hoe ze beslist, staat in een aparte uitdrukking (stap 2). Zie de <a href="../">specificatie</a>.
     </p>
-    <div class="tabs" role="tablist" aria-label="Uitdrukkingen van de regel">
+    <ul class="keuzes">
+      <li><strong>Juridische basis</strong> per regel en per deelconditie, als ELI tot op het artikel (<code>regels:juridischeBasis</code>).</li>
+      <li><strong>Geldigheid in de tijd</strong> per regel en per deelconditie (<code>regels:geldigVanaf</code>, <code>regels:ingevoerdDoor</code>); de peildatum van een aanvraag bepaalt wat geldt.</li>
+      <li><strong>Invoer als SHACL-shape</strong> over OSLO-klassen (<code>regels:shape</code>), zonder target: de validatie neemt de aangevraagde persoon als focusnode.</li>
+      <li><strong>Vertrouwen is deel van de regel:</strong> per invoer de soorten bewijsstukken die tellen (<code>regels:vertrouwensbasis</code>), langs twee routes: een authentieke bron, of een bevestiging van een toegelaten controleur.</li>
+      <li><strong>De logica staat in de uitdrukking,</strong> niet in de RDF: hoe deelcondities samen tellen, beschrijft de RDF enkel in woorden (<code>dct:description</code>).</li>
+      <li><strong>De regeltaal is nog niet gekozen:</strong> de RDF verwijst naar uitdrukkingen in meerdere talen (<code>regels:uitdrukking</code>) en verklaart de uitgevoerde equivalent (<code>regels:equivalentMet</code>).</li>
+    </ul>
+    <p class="file-label"><a href="../voorbeeld.ttl">voorbeeld.ttl</a> (het deel over deze regel)</p>
+    <div id="rdf-editor" class="editor rule-editor"></div>
+  </section>
+
+  <section class="panel step" aria-labelledby="uitdrukking-title">
+    <h2 id="uitdrukking-title"><span class="step-number">2</span> de uitdrukking: welke regeltaal? <span class="hint">nog open</span></h2>
+    <p class="explain">
+      Dezelfde regel in vijf regeltalen, om ze te vergelijken. Logisch Nederlands, Notation3 en SPARQL 1.2 RL draaien
+      met eyemind in je browser; stap 5 gaat na dat ze dezelfde uitkomst geven, en <code>npm test</code> doet dat voor alle
+      testgevallen. Voor RegelSpraak en IBM ODM staat er een ontwerp, zonder uitvoering.
+    </p>
+    <div class="tabs" role="tablist" aria-label="De regel in verschillende regeltalen">
       <button type="button" role="tab" class="tab" id="tab-ln" aria-controls="paneel-ln" aria-selected="true">Logisch Nederlands</button>
       <button type="button" role="tab" class="tab" id="tab-n3" aria-controls="paneel-n3" aria-selected="false" tabindex="-1">Notation3</button>
-      <button type="button" role="tab" class="tab" id="tab-n3-gedeeld" aria-controls="paneel-n3-gedeeld" aria-selected="false" tabindex="-1">Notation3: gemeenschappelijk</button>
-      <button type="button" role="tab" class="tab" id="tab-rdf" aria-controls="paneel-rdf" aria-selected="false" tabindex="-1">Beschrijving (RDF)</button>
+      <button type="button" role="tab" class="tab" id="tab-srl" aria-controls="paneel-srl" aria-selected="false" tabindex="-1">SPARQL 1.2 RL</button>
+      <button type="button" role="tab" class="tab" id="tab-rgs" aria-controls="paneel-rgs" aria-selected="false" tabindex="-1">RegelSpraak</button>
+      <button type="button" role="tab" class="tab" id="tab-bal" aria-controls="paneel-bal" aria-selected="false" tabindex="-1">IBM ODM</button>
     </div>
     <div class="tab-panel" role="tabpanel" id="paneel-ln" aria-labelledby="tab-ln">
-      <p class="tab-note"><a id="link-ln" href="#"></a> · leesbaar als Nederlandse zinnen; met uitleg (<code>--explain</code>) en juridische basis per regel</p>
+      <p class="tab-note"><span class="taal-status ok">uitgevoerd</span> Nederlandse zinnen die een jurist kan nalezen. Per regel de juridische basis, die ook in de uitleg verschijnt (<code>--explain</code>); testgevallen zijn ingebouwd. De standaardgraaf is niet rechtstreeks te lezen: "staat in geen enkele named graph".</p>
+      <p class="file-label"><a id="link-ln" href="#"></a></p>
       <div id="ln-editor" class="editor rule-editor"></div>
     </div>
     <div class="tab-panel" role="tabpanel" id="paneel-n3" aria-labelledby="tab-n3" hidden>
-      <p class="tab-note"><a id="link-n3" href="#"></a> · wordt samen met <code>gemeenschappelijk.n3</code> geladen; named graphs zijn geciteerde formules (<code>graph:content</code>)</p>
+      <p class="tab-note"><span class="taal-status ok">uitgevoerd en vergeleken</span> Een named graph is een geciteerde formule (<code>graph:content</code>): wat in een bewijsstuk staat, geldt niet als feit, en de standaardgraaf is rechtstreeks te lezen. Gedeelde logica in een apart bestand; compact. Geen leesbare uitleg.</p>
+      <p class="file-label"><a id="link-n3" href="#"></a></p>
       <div id="n3-editor" class="editor rule-editor"></div>
-    </div>
-    <div class="tab-panel" role="tabpanel" id="paneel-n3-gedeeld" aria-labelledby="tab-n3-gedeeld" hidden>
-      <p class="tab-note"><a href="../regels/gemeenschappelijk.n3">gemeenschappelijk.n3</a> · de logica die elke regel deelt: geldigheid, de standaardgraaf, bevestigingen, status en uitkomst</p>
+      <p class="file-label"><a id="link-n3-gedeeld" href="#"></a></p>
       <div id="n3-gedeeld-editor" class="editor rule-editor"></div>
     </div>
-    <div class="tab-panel" role="tabpanel" id="paneel-rdf" aria-labelledby="tab-rdf" hidden>
-      <p class="tab-note"><a href="../voorbeeld.ttl">voorbeeld.ttl</a> · beschrijft beide regels van de voorbeelden, hun uitdrukkingen en twee beslissingen</p>
-      <div id="rdf-editor" class="editor rule-editor"></div>
+    <div class="tab-panel" role="tabpanel" id="paneel-srl" aria-labelledby="tab-srl" hidden>
+      <p class="tab-note"><span class="taal-status ok">uitgevoerd en vergeleken</span> SPARQL-syntaxis, bekend bij RDF-ontwikkelaars. Werkt op één graaf: het dossier wordt eerst omgezet, en elke triple van een named graph wordt een triple term (<code>_:b rg:bevat &lt;&lt;( s p o )&gt;&gt;</code>). Echte datums, regels met een naam, gedeelde logica via <code>IMPORTS</code>. Geen leesbare uitleg.</p>
+      <p class="file-label"><a id="link-srl" href="#"></a></p>
+      <div id="srl-editor" class="editor rule-editor"></div>
+      <p class="file-label"><a id="link-srl-gedeeld" href="#"></a></p>
+      <div id="srl-gedeeld-editor" class="editor rule-editor"></div>
+    </div>
+    <div class="tab-panel" role="tabpanel" id="paneel-rgs" aria-labelledby="tab-rgs" hidden>
+      <p class="tab-note"><span class="taal-status ontwerp">ontwerp, niet uitgevoerd</span> Gecontroleerd Nederlands van de Belastingdienst, met geldigheid per regel. Kent geen bron per gegeven en geen bevestigingsroute: de vertrouwenscontrole moet buiten de regel. Een kenmerk is waar of onwaar, dus geen onderscheid tussen "weerlegd" en "onbekend".</p>
+      <p class="file-label"><a id="link-rgs" href="#"></a></p>
+      <div id="rgs-editor" class="editor rule-editor"></div>
+    </div>
+    <div class="tab-panel" role="tabpanel" id="paneel-bal" aria-labelledby="tab-bal" hidden>
+      <p class="tab-note"><span class="taal-status ontwerp">ontwerp, niet uitgevoerd</span> Business Action Language: Engelse sleutelwoorden, Nederlandse verwoording van het objectmodel, beslissingstabellen en een ruleflow; <code>effectiveDate</code> per regel. Geen open implementatie. Geen named graphs: het dossier moet op objecten afgebeeld worden. Een rule trace, geen bewijs dat een derde kan controleren.</p>
+      <p class="file-label"><a id="link-bal" href="#"></a></p>
+      <div id="bal-editor" class="editor rule-editor"></div>
     </div>
   </section>
 
   <section class="panel step" aria-labelledby="dossier-title">
-    <h2 id="dossier-title"><span class="step-number">2</span> het dossier <span class="hint"><a id="link-dossier" href="#"></a>, TriG; pas gerust aan</span></h2>
+    <h2 id="dossier-title"><span class="step-number">3</span> het dossier <span class="hint"><a id="link-dossier" href="#"></a>, TriG; pas gerust aan</span></h2>
     <p class="explain">
       Elk bewijsstuk is een named graph met een blank node als naam: de gegevens gelden alleen binnen deze uitwisseling.
       De standaardgraaf zegt van welke soort elk bewijsstuk is (<code>regels:soort</code>) en welke controleur een
@@ -84,7 +116,7 @@
   </section>
 
   <section class="panel step" aria-labelledby="aanvraag-title">
-    <h2 id="aanvraag-title"><span class="step-number">3</span> de aanvraag <span class="hint">Logisch Nederlands; pas gerust aan</span></h2>
+    <h2 id="aanvraag-title"><span class="step-number">4</span> de aanvraag <span class="hint">Logisch Nederlands; pas gerust aan</span></h2>
     <p class="explain">
       Wie vraagt aan, voor welke regeling, op welke peildatum, en welke bewijsreferenties zijn ingediend.
       De peildatum bepaalt welke regel en welke deelcondities van kracht zijn.
@@ -94,15 +126,15 @@
   </section>
 
   <section class="panel step" aria-labelledby="beslissing-title">
-    <h2 id="beslissing-title"><span class="step-number">4</span> de beslissing <span class="hint" id="beslissing-hint"></span></h2>
+    <h2 id="beslissing-title"><span class="step-number">5</span> de beslissing <span class="hint" id="beslissing-hint"></span></h2>
     <p class="step-note" id="note-beslissing"></p>
     <div class="outcome" id="outcome"></div>
-    <div class="outcome" id="n3-outcome"></div>
+    <div class="outcome" id="talen-outcome"></div>
     <div id="beslissing-editor" class="editor output-editor"></div>
   </section>
 
   <section class="panel step" aria-labelledby="uitleg-title">
-    <h2 id="uitleg-title"><span class="step-number">5</span> de uitleg <span class="hint">eyemind --explain</span></h2>
+    <h2 id="uitleg-title"><span class="step-number">6</span> de uitleg <span class="hint">eyemind --explain</span></h2>
     <p class="explain">
       De uitleg volgt de afleiding stap voor stap: welke deelconditie, welke geldigheid, welk gegeven uit welk bewijsstuk,
       en waarom dat bewijsstuk toegelaten is. Ze is de basis voor de motivering van de beslissing.
@@ -111,7 +143,7 @@
   </section>
 
   <section class="panel step proof" aria-labelledby="bewijs-title">
-    <h2 id="bewijs-title"><span class="step-number">6</span> het bewijs <span class="hint">eyemind --proof en --check-proof</span></h2>
+    <h2 id="bewijs-title"><span class="step-number">7</span> het bewijs <span class="hint">eyemind --proof en --check-proof</span></h2>
     <p class="explain">
       eyemind schrijft een bewijs van de antwoorden. Een aparte controleur speelt elke stap opnieuw af tegen de regel en
       het dossier, zonder de reasoner te gebruiken. Een vervalst bewijs haalt de controle niet. Het bewijs zegt dat de

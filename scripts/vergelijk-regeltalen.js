@@ -1,21 +1,23 @@
-// Vergelijkt de regels in Logisch Nederlands (regels/*.ln) met hun versie in
-// Notation3 (regels/*.n3), op dezelfde aanvragen en dossiers.
+// Vergelijkt de regels in Logisch Nederlands (regels/*.ln) met hun versies in
+// Notation3 (regels/*.n3) en SPARQL 1.2 RL (regels/*.srl), op dezelfde aanvragen en
+// dossiers.
 //
-//   node scripts/vergelijk-n3.js            (afsluitcode 1 bij een verschil)
+//   node scripts/vergelijk-regeltalen.js     (afsluitcode 1 bij een verschil)
 //
 // De aanvragen staan als LN-scenario's (testgevallen, beslissingen, voorbeelden). Dit
-// script zet elk scenario om naar Turtle voor de N3-versie, voert beide versies uit en
-// vergelijkt per aanvraag de uitkomst en de status van elke geldende deelvoorwaarde.
+// script zet elk scenario om naar Turtle (ln-naar-turtle.js) en, voor SPARQL-RL, het
+// dossier naar één graaf met triple terms (dossier-naar-turtle.js). Het voert elke versie
+// uit en vergelijkt per aanvraag de uitkomst en de status van elke geldende deelvoorwaarde.
 import { spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { scenarios } from './ln-naar-turtle.js';
+import { scenarios, uitkomstenUitRdf } from './ln-naar-turtle.js';
+import { dossierNaarTurtle } from './dossier-naar-turtle.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const eyemind = path.join(root, 'node_modules', 'eyemind', 'bin', 'eyemind.js');
-import { EX, RG } from './ln-naar-turtle.js';
 
 function run(args) {
   const r = spawnSync(process.execPath, [eyemind, ...args], { cwd: root, encoding: 'utf8' });
@@ -38,23 +40,6 @@ function lnResultaten(output) {
   return per;
 }
 
-// N3: dezelfde feiten uit de afgeleide triples (één triple per regel, met prefixen).
-function n3Resultaten(output) {
-  const prefixes = new Map();
-  for (const m of output.matchAll(/^@prefix (\w*): <([^>]+)> \.$/gm)) prefixes.set(m[1], m[2]);
-  const iri = (t) => (t.startsWith('<') ? t.slice(1, -1) : (prefixes.get(t.split(':')[0]) ?? '') + t.split(':').slice(1).join(':'));
-  const local = (t) => iri(t).replace(RG, '').replace(EX, '');
-  const set = new Set();
-  for (const line of output.split('\n')) {
-    const m = line.match(/^(\S+) (\S+) (\S+) \.$/);
-    if (!m || !iri(m[2]).startsWith(RG)) continue;
-    const p = iri(m[2]).slice(RG.length);
-    if (p === 'uitkomst') set.add(`${local(m[1])} uitkomst ${local(m[3])}`);
-    else if (['aangetoond', 'weerlegd', 'tegenstrijdig', 'open'].includes(p)) set.add(`${local(m[1])} ${p} ${local(m[3])}`);
-  }
-  return set;
-}
-
 export function vergelijk() {
   const { voorbeelden } = JSON.parse(readFileSync(path.join(root, 'voorbeelden', 'voorbeelden.json'), 'utf8'));
   const gevallen = [
@@ -63,19 +48,29 @@ export function vergelijk() {
     ['europese-handicapkaart', 'regels/europese-handicapkaart.test.ln', 'regels/europese-handicapkaart.test.trig'],
     ...voorbeelden.map((v) => [path.basename(v.regel, '.ln'), v.aanvraag, v.dossier]),
   ];
-  const tmp = mkdtempSync(path.join(tmpdir(), 'vergelijk-n3-'));
+  const tmp = mkdtempSync(path.join(tmpdir(), 'vergelijk-regeltalen-'));
   const verslag = [];
   try {
     for (const [regel, aanvraag, dossier] of gevallen) {
       const ln = lnResultaten(run([`regels/${regel}.ln`, aanvraag, dossier]));
+      const dossierTtl = path.join(tmp, 'dossier.ttl');
+      writeFileSync(dossierTtl, dossierNaarTurtle(readFileSync(path.join(root, dossier), 'utf8')));
       for (const [scenario, ttl] of scenarios(readFileSync(path.join(root, aanvraag), 'utf8'))) {
         const file = path.join(tmp, `${scenario}.ttl`);
         writeFileSync(file, ttl);
-        const n3 = n3Resultaten(run(['regels/gemeenschappelijk.n3', `regels/${regel}.n3`, file, dossier]));
         const verwacht = ln.get(scenario) ?? new Set();
-        const enkelLn = [...verwacht].filter((x) => !n3.has(x)).sort();
-        const enkelN3 = [...n3].filter((x) => !verwacht.has(x)).sort();
-        verslag.push({ naam: `${aanvraag} / ${scenario}`, feiten: verwacht.size, enkelLn, enkelN3 });
+        const uitvoeringen = {
+          N3: () => run(['regels/gemeenschappelijk.n3', `regels/${regel}.n3`, file, dossier]),
+          SRL: () => run([`regels/${regel}.srl`, file, dossierTtl]),
+        };
+        for (const [taal, uitvoeren] of Object.entries(uitvoeringen)) {
+          const ander = uitkomstenUitRdf(uitvoeren());
+          verslag.push({
+            taal, naam: `${aanvraag} / ${scenario}`, feiten: verwacht.size,
+            enkelLn: [...verwacht].filter((x) => !ander.has(x)).sort(),
+            enkelAnder: [...ander].filter((x) => !verwacht.has(x)).sort(),
+          });
+        }
       }
     }
   } finally {
@@ -87,11 +82,11 @@ export function vergelijk() {
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
   let verschillen = 0;
   for (const v of vergelijk()) {
-    const ok = !v.enkelLn.length && !v.enkelN3.length;
+    const ok = !v.enkelLn.length && !v.enkelAnder.length;
     if (!ok) verschillen++;
-    console.log(`${ok ? 'gelijk ' : 'VERSCHIL'} ${v.naam} (${v.feiten} feiten)`);
+    console.log(`${ok ? 'gelijk ' : 'VERSCHIL'} LN = ${v.taal}: ${v.naam} (${v.feiten} feiten)`);
     for (const x of v.enkelLn) console.log(`    enkel LN: ${x}`);
-    for (const x of v.enkelN3) console.log(`    enkel N3: ${x}`);
+    for (const x of v.enkelAnder) console.log(`    enkel ${v.taal}: ${x}`);
   }
   process.exit(verschillen ? 1 : 0);
 }

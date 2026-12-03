@@ -1,0 +1,45 @@
+# Toekenningsregel: Europese Handicapkaart (Vlaanderen), in SPARQL 1.2 RL.
+# Dezelfde regel als europese-handicapkaart.ln en europese-handicapkaart.n3.
+#
+# Juridische basis: Richtlijn (EU) 2024/2841, art. 4, a).
+#   ELI: http://data.europa.eu/eli/dir/2024/2841/oj
+# De richtlijn moet nog omgezet worden; welke erkenningen meetellen is VEREENVOUDIGD.
+# Deze regel kent geen geldigheid: een regeling of voorwaarde zonder begindatum geldt altijd.
+#
+# Uitvoeren (het dossier eerst omzetten naar één graaf met triple terms):
+#   node scripts/zet-dossier-om.js DOSSIER.trig > dossier.ttl
+#   eyemind regels/europese-handicapkaart.srl AANVRAAG.ttl dossier.ttl
+
+IMPORTS <gemeenschappelijk.srl>
+
+PREFIX rg: <https://example.org/regels/uitdrukking#>
+PREFIX ex: <https://example.org/>
+
+DATA {
+  rg:EHK-Vlaanderen rg:combineert rg:minstens-een ;   # één erkenning volstaat
+      rg:herkomst <http://data.europa.eu/eli/dir/2024/2841/oj> .
+
+  rg:v-fod rg:regeling rg:EHK-Vlaanderen ; rg:voorwaarde rg:erkenning-fod ; rg:toetsparameters () .
+  rg:v-vaph rg:regeling rg:EHK-Vlaanderen ; rg:voorwaarde rg:inschrijving-vaph ; rg:toetsparameters () .
+  rg:v-zorg rg:regeling rg:EHK-Vlaanderen ; rg:voorwaarde rg:zorgtoeslag-ondersteuningsbehoefte ; rg:toetsparameters () .
+
+  ex:dc-erkenning-fod rg:isDeelvoorwaarde rg:erkenning-fod .
+  ex:dc-inschrijving-vaph rg:isDeelvoorwaarde rg:inschrijving-vaph .
+  ex:dc-zorgtoeslag rg:isDeelvoorwaarde rg:zorgtoeslag-ondersteuningsbehoefte .
+
+  # Route 1: per erkenning een ja/nee-gegeven uit één soort bewijsstuk.
+  rg:erkenning-fod rg:gegeven ex:erkendMetHandicapDoorFod ; rg:bron ex:vb-magda-fod-handicap .
+  rg:inschrijving-vaph rg:gegeven ex:ingeschrevenBijVaph ; rg:bron ex:vb-magda-vaph .
+  rg:zorgtoeslag-ondersteuningsbehoefte rg:gegeven ex:zorgtoeslagSpecifiekeOndersteuningsbehoefte ; rg:bron ex:vb-magda-groeipakket .
+
+  # Route 2: toegelaten controleur.
+  rg:c-fod rg:controleur ex:attestcontroleur ; rg:regeling rg:EHK-Vlaanderen ; rg:voorwaarde rg:erkenning-fod .
+}
+
+RULE rg:erkenning-aangetoond { ?a rg:toontAan ?v }
+WHERE { ?a rg:moet ?x ; rg:ingediendDoor ?p . ?x rg:voorwaarde ?v . ?v rg:gegeven ?eig ; rg:bron ?s .
+        ?b rg:geldigeSoort ?s ; rg:bevat <<( ?p ?eig true )>> }
+
+RULE rg:erkenning-weerlegd { ?a rg:weerlegt ?v }
+WHERE { ?a rg:moet ?x ; rg:ingediendDoor ?p . ?x rg:voorwaarde ?v . ?v rg:gegeven ?eig ; rg:bron ?s .
+        ?b rg:geldigeSoort ?s ; rg:bevat <<( ?p ?eig false )>> }

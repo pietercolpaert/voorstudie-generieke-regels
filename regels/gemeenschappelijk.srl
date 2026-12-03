@@ -1,0 +1,137 @@
+# Gemeenschappelijke logica voor regels in SPARQL 1.2 RL (SPARQL-RL), naast de versies
+# in Logisch Nederlands (regels/*.ln) en Notation3 (regels/*.n3). Een regel importeert
+# dit bestand (IMPORTS). Uitvoeren met eyemind:
+#
+#   node scripts/zet-dossier-om.js DOSSIER.trig > dossier.ttl
+#   eyemind regels/parkeerkaart.srl AANVRAAG.ttl dossier.ttl
+#
+# SPARQL-RL werkt op één graaf. Het TriG-dossier wordt daarom eerst omgezet: de
+# standaardgraaf blijft gewone triples, en elke triple van een named graph G wordt een
+# RDF 1.2-triple term,  G rg:bevat <<( s p o )>> .  Een triple term wordt niet beweerd:
+# de gegevens van een bewijsstuk gelden niet als feit, net als een geciteerde formule in
+# N3. Wat de standaardgraaf over een bewijsstuk zegt, lees je dus rechtstreeks.
+#
+# De aanvraag is dezelfde Turtle als voor de N3-versie:
+#   ex:aanvraag-An rg:ingediendDoor ex:An ; rg:regeling rg:Parkeerkaart-1999 ;
+#       rg:peildatum "2026-12-01"^^xsd:date ; rg:dientIn ex:zkp-... .
+
+PREFIX rg:     <https://example.org/regels/uitdrukking#>
+PREFIX regels: <https://example.org/data.vlaanderen.be/ns/regels#>
+PREFIX rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+DATA {
+  # Wat enkel in de standaardgraaf thuishoort.
+  regels:soort rg:isMetadata true .
+  regels:afkomstigVan rg:isMetadata true .
+  regels:verkregenVia rg:isMetadata true .
+  regels:verkregenOp rg:isMetadata true .
+  regels:integriteitsbewijs rg:isMetadata true .
+  regels:controleur rg:isMetadata true .
+  # Twee lege lijsten komen overeen.
+  rdf:nil rg:komtOvereenMet rdf:nil .
+}
+
+# --- Geldigheid op de peildatum ------------------------------------------------
+# xsd:date vergelijkt SPARQL als datum. Zonder begindatum geldt iets altijd.
+
+RULE rg:regeling-begonnen { ?a rg:regelingBegonnen true }
+WHERE { ?a rg:regeling ?r ; rg:peildatum ?d . ?r rg:geldtVanaf ?b . FILTER(?d >= ?b) }
+
+RULE rg:regeling-zonder-begin { ?a rg:regelingBegonnen true }
+WHERE { ?a rg:regeling ?r . NOT { ?r rg:geldtVanaf ?b } }
+
+RULE rg:regeling-vervallen { ?a rg:regelingVervallen true }
+WHERE { ?a rg:regeling ?r ; rg:peildatum ?d . ?r rg:geldtTotEnMet ?e . FILTER(?d > ?e) }
+
+RULE rg:voorwaarde-begonnen { ?a rg:voorwaardeBegonnen ?v }
+WHERE { ?a rg:regeling ?r ; rg:peildatum ?d .
+        ?g rg:regeling ?r ; rg:voorwaarde ?v ; rg:geldtVanaf ?b . FILTER(?d >= ?b) }
+
+RULE rg:voorwaarde-zonder-begin { ?a rg:voorwaardeBegonnen ?v }
+WHERE { ?a rg:regeling ?r . ?x rg:regeling ?r ; rg:voorwaarde ?v ; rg:toetsparameters ?p .
+        NOT { ?g rg:regeling ?r ; rg:voorwaarde ?v ; rg:geldtVanaf ?b } }
+
+RULE rg:voorwaarde-vervallen { ?a rg:voorwaardeVervallen ?v }
+WHERE { ?a rg:regeling ?r ; rg:peildatum ?d .
+        ?g rg:regeling ?r ; rg:voorwaarde ?v ; rg:geldtTotEnMet ?e . FILTER(?d > ?e) }
+
+# Welke vereisten (voorwaarde + toetsparameters) een aanvraag moet aantonen.
+RULE rg:moet-aantonen { ?a rg:moet ?x }
+WHERE { ?a rg:ingediendDoor ?p ; rg:regeling ?r ; rg:regelingBegonnen true .
+        NOT { ?a rg:regelingVervallen true }
+        ?x rg:regeling ?r ; rg:voorwaarde ?v ; rg:toetsparameters ?par .
+        ?a rg:voorwaardeBegonnen ?v .
+        NOT { ?a rg:voorwaardeVervallen ?v } }
+
+# --- Wat het dossier over een bewijsstuk zegt -----------------------------------
+# Zegt een bewijsstuk zelf iets wat in de standaardgraaf thuishoort, dan is het
+# ongeldig, ook als de standaardgraaf hetzelfde zegt (spec, "De standaardgraaf").
+
+RULE rg:zelf-metadata { ?b rg:ongeldig true }
+WHERE { ?b rg:bevat <<( ?s ?m ?o )>> . ?m rg:isMetadata true }
+
+RULE rg:geldige-soort { ?b rg:geldigeSoort ?s }
+WHERE { ?b regels:soort ?s ; rg:bevat ?t . NOT { ?b rg:ongeldig true } }
+
+# --- Een RDF-lijst in een bewijsstuk vergelijken met een verwachte lijst ----------
+
+RULE rg:lijst-overeen { ?c rg:komtOvereenMet ?L }
+WHERE { ?b rg:bevat <<( ?c rdf:first ?x )>> , <<( ?c rdf:rest ?r )>> .
+        ?L rdf:first ?x ; rdf:rest ?R .
+        ?r rg:komtOvereenMet ?R }
+
+# --- Route 2: een bevestiging van een toegelaten controleur ----------------------
+
+RULE rg:bevestigd { ?a rg:toontAan ?v }
+WHERE { ?a rg:moet ?x . ?x rg:voorwaarde ?v ; rg:toetsparameters ?par .
+        ?a rg:regeling ?r ; rg:ingediendDoor ?p ; rg:dientIn ?bewijs .
+        ?bev regels:controleur ?c .
+        NOT { ?bev rg:ongeldig true }
+        ?t rg:controleur ?c ; rg:regeling ?r ; rg:voorwaarde ?v .
+        ?bev rg:bevat <<( ?bev regels:bevestigt ?bewijs )>> , <<( ?bev regels:betrokkene ?p )>> ,
+                      <<( ?bev regels:aanvraag ?a )>> , <<( ?bev regels:levert ?dc )>> ,
+                      <<( ?bev regels:toetsparameters ?l )>> .
+        ?dc rg:isDeelvoorwaarde ?v .
+        ?l rg:komtOvereenMet ?par }
+
+# --- Status per geldende voorwaarde ----------------------------------------------
+
+RULE rg:status-aangetoond { ?a rg:aangetoond ?v }
+WHERE { ?a rg:moet ?x . ?x rg:voorwaarde ?v . ?a rg:toontAan ?v . NOT { ?a rg:weerlegt ?v } }
+
+RULE rg:status-weerlegd { ?a rg:weerlegd ?v }
+WHERE { ?a rg:moet ?x . ?x rg:voorwaarde ?v . ?a rg:weerlegt ?v . NOT { ?a rg:toontAan ?v } }
+
+RULE rg:status-tegenstrijdig { ?a rg:tegenstrijdig ?v }
+WHERE { ?a rg:moet ?x . ?x rg:voorwaarde ?v . ?a rg:toontAan ?v . ?a rg:weerlegt ?v }
+
+RULE rg:status-open { ?a rg:open ?v }
+WHERE { ?a rg:moet ?x . ?x rg:voorwaarde ?v .
+        NOT { ?a rg:toontAan ?v } NOT { ?a rg:weerlegt ?v } }
+
+RULE rg:niet-aangetoond { ?a rg:heeftNietAangetoond true }
+WHERE { ?a rg:moet ?x . ?x rg:voorwaarde ?v . NOT { ?a rg:aangetoond ?v } }
+
+RULE rg:niet-weerlegd { ?a rg:heeftNietWeerlegd true }
+WHERE { ?a rg:moet ?x . ?x rg:voorwaarde ?v . NOT { ?a rg:weerlegd ?v } }
+
+# --- Uitkomst: hoe de voorwaarden samen tellen, staat bij de regeling -------------
+
+RULE rg:toegekend-minstens-een { ?a rg:toegekend true }
+WHERE { ?a rg:regeling ?r . ?r rg:combineert rg:minstens-een . ?a rg:aangetoond ?v }
+
+RULE rg:geweigerd-minstens-een { ?a rg:geweigerd true }
+WHERE { ?a rg:regeling ?r ; rg:moet ?x . ?r rg:combineert rg:minstens-een .
+        NOT { ?a rg:heeftNietWeerlegd true } }
+
+RULE rg:toegekend-alle { ?a rg:toegekend true }
+WHERE { ?a rg:regeling ?r ; rg:moet ?x . ?r rg:combineert rg:alle .
+        NOT { ?a rg:heeftNietAangetoond true } }
+
+RULE rg:geweigerd-alle { ?a rg:geweigerd true }
+WHERE { ?a rg:regeling ?r . ?r rg:combineert rg:alle . ?a rg:weerlegd ?v }
+
+RULE rg:uitkomst-toegekend { ?a rg:uitkomst rg:toegekend } WHERE { ?a rg:toegekend true }
+RULE rg:uitkomst-geweigerd { ?a rg:uitkomst rg:geweigerd } WHERE { ?a rg:geweigerd true }
+RULE rg:uitkomst-onvoldoende { ?a rg:uitkomst rg:onvoldoende-bewijs }
+WHERE { ?a rg:moet ?x . NOT { ?a rg:toegekend true } NOT { ?a rg:geweigerd true } }

@@ -2,10 +2,12 @@
 // voorbeelden/voorbeelden.json. Elk voorbeeld past een regel (Logisch Nederlands)
 // toe op een aanvraag en een dossier (TriG), met dezelfde eyemind-opdrachtregel
 // als in een terminal, maar met bestanden uit het geheugen. Dezelfde regel in
-// Notation3 draait ernaast, om na te gaan dat ze dezelfde uitkomst geeft.
+// Notation3 en SPARQL 1.2 RL draait ernaast, om na te gaan dat ze dezelfde uitkomst
+// geeft. RegelSpraak en IBM ODM staan er als ontwerp, zonder uitvoering.
 import { main } from 'eyemind/cli';
-import { voorbeelden, gemeenschappelijkN3, beschrijving } from 'regels:voorbeelden';
-import { scenarios, RG, EX } from '../scripts/ln-naar-turtle.js';
+import { voorbeelden, gemeenschappelijkN3, gemeenschappelijkSrl } from 'regels:voorbeelden';
+import { scenarios, uitkomstenUitRdf } from '../scripts/ln-naar-turtle.js';
+import { dossierNaarTurtle } from '../scripts/dossier-naar-turtle.js';
 
 const CodeMirror = window.CodeMirror;
 const $ = (id) => document.getElementById(id);
@@ -47,17 +49,55 @@ CodeMirror.defineMode('n3', () => ({
   },
 }));
 
+
+// --- Eenvoudige CodeMirror-modi voor SPARQL-RL, RegelSpraak en IBM ODM BAL ----
+function woordModus({ commentaar, sleutelwoorden, extra = () => null, hoofdletterongevoelig = false }) {
+  return () => ({
+    token(stream) {
+      if (stream.match(commentaar)) return 'comment';
+      const eigen = extra(stream);
+      if (eigen) return eigen;
+      if (stream.match(/^"(?:[^"\\]|\\.)*"(?:\^\^\S+|@[\w-]+)?/)) return 'string';
+      if (stream.match(/^<[^>\s]*>/)) return 'atom';
+      if (stream.match(/^[A-Za-z][\w-]*:[\w.-]*[\w-]/)) return 'keyword';
+      const woord = stream.match(/^[A-Za-zÀ-ÿ][\wÀ-ÿ-]*/);
+      if (woord) return sleutelwoorden.has(hoofdletterongevoelig ? woord[0].toUpperCase() : woord[0]) ? 'ln-kw' : null;
+      if (stream.match(/^-?\d+(\.\d+)?/)) return 'number';
+      stream.next();
+      return null;
+    },
+  });
+}
+CodeMirror.defineMode('srl', woordModus({
+  commentaar: /^#.*/,
+  sleutelwoorden: new Set(['PREFIX', 'BASE', 'IMPORTS', 'DATA', 'RULE', 'WHERE', 'NOT', 'FILTER', 'SET', 'GROUP', 'BY', 'TRUE', 'FALSE']),
+  hoofdletterongevoelig: true,
+  extra: (stream) => (stream.match(/^\?[\w-]+/) ? 'n3-var' : stream.match(/^(<<\(|\)>>)/) ? 'n3-arrow' : null),
+}));
+CodeMirror.defineMode('rgs', woordModus({
+  commentaar: /^\/\/.*/,
+  sleutelwoorden: new Set(['Objecttype', 'Regel', 'geldig', 'vanaf', 'indien', 'Een', 'een', 'is', 'heeft', 'aan', 'alle', 'ten', 'minste', 'van', 'de', 'volgende', 'voorwaarden', 'voldoet', 'kenmerk', 'Numeriek', 'Scenario', 'Gegeven', 'Met', 'als', 'verwacht', 'resultaat']),
+}));
+CodeMirror.defineMode('bal', woordModus({
+  commentaar: /^\/\/.*/,
+  sleutelwoorden: new Set(['definitions', 'if', 'then', 'else', 'set', 'to', 'add', 'where', 'and', 'or', 'is', 'not', 'the', 'of', 'a', 'an', 'in', 'this', 'all', 'following', 'conditions', 'are', 'true', 'there', 'at', 'least', 'one', 'every', 'between', 'contain', 'do', 'number', 'elements', 'equals', 'null', 'for', 'one', 'with']),
+  extra: (stream) => (stream.match(/^'[^']*'/) ? 'variable-3' : null),
+}));
+
 const editor = (id, mode, readOnly = false, lineNumbers = !readOnly) => CodeMirror($(id), {
   mode, readOnly, theme: 'pietercolpaert', lineNumbers, lineWrapping: true, viewportMargin: Infinity,
 });
-// De uitdrukkingen en de beschrijving: altijd zichtbaar, in tabbladen, alleen lezen.
-const lnEditor = editor('ln-editor', 'ln', true, true);
-const n3Editor = editor('n3-editor', 'n3', true, true);
-const n3GedeeldEditor = editor('n3-gedeeld-editor', 'n3', true, true);
+// De beschrijving (stap 1) en de uitdrukkingen (stap 2, in tabbladen): altijd zichtbaar, alleen lezen.
 const rdfEditor = editor('rdf-editor', 'turtle', true, true);
-n3GedeeldEditor.setValue(gemeenschappelijkN3);
-rdfEditor.setValue(beschrijving);
-const tabEditors = { 'paneel-ln': lnEditor, 'paneel-n3': n3Editor, 'paneel-n3-gedeeld': n3GedeeldEditor, 'paneel-rdf': rdfEditor };
+const ed = Object.fromEntries([
+  ['ln', 'ln'], ['n3', 'n3'], ['n3-gedeeld', 'n3'], ['srl', 'srl'], ['srl-gedeeld', 'srl'], ['rgs', 'rgs'], ['bal', 'bal'],
+].map(([id, mode]) => [id, editor(`${id}-editor`, mode, true, true)]));
+ed['n3-gedeeld'].setValue(gemeenschappelijkN3);
+ed['srl-gedeeld'].setValue(gemeenschappelijkSrl);
+const tabEditors = {
+  'paneel-ln': [ed.ln], 'paneel-n3': [ed.n3, ed['n3-gedeeld']], 'paneel-srl': [ed.srl, ed['srl-gedeeld']],
+  'paneel-rgs': [ed.rgs], 'paneel-bal': [ed.bal],
+};
 const dossierEditor = editor('dossier-editor', 'turtle');
 const aanvraagEditor = editor('aanvraag-editor', 'ln');
 const beslissingEditor = editor('beslissing-editor', 'ln', true);
@@ -154,13 +194,18 @@ function toon(index) {
   inline($('note-dossier'), v.stappen.dossier);
   inline($('note-aanvraag'), v.stappen.aanvraag);
   inline($('note-beslissing'), v.stappen.beslissing);
-  $('regel-hint').textContent = `${bestandsnaam(v.regel)} en ${bestandsnaam(v.n3)}`;
-  for (const [id, pad] of [['link-ln', v.regel], ['link-n3', v.n3], ['link-dossier', v.dossier]]) {
+  $('regel-hint').textContent = bestandsnaam(v.regel).replace(/\.ln$/, '');
+  for (const [id, pad] of [['link-ln', v.regel], ['link-n3', v.n3], ['link-n3-gedeeld', 'regels/gemeenschappelijk.n3'],
+    ['link-srl', v.srl], ['link-srl-gedeeld', 'regels/gemeenschappelijk.srl'], ['link-rgs', v.rgs], ['link-bal', v.bal], ['link-dossier', v.dossier]]) {
     $(id).textContent = bestandsnaam(pad);
     $(id).href = `../${pad}`;
   }
-  lnEditor.setValue(v.regelTekst);
-  n3Editor.setValue(v.n3Tekst);
+  rdfEditor.setValue(v.beschrijvingTekst);
+  ed.ln.setValue(v.regelTekst);
+  ed.n3.setValue(v.n3Tekst);
+  ed.srl.setValue(v.srlTekst);
+  ed.rgs.setValue(v.rgsTekst);
+  ed.bal.setValue(v.balTekst);
   dossierEditor.setValue(v.dossierTekst);
   aanvraagEditor.setValue(v.aanvraagTekst);
   $('code-cli').textContent = [
@@ -169,8 +214,8 @@ function toon(index) {
     `eyemind --explain ${v.regel} ${v.aanvraag} ${v.dossier}`,
     `eyemind --proof ${v.regel} ${v.aanvraag} ${v.dossier} > bewijs.js`,
     `eyemind --check-proof bewijs.js ${v.regel} ${v.aanvraag} ${v.dossier}`,
-    '# dezelfde regel in Notation3, vergeleken met Logisch Nederlands op alle voorbeelden',
-    'node scripts/vergelijk-n3.js',
+    '# dezelfde regel in Notation3 en SPARQL-RL, vergeleken met Logisch Nederlands op alle voorbeelden',
+    'node scripts/vergelijk-regeltalen.js',
   ].join('\n');
   if (history.replaceState) history.replaceState(null, '', `#${v.id}`);
   beslis();
@@ -198,7 +243,7 @@ function beslis() {
       else badge($('outcome'), '✘ geen toekenning', 'geweigerd');
       $('beslissing-hint').textContent = `vraag "${v.vraag}" en de andere vragen van de regel`;
 
-      vergelijkMetN3(v, antwoord.out, files);
+      vergelijkMetAndereTalen(v, antwoord.out, files);
 
       const uitleg = eyemind(['--explain', ...inputs], files);
       uitlegEditor.setValue((uitleg.out || uitleg.err).trim());
@@ -221,10 +266,11 @@ function beslis() {
   }, 20);
 }
 
-// --- Dezelfde aanvraag met de regel in Notation3 --------------------------------
-// De aanvraag (een LN-scenario) wordt Turtle; de uitkomst per aanvraag moet dezelfde zijn.
-function vergelijkMetN3(v, lnUitvoer, files) {
-  const doel = $('n3-outcome');
+// --- Dezelfde aanvraag met de regel in Notation3 en SPARQL 1.2 RL ----------------
+// De aanvraag (een LN-scenario) wordt Turtle; voor SPARQL-RL wordt het dossier één graaf
+// met triple terms. De uitkomst per aanvraag moet in elke taal dezelfde zijn.
+function vergelijkMetAndereTalen(v, lnUitvoer, files) {
+  const doel = $('talen-outcome');
   doel.replaceChildren();
   const ln = new Map();
   for (const zin of antwoorden(lnUitvoer, 'uitkomst')) {
@@ -232,32 +278,42 @@ function vergelijkMetN3(v, lnUitvoer, files) {
     if (m) ln.set(m[1], m[2]);
   }
   let turtle;
+  let dossierTtl;
   try {
     turtle = [...scenarios(files['aanvraag.ln']).values()].join('\n');
+    dossierTtl = dossierNaarTurtle(files['dossier.trig']);
   } catch (error) {
-    badge(doel, `Notation3: aanvraag niet om te zetten (${error.message})`, 'niet-gecontroleerd');
+    badge(doel, `N3 en SPARQL-RL: niet om te zetten (${error.message})`, 'niet-gecontroleerd');
     return;
   }
   const n3Bestand = bestandsnaam(v.n3);
-  const n3 = eyemind(['gemeenschappelijk.n3', n3Bestand, 'aanvraag.ttl', 'dossier.trig'],
-    { 'gemeenschappelijk.n3': gemeenschappelijkN3, [n3Bestand]: v.n3Tekst, 'aanvraag.ttl': turtle, 'dossier.trig': files['dossier.trig'] });
-  if (n3.code !== 0) {
-    badge(doel, `Notation3: ${n3.err.trim() || 'fout'}`, 'niet-gecontroleerd');
-    return;
-  }
-  const prefixes = new Map([...n3.out.matchAll(/^@prefix (\w*): <([^>]+)> \.$/gm)].map((m) => [m[1], m[2]]));
-  const iri = (t) => (t.startsWith('<') ? t.slice(1, -1) : (prefixes.get(t.split(':')[0]) ?? '') + t.split(':').slice(1).join(':'));
-  const n3Uitkomst = new Map();
-  for (const m of n3.out.matchAll(/^(\S+) (\S+) (\S+) \.$/gm)) {
-    if (iri(m[2]) === `${RG}uitkomst`) n3Uitkomst.set(iri(m[1]).replace(EX, ''), iri(m[3]).replace(RG, ''));
-  }
-  const aanvragen = [...new Set([...ln.keys(), ...n3Uitkomst.keys()])].sort();
-  for (const a of aanvragen) {
-    const zelfde = ln.get(a) === n3Uitkomst.get(a);
-    badge(doel, zelfde
-      ? `✔ Notation3: ${a} ${n3Uitkomst.get(a)}, zoals in Logisch Nederlands`
-      : `✘ Notation3: ${a} ${n3Uitkomst.get(a) ?? 'geen uitkomst'}, Logisch Nederlands: ${ln.get(a) ?? 'geen uitkomst'}`,
-    zelfde ? 'gecontroleerd' : 'niet-gecontroleerd');
+  const srlBestand = bestandsnaam(v.srl);
+  const talen = {
+    'Notation3': () => eyemind(['gemeenschappelijk.n3', n3Bestand, 'aanvraag.ttl', 'dossier.trig'],
+      { 'gemeenschappelijk.n3': gemeenschappelijkN3, [n3Bestand]: v.n3Tekst, 'aanvraag.ttl': turtle, 'dossier.trig': files['dossier.trig'] }),
+    // In de browser wordt de import van de gedeelde logica ingevoegd.
+    'SPARQL-RL': () => eyemind([srlBestand, 'aanvraag.ttl', 'dossier.ttl'], {
+      [srlBestand]: v.srlTekst.replace(/^IMPORTS <gemeenschappelijk\.srl>\s*$/m, gemeenschappelijkSrl),
+      'aanvraag.ttl': turtle, 'dossier.ttl': dossierTtl,
+    }),
+  };
+  for (const [taal, uitvoeren] of Object.entries(talen)) {
+    const res = uitvoeren();
+    if (res.code !== 0) {
+      badge(doel, `✘ ${taal}: ${res.err.trim() || 'fout'}`, 'niet-gecontroleerd');
+      continue;
+    }
+    const uitkomst = new Map();
+    for (const feit of uitkomstenUitRdf(res.out)) {
+      const [a, soort, waarde] = feit.split(' ');
+      if (soort === 'uitkomst') uitkomst.set(a, waarde);
+    }
+    const aanvragen = [...new Set([...ln.keys(), ...uitkomst.keys()])].sort();
+    const verschil = aanvragen.filter((a) => ln.get(a) !== uitkomst.get(a));
+    if (!verschil.length) badge(doel, `✔ ${taal}: dezelfde uitkomst als Logisch Nederlands`, 'gecontroleerd');
+    else for (const a of verschil) {
+      badge(doel, `✘ ${taal}: ${a} ${uitkomst.get(a) ?? 'geen uitkomst'}, Logisch Nederlands: ${ln.get(a) ?? 'geen uitkomst'}`, 'niet-gecontroleerd');
+    }
   }
 }
 
@@ -271,7 +327,7 @@ function kiesTab(tab) {
     $(t.getAttribute('aria-controls')).hidden = !actief;
   }
   // CodeMirror meet zich opnieuw zodra zijn paneel zichtbaar is.
-  tabEditors[tab.getAttribute('aria-controls')].refresh();
+  for (const e of tabEditors[tab.getAttribute('aria-controls')]) e.refresh();
 }
 for (const tab of tabs) {
   tab.addEventListener('click', () => kiesTab(tab));

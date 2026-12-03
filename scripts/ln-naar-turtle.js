@@ -43,3 +43,22 @@ export function scenarios(text) {
   return out;
 }
 
+
+// De uitkomst en de status per deelvoorwaarde uit de afgeleide triples van een regel in
+// N3 of SPARQL-RL (Turtle-uitvoer van eyemind, één triple per regel), als
+// "aanvraag uitkomst waarde" en "aanvraag status voorwaarde".
+export function uitkomstenUitRdf(output) {
+  const prefixes = new Map();
+  for (const m of output.matchAll(/^(?:@prefix|PREFIX) (\w*): <([^>]+)>/gm)) prefixes.set(m[1], m[2]);
+  const iri = (t) => (t.startsWith('<') ? t.slice(1, -1) : (prefixes.get(t.split(':')[0]) ?? '') + t.split(':').slice(1).join(':'));
+  const local = (t) => iri(t).replace(RG, '').replace(EX, '');
+  const set = new Set();
+  for (const line of output.split('\n')) {
+    const m = line.match(/^(\S+) (\S+) (\S+) \.$/);
+    if (!m || !iri(m[2]).startsWith(RG)) continue;
+    const p = iri(m[2]).slice(RG.length);
+    if (p === 'uitkomst') set.add(`${local(m[1])} uitkomst ${local(m[3])}`);
+    else if (['aangetoond', 'weerlegd', 'tegenstrijdig', 'open'].includes(p)) set.add(`${local(m[1])} ${p} ${local(m[3])}`);
+  }
+  return set;
+}
