@@ -400,7 +400,7 @@ terms van hetzelfde bewijsstuk:
 ?b rg:bevat &lt;&lt;( ?e handicap:betrokkene ?p )>> , &lt;&lt;( ?e ?eig ?w )>>
 </pre>
 
-Het testgeval Bo (`regels/parkeerkaart.evaluatie.test.ln`) bewaakt dit: de evaluatie staat in
+Het testgeval Bo (`regels/parkeerkaart.evaluatie.test.le`) bewaakt dit: de evaluatie staat in
 een MAGDA-antwoord, haar percentage enkel in een eigen verklaring, en de aanvraag krijgt
 onvoldoende bewijs. Zie ook <a href="../#invoer">OSLO Regels, Invoer</a> en
 <a href="../#ln-invoer">Invoer lezen uit het dossier</a>.

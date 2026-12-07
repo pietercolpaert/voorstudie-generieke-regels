@@ -1,6 +1,6 @@
 // Toekenningsregel: parkeerkaart voor personen met een handicap (RegelSpraak v2.3.0).
 //
-// Dezelfde regel als parkeerkaart.ln, in RegelSpraak, om beide talen naast elkaar te leggen.
+// Dezelfde regel als parkeerkaart.le, in RegelSpraak, om beide talen naast elkaar te leggen.
 //
 // Juridische basis: Ministerieel besluit van 7 mei 1999 betreffende de parkeerkaart voor
 // personen met een handicap (numac 1999022429), art. 1, 1°.
@@ -20,7 +20,7 @@
 //   grond oorlogsinvaliditeit                 h)         01-01-2000    MB 7 mei 1999
 //   grond BelRAI na pensioenleeftijd          i)         15-10-2026    MB 16 september 2026
 //
-// Niet uitdrukbaar in RegelSpraak, wel in parkeerkaart.ln:
+// Niet uitdrukbaar in RegelSpraak, wel in parkeerkaart.le:
 //  - de vertrouwensbasis: RegelSpraak kent geen bron per feit, dus "telt enkel als het
 //    uit een MAGDA-antwoord komt" moet buiten de regel afgedwongen worden;
 //  - de bevestigingsroute (zero-knowledge-bewijs, gebonden aan aanvraag en drempel);

@@ -5,7 +5,7 @@
 # steunen op scores en attesten zoals die uit een MAGDA-dossier komen.
 #
 # Dit bestand beschrijft twee regels en twee beslissingen. De uitvoerbare vorm
-# staat in regels/*.ln, dossiers en bewijzen van de beslissingen in beslissingen/.
+# staat in regels/*.le, dossiers en bewijzen van de beslissingen in beslissingen/.
 #
 # Juridische bronnen zijn echte ELI's (nagekeken 2026-12-01). Omdat het Belgisch
 # Staatsblad en EUR-Lex geen ELI per punt uitgeven, zijn artikels en punten
@@ -59,7 +59,7 @@ ex:regel-parkeerkaart a regels:Regel ;
 # testgevallen dezelfde uitkomsten geven.
 ex:parkeerkaart-ln a regels:Uitdrukking ;
     regels:regeltaal regels:LogischNederlands ;
-    regels:bestand <regels/parkeerkaart.ln> ;
+    regels:bestand <regels/parkeerkaart.le> ;
     regels:equivalentMet ex:parkeerkaart-n3 , ex:parkeerkaart-srl .
 
 # Dezelfde regel in Notation3, uit twee bestanden die samen geladen worden. npm test
@@ -264,7 +264,7 @@ ex:dc-belrai a regels:Deelconditie ;
 # --- Uitvoer ---
 
 ex:uitvoer-parkeerkaart a regels:Uitvoer ;
-    regels:naamInUitdrukking "uitkomst" ;   # de vraag in parkeerkaart.ln
+    regels:naamInUitdrukking "uitkomst" ;   # de vraag in parkeerkaart.le
     regels:shape ex:ToekenningShape .
 
 ex:ToekenningShape a sh:NodeShape ;
@@ -298,7 +298,7 @@ ex:regel-europese-handicapkaart a regels:Regel ;
 
 ex:europese-handicapkaart-ln a regels:Uitdrukking ;
     regels:regeltaal regels:LogischNederlands ;
-    regels:bestand <regels/europese-handicapkaart.ln> ;
+    regels:bestand <regels/europese-handicapkaart.le> ;
     regels:equivalentMet ex:europese-handicapkaart-n3 , ex:europese-handicapkaart-srl .
 
 ex:europese-handicapkaart-n3 a regels:Uitdrukking ;
@@ -414,9 +414,9 @@ ex:attestcontroleur
 #################################################################
 # Beslissing 1: An, berekend uit een MAGDA-antwoord
 #
-#   eyemind regels/parkeerkaart.ln beslissingen/aanvraag-an.ln beslissingen/aanvraag-an.trig
+#   eyemind regels/parkeerkaart.le beslissingen/aanvraag-an.le beslissingen/aanvraag-an.trig
 #   eyemind --check-proof beslissingen/aanvraag-an.proof.js \
-#           regels/parkeerkaart.ln beslissingen/aanvraag-an.ln beslissingen/aanvraag-an.trig
+#           regels/parkeerkaart.le beslissingen/aanvraag-an.le beslissingen/aanvraag-an.trig
 #################################################################
 
 ex:beslissing-an a regels:Beslissing ;
@@ -431,19 +431,19 @@ ex:beslissing-an a regels:Beslissing ;
         regels:bewijsformaat regels:EyemindBewijs ;
         regels:bestand <beslissingen/aanvraag-an.proof.js> ;
         regels:digest "sha256-/SOeCwmJ9FRPNggsbX47sb79Zc5+G9T0lf4XAQJCqmA=" ;
-        regels:uitgevoerdMet "eyemind 0.9.46"
+        regels:uitgevoerdMet "eyemind 0.9.71"
     ] ;
     # Om de beslissing exact te herhalen: de uitdrukking, de invoer en de validatie,
     # elk met de SHA-256 van het bestand (npm test controleert deze digests).
     regels:volgensUitdrukking [
         a regels:Uitdrukking ;
         regels:regeltaal regels:LogischNederlands ;
-        regels:bestand <regels/parkeerkaart.ln> ;
-        regels:digest "sha256-PDJYBAqOt+sISvMjeg25RU4KhfW+rpnosdf6csz2HrY="
+        regels:bestand <regels/parkeerkaart.le> ;
+        regels:digest "sha256-/RMBFRSCGDp+Dn0RpyZvRBjBIKQyQDHcSqNCIrfhnFA="
     ] ;
     regels:gebruikteInvoer [
-        regels:bestand <beslissingen/aanvraag-an.ln> ;
-        regels:digest "sha256-c1TqH8FTRMcD08oUcnK9kivyrekfDfwdz8Nk71K/Hbo="
+        regels:bestand <beslissingen/aanvraag-an.le> ;
+        regels:digest "sha256-+cog50OMU7ShazKNT8EF/G7uq1V1ZOXTebWNwsEe5Cs="
     ] , [
         regels:bestand <beslissingen/aanvraag-an.trig> ;
         regels:digest "sha256-YzXiAgPa9Kyx2hNZ6P7KePEVBA+6PRqlpBY4Ae2wcW4="
@@ -467,9 +467,9 @@ ex:beslissing-an a regels:Beslissing ;
 #################################################################
 # Beslissing 2: Bart, bewezen zonder zijn score te delen
 #
-#   eyemind regels/parkeerkaart.ln beslissingen/aanvraag-bart.ln beslissingen/aanvraag-bart.trig
+#   eyemind regels/parkeerkaart.le beslissingen/aanvraag-bart.le beslissingen/aanvraag-bart.trig
 #   eyemind --check-proof beslissingen/aanvraag-bart.proof.js \
-#           regels/parkeerkaart.ln beslissingen/aanvraag-bart.ln beslissingen/aanvraag-bart.trig
+#           regels/parkeerkaart.le beslissingen/aanvraag-bart.le beslissingen/aanvraag-bart.trig
 #################################################################
 
 ex:beslissing-bart a regels:Beslissing ;
@@ -484,19 +484,19 @@ ex:beslissing-bart a regels:Beslissing ;
         regels:bewijsformaat regels:EyemindBewijs ;
         regels:bestand <beslissingen/aanvraag-bart.proof.js> ;
         regels:digest "sha256-UE2RwEXRFhCfdINMHNYlJBUifWfxVljyQjJdxARzv/w=" ;
-        regels:uitgevoerdMet "eyemind 0.9.46"
+        regels:uitgevoerdMet "eyemind 0.9.71"
     ] ;
     # Om de beslissing exact te herhalen: de uitdrukking, de invoer en de validatie,
     # elk met de SHA-256 van het bestand (npm test controleert deze digests).
     regels:volgensUitdrukking [
         a regels:Uitdrukking ;
         regels:regeltaal regels:LogischNederlands ;
-        regels:bestand <regels/parkeerkaart.ln> ;
-        regels:digest "sha256-PDJYBAqOt+sISvMjeg25RU4KhfW+rpnosdf6csz2HrY="
+        regels:bestand <regels/parkeerkaart.le> ;
+        regels:digest "sha256-/RMBFRSCGDp+Dn0RpyZvRBjBIKQyQDHcSqNCIrfhnFA="
     ] ;
     regels:gebruikteInvoer [
-        regels:bestand <beslissingen/aanvraag-bart.ln> ;
-        regels:digest "sha256-7D+0LbREl3v92+vlU7DDFiPxUExk0EIwSZkJ6VbeeEQ="
+        regels:bestand <beslissingen/aanvraag-bart.le> ;
+        regels:digest "sha256-41ZE4UCTIs9JfZnsy3gOR9IxYGDlS6LbJsqdDf4hcOQ="
     ] , [
         regels:bestand <beslissingen/aanvraag-bart.trig> ;
         regels:digest "sha256-r6LAIzf5JWfJHw1H1MQiOuASKm3eu7NcWZpirAtFUC0="

@@ -15,7 +15,7 @@
 % erkenningen meetellen (FOD, VAPH, zorgtoeslag) is VEREENVOUDIGD naar
 % vlaanderen.be. Bron- en controleurnamen zijn fictief.
 %
-% Zelfde twee routes als in parkeerkaart.ln:
+% Zelfde twee routes als in parkeerkaart.le:
 %  1. De erkenning staat in een bewijsstuk (named graph) van een RDF-dossier;
 %     per erkenning bepaalt een kader welke soort bewijsstuk toegelaten is.
 %  2. De burger dient een bewijsreferentie in; een toegelaten controleur
@@ -24,6 +24,8 @@
 %
 % Wat het dossier over een bewijsstuk zegt (soort, controleur) telt alleen als
 % het in de standaardgraaf staat.
+
+de doeltaal is: prolog.
 
 de sjablonen zijn:
     *een aanvraag* is ingediend door *een persoon* voor *een regeling*,

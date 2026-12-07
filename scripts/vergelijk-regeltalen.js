@@ -1,4 +1,4 @@
-// Vergelijkt de regels in Logisch Nederlands (regels/*.ln) met hun versies in
+// Vergelijkt de regels in Logisch Nederlands (regels/*.le) met hun versies in
 // Notation3 (regels/*.n3) en SPARQL 1.2 RL (regels/*.srl), op dezelfde aanvragen en
 // dossiers.
 //
@@ -43,17 +43,17 @@ function lnResultaten(output) {
 export function vergelijk() {
   const { voorbeelden } = JSON.parse(readFileSync(path.join(root, 'voorbeelden', 'voorbeelden.json'), 'utf8'));
   const gevallen = [
-    ['parkeerkaart', 'regels/parkeerkaart.test.ln', 'regels/parkeerkaart.test.trig'],
-    ['parkeerkaart', 'regels/parkeerkaart.samenhang.test.ln', 'regels/parkeerkaart.test.trig'],
-    ['parkeerkaart', 'regels/parkeerkaart.evaluatie.test.ln', 'regels/parkeerkaart.test.trig'],
-    ['europese-handicapkaart', 'regels/europese-handicapkaart.test.ln', 'regels/europese-handicapkaart.test.trig'],
-    ...voorbeelden.map((v) => [path.basename(v.regel, '.ln'), v.aanvraag, v.dossier]),
+    ['parkeerkaart', 'regels/parkeerkaart.test.le', 'regels/parkeerkaart.test.trig'],
+    ['parkeerkaart', 'regels/parkeerkaart.samenhang.test.le', 'regels/parkeerkaart.test.trig'],
+    ['parkeerkaart', 'regels/parkeerkaart.evaluatie.test.le', 'regels/parkeerkaart.test.trig'],
+    ['europese-handicapkaart', 'regels/europese-handicapkaart.test.le', 'regels/europese-handicapkaart.test.trig'],
+    ...voorbeelden.map((v) => [path.basename(v.regel, '.le'), v.aanvraag, v.dossier]),
   ];
   const tmp = mkdtempSync(path.join(tmpdir(), 'vergelijk-regeltalen-'));
   const verslag = [];
   try {
     for (const [regel, aanvraag, dossier] of gevallen) {
-      const ln = lnResultaten(run([`regels/${regel}.ln`, aanvraag, dossier]));
+      const ln = lnResultaten(run([`regels/${regel}.le`, aanvraag, dossier]));
       const dossierTtl = path.join(tmp, 'dossier.ttl');
       writeFileSync(dossierTtl, dossierNaarTurtle(readFileSync(path.join(root, dossier), 'utf8')));
       for (const [scenario, ttl] of scenarios(readFileSync(path.join(root, aanvraag), 'utf8'))) {

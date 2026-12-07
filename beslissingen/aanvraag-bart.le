@@ -1,7 +1,9 @@
 % Aanvraag van Bart. Bart deelt geen score: hij dient een zero-knowledge-bewijs
 % in. De bevestiging van de Attestcontroleur staat als named graph in
 % aanvraag-bart.trig. Uitvoeren met:
-%   eyemind ../regels/parkeerkaart.ln aanvraag-bart.ln aanvraag-bart.trig
+%   eyemind ../regels/parkeerkaart.le aanvraag-bart.le aanvraag-bart.trig
+
+de doeltaal is: prolog.
 
 scenario aanvraag-bart is:
     ex:aanvraag-Bart is ingediend door ex:Bart voor Parkeerkaart-1999.

@@ -1,12 +1,15 @@
-% Testgevallen voor evaluaties (handicap:Evaluatie) in parkeerkaart.ln, met het
-% testdossier parkeerkaart.test.trig. Apart van parkeerkaart.test.ln, zodat elke
+% Testgevallen voor evaluaties (handicap:Evaluatie) in parkeerkaart.le, met het
+% testdossier parkeerkaart.test.trig. Apart van parkeerkaart.test.le, zodat elke
 % run binnen de standaardlimiet van eyemind blijft. Uitvoeren met:
-%   eyemind parkeerkaart.ln parkeerkaart.evaluatie.test.ln parkeerkaart.test.trig
+%   eyemind parkeerkaart.le parkeerkaart.evaluatie.test.le parkeerkaart.test.trig
+
+de doeltaal is: prolog.
 
 % ---------------------------------------------------------------------------
 % Evaluaties: een evaluatie en haar resultaat tellen enkel samen, uit hetzelfde
 % toegelaten bewijsstuk.
 % ---------------------------------------------------------------------------
+
 scenario evaluaties is:
 
     % Bo: het MAGDA-antwoord zegt dat de evaluatie Bo betreft; het percentage van

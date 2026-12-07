@@ -389,7 +389,7 @@ regels:validatierapport a rdf:Property ;
 
 regels:uitgevoerdMet a rdf:Property ;
     rdfs:label "uitgevoerd met"@nl , "executed with"@en ;
-    rdfs:comment "De engine en haar versie waarmee het bewijs gemaakt werd, bv. \"eyemind 0.9.46\". Een controle van het bewijs gebruikt dezelfde versie."@nl ;
+    rdfs:comment "De engine en haar versie waarmee het bewijs gemaakt werd, bv. \"eyemind 0.9.71\". Een controle van het bewijs gebruikt dezelfde versie."@nl ;
     rdfs:domain regels:Bewijs ;
     rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/regels> .
 
@@ -467,7 +467,7 @@ regels:Regeltaal a skos:ConceptScheme ;
 regels:LogischNederlands a skos:Concept ;
     skos:inScheme regels:Regeltaal ;
     skos:prefLabel "Logisch Nederlands"@nl ;
-    rdfs:seeAlso <https://eyereasoner.github.io/eyemind/LN-SPEC> .
+    rdfs:seeAlso <https://eyereasoner.github.io/eyemind/LE-LANGUAGES#logisch-nederlands> .
 
 regels:RegelSpraak a skos:Concept ;
     skos:inScheme regels:Regeltaal ;

@@ -1,3 +1,5 @@
+de doeltaal is: prolog.
+
 scenario aanvragen-omer is:
     % Dezelfde gegevens, twee peildata rond de inwerkingtreding van categorie i).
     ex:aanvraag-Omer-oktober-14 is ingediend door ex:Omer voor Parkeerkaart-1999.

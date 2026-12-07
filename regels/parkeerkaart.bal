@@ -3,7 +3,7 @@
 //
 // ONTWERP, NIET UITGEVOERD. Er is geen open implementatie van BAL: regels in BAL draaien
 // enkel in de decision engine van IBM ODM (via IRL of ARL). Dit bestand legt de regel
-// naast parkeerkaart.ln en parkeerkaart.n3.
+// naast parkeerkaart.le en parkeerkaart.n3.
 //
 // Een ODM-regelproject bestaat uit meerdere artefacten. Ze staan hier samen, als tekst:
 //   1. het Business Object Model (BOM) met zijn verwoording (vocabulary);

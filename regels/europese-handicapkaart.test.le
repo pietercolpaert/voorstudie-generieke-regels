@@ -1,6 +1,8 @@
-% Testgevallen voor europese-handicapkaart.ln. De erkenningen staan als named graphs
+% Testgevallen voor europese-handicapkaart.le. De erkenningen staan als named graphs
 % en de bevestigingen staan als named graphs in europese-handicapkaart.test.trig. Uitvoeren met:
-%   eyemind europese-handicapkaart.ln europese-handicapkaart.test.ln europese-handicapkaart.test.trig
+%   eyemind europese-handicapkaart.le europese-handicapkaart.test.le europese-handicapkaart.test.trig
+
+de doeltaal is: prolog.
 
 scenario proefaanvragen is:
 

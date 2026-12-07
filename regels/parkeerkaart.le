@@ -53,6 +53,8 @@
 %
 % Bron- en controleurnamen zijn fictief.
 
+de doeltaal is: prolog.
+
 de sjablonen zijn:
     *een aanvraag* is ingediend door *een persoon* voor *een regeling*,
     *een aanvraag* heeft als peildatum *een datum*,
@@ -390,7 +392,6 @@ de kennisbank parkeerkaart bevat:
         en de deelconditie is de deelvoorwaarde de voorwaarde
         en de bevestiging heeft toetsparameters een rdf-lijst in de bevestiging
         en de rdf-lijst stelt in de bevestiging de lijst de parameters voor.
-
 
     % --- Weerlegging: een toegelaten gegeven dat de deelvoorwaarde niet haalt ---
     % Een bevestiging kan een deelvoorwaarde enkel aantonen, nooit weerleggen.

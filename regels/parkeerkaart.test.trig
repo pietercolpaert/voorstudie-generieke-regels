@@ -1,4 +1,4 @@
-# Testdossier voor parkeerkaart.ln: één named graph per bewijsstuk.
+# Testdossier voor parkeerkaart.le: één named graph per bewijsstuk.
 #
 # Graafnamen zijn blank nodes: hun triples gelden enkel binnen deze uitwisseling.
 # Het label draagt geen betekenis en is alleen leesbaar voor wie het dossier naleest.
@@ -7,7 +7,7 @@
 # bestand, dus die triples en de graaf moeten in hetzelfde bestand staan.
 #
 # Uitvoeren met:
-#   eyemind parkeerkaart.ln parkeerkaart.test.ln parkeerkaart.test.trig
+#   eyemind parkeerkaart.le parkeerkaart.test.le parkeerkaart.test.trig
 
 @prefix ex:     <https://example.org/> .
 @prefix handicap: <https://example.org/data.vlaanderen.be/ns/handicap#> .

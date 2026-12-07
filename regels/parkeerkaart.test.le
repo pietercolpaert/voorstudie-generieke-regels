@@ -1,12 +1,15 @@
-% Testgevallen voor parkeerkaart.ln. De gegevens van de personen staan als named
+% Testgevallen voor parkeerkaart.le. De gegevens van de personen staan als named
 % graphs in parkeerkaart.test.trig, net als de bevestigingen van de controleurs; dit
 % bestand bevat de aanvragen, hun peildatum en de ingediende bewijsreferenties. Uitvoeren met:
-%   eyemind parkeerkaart.ln parkeerkaart.test.ln parkeerkaart.test.trig
+%   eyemind parkeerkaart.le parkeerkaart.test.le parkeerkaart.test.trig
+
+de doeltaal is: prolog.
 
 % ---------------------------------------------------------------------------
 % Alle categorieën en beide routes, op peildatum 2026-12-01.
 % Eén scenario, zodat ook hergebruik van een bewijs over aanvragen heen getest wordt.
 % ---------------------------------------------------------------------------
+
 scenario proefaanvragen is:
 
     % a) An: percentage uit een MAGDA-antwoord, boven de drempel.
@@ -126,7 +129,6 @@ scenario proefaanvragen is:
 % ---------------------------------------------------------------------------
 scenario geldigheid is:
 
-
     % Het MB treedt in werking op 2000-01-01.
     ex:aanvraag-An-1999 is ingediend door ex:An voor Parkeerkaart-1999.
     ex:aanvraag-An-1999 heeft als peildatum 1999-12-31.
@@ -188,7 +190,6 @@ scenario hypothetische-opheffing is:
 
     Parkeerkaart-1999 geldt tot en met 2028-06-04.
     verlamming-bovenste-ledematen geldt onder Parkeerkaart-1999 tot en met 2027-12-31.
-
 
     % Laatste dag van de regeling: nog van kracht. Dag erna: niet meer.
     ex:aanvraag-An-laatste-dag is ingediend door ex:An voor Parkeerkaart-1999.

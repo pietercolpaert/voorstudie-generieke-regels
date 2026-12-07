@@ -16,13 +16,13 @@ ex:aanvraag-An van ex:An komt in aanmerking voor de parkeerkaart
                         omdat invaliditeit-minstens geldt onder Parkeerkaart-1999 vanaf 2000-01-01
                         en 2026-12-01 valt na 2000-01-01
                         en het is niet zo dat invaliditeit-minstens geldt onder Parkeerkaart-1999 tot en met een einde en 2026-12-01 valt na het einde
-                en ex:An heeft een blijvende invaliditeit van 85 procent in bnode('aanvraag-an.trig', 'magda-fod-handicap-1')
-                    omdat bnode('aanvraag-an.trig', 'evaluatie-1') betreft ex:An in bnode('aanvraag-an.trig', 'magda-fod-handicap-1')
-                    en bnode('aanvraag-an.trig', 'evaluatie-1') geeft een blijvende invaliditeit van 85 procent in bnode('aanvraag-an.trig', 'magda-fod-handicap-1')
-                en bnode('aanvraag-an.trig', 'magda-fod-handicap-1') is toegelaten onder attest-handicap
-                    omdat bnode('aanvraag-an.trig', 'magda-fod-handicap-1') heeft volgens het dossier de soort ex:vb-magda-fod-handicap
-                        omdat bnode('aanvraag-an.trig', 'magda-fod-handicap-1') is van de soort ex:vb-magda-fod-handicap
-                        en het is niet zo dat bnode('aanvraag-an.trig', 'magda-fod-handicap-1') is van de soort ex:vb-magda-fod-handicap in een graaf
+                en ex:An heeft een blijvende invaliditeit van 85 procent in _:magda-fod-handicap-1
+                    omdat _:evaluatie-1 betreft ex:An in _:magda-fod-handicap-1
+                    en _:evaluatie-1 geeft een blijvende invaliditeit van 85 procent in _:magda-fod-handicap-1
+                en _:magda-fod-handicap-1 is toegelaten onder attest-handicap
+                    omdat _:magda-fod-handicap-1 heeft volgens het dossier de soort ex:vb-magda-fod-handicap
+                        omdat _:magda-fod-handicap-1 is van de soort ex:vb-magda-fod-handicap
+                        en het is niet zo dat _:magda-fod-handicap-1 is van de soort ex:vb-magda-fod-handicap in een graaf
                 en 85 >= 80
             en het is niet zo dat ex:aanvraag-An van ex:An onder Parkeerkaart-1999 weerlegt invaliditeit-minstens via een bewijsstuk.
 
@@ -40,13 +40,13 @@ ex:aanvraag-An van ex:An onder Parkeerkaart-1999 toont invaliditeit-minstens aan
             omdat invaliditeit-minstens geldt onder Parkeerkaart-1999 vanaf 2000-01-01
             en 2026-12-01 valt na 2000-01-01
             en het is niet zo dat invaliditeit-minstens geldt onder Parkeerkaart-1999 tot en met een einde en 2026-12-01 valt na het einde
-    en ex:An heeft een blijvende invaliditeit van 85 procent in bnode('aanvraag-an.trig', 'magda-fod-handicap-1')
-        omdat bnode('aanvraag-an.trig', 'evaluatie-1') betreft ex:An in bnode('aanvraag-an.trig', 'magda-fod-handicap-1')
-        en bnode('aanvraag-an.trig', 'evaluatie-1') geeft een blijvende invaliditeit van 85 procent in bnode('aanvraag-an.trig', 'magda-fod-handicap-1')
-    en bnode('aanvraag-an.trig', 'magda-fod-handicap-1') is toegelaten onder attest-handicap
-        omdat bnode('aanvraag-an.trig', 'magda-fod-handicap-1') heeft volgens het dossier de soort ex:vb-magda-fod-handicap
-            omdat bnode('aanvraag-an.trig', 'magda-fod-handicap-1') is van de soort ex:vb-magda-fod-handicap
-            en het is niet zo dat bnode('aanvraag-an.trig', 'magda-fod-handicap-1') is van de soort ex:vb-magda-fod-handicap in een graaf
+    en ex:An heeft een blijvende invaliditeit van 85 procent in _:magda-fod-handicap-1
+        omdat _:evaluatie-1 betreft ex:An in _:magda-fod-handicap-1
+        en _:evaluatie-1 geeft een blijvende invaliditeit van 85 procent in _:magda-fod-handicap-1
+    en _:magda-fod-handicap-1 is toegelaten onder attest-handicap
+        omdat _:magda-fod-handicap-1 heeft volgens het dossier de soort ex:vb-magda-fod-handicap
+            omdat _:magda-fod-handicap-1 is van de soort ex:vb-magda-fod-handicap
+            en het is niet zo dat _:magda-fod-handicap-1 is van de soort ex:vb-magda-fod-handicap in een graaf
     en 85 >= 80.
 
 % vraag ontbrekend bij scenario aanvraag-an
@@ -70,13 +70,13 @@ ex:aanvraag-An van ex:An onder Parkeerkaart-1999 heeft als uitkomst toegekend
                         omdat invaliditeit-minstens geldt onder Parkeerkaart-1999 vanaf 2000-01-01
                         en 2026-12-01 valt na 2000-01-01
                         en het is niet zo dat invaliditeit-minstens geldt onder Parkeerkaart-1999 tot en met een einde en 2026-12-01 valt na het einde
-                en ex:An heeft een blijvende invaliditeit van 85 procent in bnode('aanvraag-an.trig', 'magda-fod-handicap-1')
-                    omdat bnode('aanvraag-an.trig', 'evaluatie-1') betreft ex:An in bnode('aanvraag-an.trig', 'magda-fod-handicap-1')
-                    en bnode('aanvraag-an.trig', 'evaluatie-1') geeft een blijvende invaliditeit van 85 procent in bnode('aanvraag-an.trig', 'magda-fod-handicap-1')
-                en bnode('aanvraag-an.trig', 'magda-fod-handicap-1') is toegelaten onder attest-handicap
-                    omdat bnode('aanvraag-an.trig', 'magda-fod-handicap-1') heeft volgens het dossier de soort ex:vb-magda-fod-handicap
-                        omdat bnode('aanvraag-an.trig', 'magda-fod-handicap-1') is van de soort ex:vb-magda-fod-handicap
-                        en het is niet zo dat bnode('aanvraag-an.trig', 'magda-fod-handicap-1') is van de soort ex:vb-magda-fod-handicap in een graaf
+                en ex:An heeft een blijvende invaliditeit van 85 procent in _:magda-fod-handicap-1
+                    omdat _:evaluatie-1 betreft ex:An in _:magda-fod-handicap-1
+                    en _:evaluatie-1 geeft een blijvende invaliditeit van 85 procent in _:magda-fod-handicap-1
+                en _:magda-fod-handicap-1 is toegelaten onder attest-handicap
+                    omdat _:magda-fod-handicap-1 heeft volgens het dossier de soort ex:vb-magda-fod-handicap
+                        omdat _:magda-fod-handicap-1 is van de soort ex:vb-magda-fod-handicap
+                        en het is niet zo dat _:magda-fod-handicap-1 is van de soort ex:vb-magda-fod-handicap in een graaf
                 en 85 >= 80
             en het is niet zo dat ex:aanvraag-An van ex:An onder Parkeerkaart-1999 weerlegt invaliditeit-minstens via een bewijsstuk.
 
@@ -95,13 +95,13 @@ ex:aanvraag-An van ex:An onder Parkeerkaart-1999 geeft voor invaliditeit-minsten
                 omdat invaliditeit-minstens geldt onder Parkeerkaart-1999 vanaf 2000-01-01
                 en 2026-12-01 valt na 2000-01-01
                 en het is niet zo dat invaliditeit-minstens geldt onder Parkeerkaart-1999 tot en met een einde en 2026-12-01 valt na het einde
-        en ex:An heeft een blijvende invaliditeit van 85 procent in bnode('aanvraag-an.trig', 'magda-fod-handicap-1')
-            omdat bnode('aanvraag-an.trig', 'evaluatie-1') betreft ex:An in bnode('aanvraag-an.trig', 'magda-fod-handicap-1')
-            en bnode('aanvraag-an.trig', 'evaluatie-1') geeft een blijvende invaliditeit van 85 procent in bnode('aanvraag-an.trig', 'magda-fod-handicap-1')
-        en bnode('aanvraag-an.trig', 'magda-fod-handicap-1') is toegelaten onder attest-handicap
-            omdat bnode('aanvraag-an.trig', 'magda-fod-handicap-1') heeft volgens het dossier de soort ex:vb-magda-fod-handicap
-                omdat bnode('aanvraag-an.trig', 'magda-fod-handicap-1') is van de soort ex:vb-magda-fod-handicap
-                en het is niet zo dat bnode('aanvraag-an.trig', 'magda-fod-handicap-1') is van de soort ex:vb-magda-fod-handicap in een graaf
+        en ex:An heeft een blijvende invaliditeit van 85 procent in _:magda-fod-handicap-1
+            omdat _:evaluatie-1 betreft ex:An in _:magda-fod-handicap-1
+            en _:evaluatie-1 geeft een blijvende invaliditeit van 85 procent in _:magda-fod-handicap-1
+        en _:magda-fod-handicap-1 is toegelaten onder attest-handicap
+            omdat _:magda-fod-handicap-1 heeft volgens het dossier de soort ex:vb-magda-fod-handicap
+                omdat _:magda-fod-handicap-1 is van de soort ex:vb-magda-fod-handicap
+                en het is niet zo dat _:magda-fod-handicap-1 is van de soort ex:vb-magda-fod-handicap in een graaf
         en 85 >= 80
     en het is niet zo dat ex:aanvraag-An van ex:An onder Parkeerkaart-1999 weerlegt invaliditeit-minstens via een bewijsstuk.
 

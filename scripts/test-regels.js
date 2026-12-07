@@ -44,7 +44,7 @@ function answers(output, vraag) {
 // 1 en 2: testgevallen per regel.
 for (const [regel, testbestanden] of [['parkeerkaart', ['test', 'samenhang.test', 'evaluatie.test']], ['europese-handicapkaart', ['test']]]) {
   for (const test of testbestanden) {
-    const files = [`regels/${regel}.ln`, `regels/${regel}.${test}.ln`, `regels/${regel}.test.trig`];
+    const files = [`regels/${regel}.le`, `regels/${regel}.${test}.le`, `regels/${regel}.test.trig`];
     const tests = run(files);
     check(`${regel}: ${test}`, tests.code === 0 && !tests.out.includes('% afwijking'), tests.err || tests.out.split('\n').filter((l) => l.includes('afwijking')).join('\n'));
     const proof = run(['--prove-and-check', ...files]);
@@ -65,17 +65,17 @@ for (const voorbeeld of voorbeelden) {
 for (const naam of ['aanvraag-an', 'aanvraag-bart']) {
   const proofFile = `beslissingen/${naam}.proof.js`;
   if (!existsSync(path.join(root, proofFile))) continue;
-  const result = run(['--check-proof', proofFile, 'regels/parkeerkaart.ln', `beslissingen/${naam}.ln`, `beslissingen/${naam}.trig`]);
+  const result = run(['--check-proof', proofFile, 'regels/parkeerkaart.le', `beslissingen/${naam}.le`, `beslissingen/${naam}.trig`]);
   check(`bewijs ${proofFile}`, result.code === 0 && result.out.trim().endsWith("verdict('checked')"), result.err || result.out.slice(-300));
 }
 
 // 5: validatie van het dossier vóór de uitvoering.
 const beschrijving = readFileSync(path.join(root, 'voorbeeld.ttl'), 'utf8');
-const regelIri = { 'regels/parkeerkaart.ln': 'https://example.org/regel-parkeerkaart', 'regels/europese-handicapkaart.ln': 'https://example.org/regel-europese-handicapkaart' };
+const regelIri = { 'regels/parkeerkaart.le': 'https://example.org/regel-parkeerkaart', 'regels/europese-handicapkaart.le': 'https://example.org/regel-europese-handicapkaart' };
 const validaties = [
   // Het testdossier, voor Min (een percentage van -1): de graaf van Min is niet conform;
   // drie grafen zeggen zelf iets wat enkel in de standaardgraaf thuishoort.
-  { regel: 'regels/parkeerkaart.ln', dossier: 'regels/parkeerkaart.test.trig', persoon: 'Min',
+  { regel: 'regels/parkeerkaart.le', dossier: 'regels/parkeerkaart.test.trig', persoon: 'Min',
     geweerd: ['_:bevestiging-zelfverklaard-1', '_:magda-fod-handicap-16', '_:magda-fod-handicap-17', '_:zelfverklaard-1'] },
   ...voorbeelden.map((v) => ({
     regel: v.regel, dossier: v.dossier,

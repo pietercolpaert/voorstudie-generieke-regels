@@ -1,7 +1,9 @@
-% Testgevallen voor de samenhang van deelvoorwaarden in parkeerkaart.ln, met het
-% testdossier parkeerkaart.test.trig. Apart van parkeerkaart.test.ln, zodat elke
+% Testgevallen voor de samenhang van deelvoorwaarden in parkeerkaart.le, met het
+% testdossier parkeerkaart.test.trig. Apart van parkeerkaart.test.le, zodat elke
 % run binnen de standaardlimiet van eyemind blijft. Uitvoeren met:
-%   eyemind parkeerkaart.ln parkeerkaart.samenhang.test.ln parkeerkaart.test.trig
+%   eyemind parkeerkaart.le parkeerkaart.samenhang.test.le parkeerkaart.test.trig
+
+de doeltaal is: prolog.
 
 % ---------------------------------------------------------------------------
 % Samenhang: hoe deelvoorwaarden samen een beslissing vormen, met drie
@@ -9,6 +11,7 @@
 % proefregelingen met dezelfde twee deelvoorwaarden: een waarvoor alle
 % deelvoorwaarden nodig zijn en een waarvoor er een volstaat.
 % ---------------------------------------------------------------------------
+
 scenario samenhang is:
 
     Proef-alle geldt vanaf 2000-01-01.

@@ -1,6 +1,8 @@
 % Aanvraag van An. Zijn gegevens staan als bewijsstuk (named graph) in
 % aanvraag-an.trig. Uitvoeren met:
-%   eyemind ../regels/parkeerkaart.ln aanvraag-an.ln aanvraag-an.trig
+%   eyemind ../regels/parkeerkaart.le aanvraag-an.le aanvraag-an.trig
+
+de doeltaal is: prolog.
 
 scenario aanvraag-an is:
     ex:aanvraag-An is ingediend door ex:An voor Parkeerkaart-1999.

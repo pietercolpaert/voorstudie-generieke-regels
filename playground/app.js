@@ -194,7 +194,7 @@ function toon(index) {
   inline($('note-dossier'), v.stappen.dossier);
   inline($('note-aanvraag'), v.stappen.aanvraag);
   inline($('note-beslissing'), v.stappen.beslissing);
-  $('regel-hint').textContent = bestandsnaam(v.regel).replace(/\.ln$/, '');
+  $('regel-hint').textContent = bestandsnaam(v.regel).replace(/\.le$/, '');
   for (const [id, pad] of [['link-ln', v.regel], ['link-n3', v.n3], ['link-n3-gedeeld', 'regels/gemeenschappelijk.n3'],
     ['link-srl', v.srl], ['link-srl-gedeeld', 'regels/gemeenschappelijk.srl'], ['link-rgs', v.rgs], ['link-bal', v.bal], ['link-dossier', v.dossier]]) {
     $(id).textContent = bestandsnaam(pad);
@@ -226,10 +226,10 @@ function beslis() {
   const regel = bestandsnaam(v.regel);
   const files = {
     [regel]: v.regelTekst,
-    'aanvraag.ln': aanvraagEditor.getValue(),
+    'aanvraag.le': aanvraagEditor.getValue(),
     'dossier.trig': dossierEditor.getValue(),
   };
-  const inputs = [regel, 'aanvraag.ln', 'dossier.trig'];
+  const inputs = [regel, 'aanvraag.le', 'dossier.trig'];
   setStatus('Bezig met beslissen…', 'busy');
   // Even wachten zodat de status getekend wordt voor de berekening start.
   setTimeout(() => {
@@ -280,7 +280,7 @@ function vergelijkMetAndereTalen(v, lnUitvoer, files) {
   let turtle;
   let dossierTtl;
   try {
-    turtle = [...scenarios(files['aanvraag.ln']).values()].join('\n');
+    turtle = [...scenarios(files['aanvraag.le']).values()].join('\n');
     dossierTtl = dossierNaarTurtle(files['dossier.trig']);
   } catch (error) {
     badge(doel, `N3 en SPARQL-RL: niet om te zetten (${error.message})`, 'niet-gecontroleerd');

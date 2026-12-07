@@ -1,5 +1,5 @@
 # Gemeenschappelijke logica voor regels in Notation3 (N3), naast de versies in
-# Logisch Nederlands (regels/*.ln). Wordt samen met een regel geladen:
+# Logisch Nederlands (regels/*.le). Wordt samen met een regel geladen:
 #
 #   eyemind regels/gemeenschappelijk.n3 regels/parkeerkaart.n3 AANVRAAG.ttl DOSSIER.trig
 #

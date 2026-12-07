@@ -159,7 +159,7 @@ ex:regel-parkeerkaart a regels:Regel ;
 
 ex:parkeerkaart-ln a regels:Uitdrukking ;
     regels:regeltaal regels:LogischNederlands ;
-    regels:bestand &lt;regels/parkeerkaart.ln> ;
+    regels:bestand &lt;regels/parkeerkaart.le> ;
     regels:equivalentMet ex:parkeerkaart-n3 .
 
 ex:parkeerkaart-n3 a regels:Uitdrukking ;
@@ -557,8 +557,9 @@ volledig RDF.
 
 Deze sectie beschrijft hoe een [=auteur=] een regel in Logisch Nederlands schrijft zodat ze aan
 deze specificatie voldoet. De taal zelf is beschreven in de
-[LN-specificatie](https://eyereasoner.github.io/eyemind/LN-SPEC). Deze sectie vereist
-eyemind 0.9.46 of later.
+[LN-specificatie](https://eyereasoner.github.io/eyemind/LE-LANGUAGES#logisch-nederlands). Een regel staat in een `.le`-bestand dat
+zijn taal aangeeft met de openingszin `de doeltaal is: prolog.` (eventueel na commentaar).
+Deze sectie vereist eyemind 0.9.71 of later.
 
 ## Opbouw van het bestand ## {#ln-opbouw}
 
@@ -658,7 +659,7 @@ een persoon heeft een blijvende invaliditeit van een percentage procent in een b
     en de evaluatie geeft een blijvende invaliditeit van het percentage procent in het bewijsstuk.
 </pre>
 
-De testgevallen in `regels/parkeerkaart.evaluatie.test.ln` bewaken dit (Bo).
+De testgevallen in `regels/parkeerkaart.evaluatie.test.le` bewaken dit (Bo).
 
 ## Vertrouwenskaders ## {#ln-kaders}
 
@@ -801,12 +802,12 @@ Elke regel **MOET** testgevallen hebben als LN-scenario's met verwachte antwoord
 * een bewijsstuk dat niet conform is aan de shape van zijn invoer (in de validatie).
 
 <pre>
-eyemind regels/parkeerkaart.ln regels/parkeerkaart.test.ln regels/parkeerkaart.test.trig
+eyemind regels/parkeerkaart.le regels/parkeerkaart.test.le regels/parkeerkaart.test.trig
 </pre>
 
 Een testrun slaagt als er geen regel `% afwijking:` in de uitvoer staat. eyemind begrenst het
 redeneerwerk per run (standaard een miljoen inferenties); testgevallen **MOGEN** daarom over
-meerdere bestanden verdeeld worden, zoals `regels/parkeerkaart.samenhang.test.ln`.
+meerdere bestanden verdeeld worden, zoals `regels/parkeerkaart.samenhang.test.le`.
 
 
 # Een beslissing nemen en bewijzen # {#beslissen}
@@ -818,15 +819,15 @@ bewijs maken.
 <pre>
 node scripts/valideer-dossier.js https://example.org/regel-parkeerkaart beslissingen/aanvraag-an.trig https://example.org/An > aanvraag-an.validatie.txt
 
-eyemind           regels/parkeerkaart.ln beslissingen/aanvraag-an.ln beslissingen/aanvraag-an.trig
-eyemind --explain regels/parkeerkaart.ln beslissingen/aanvraag-an.ln beslissingen/aanvraag-an.trig
-eyemind --proof   regels/parkeerkaart.ln beslissingen/aanvraag-an.ln beslissingen/aanvraag-an.trig > aanvraag-an.proof.js
+eyemind           regels/parkeerkaart.le beslissingen/aanvraag-an.le beslissingen/aanvraag-an.trig
+eyemind --explain regels/parkeerkaart.le beslissingen/aanvraag-an.le beslissingen/aanvraag-an.trig
+eyemind --proof   regels/parkeerkaart.le beslissingen/aanvraag-an.le beslissingen/aanvraag-an.trig > aanvraag-an.proof.js
 </pre>
 
 Een derde controleert het bewijs met dezelfde invoer:
 
 <pre>
-eyemind --check-proof aanvraag-an.proof.js regels/parkeerkaart.ln beslissingen/aanvraag-an.ln beslissingen/aanvraag-an.trig
+eyemind --check-proof aanvraag-an.proof.js regels/parkeerkaart.le beslissingen/aanvraag-an.le beslissingen/aanvraag-an.trig
 </pre>
 
 Het controlerapport eindigt met `verdict('checked')` als het bewijs klopt. Het bewijs zegt dat
@@ -871,9 +872,9 @@ ex:beslissing-an a regels:Beslissing ;
     regels:bewijs [ regels:bewijsformaat regels:EyemindBewijs ;
         regels:bestand &lt;beslissingen/aanvraag-an.proof.js> ;
         regels:digest "sha256-…" ;
-        regels:uitgevoerdMet "eyemind 0.9.46" ] ;
-    regels:volgensUitdrukking [ regels:bestand &lt;regels/parkeerkaart.ln> ; regels:digest "sha256-…" ] ;
-    regels:gebruikteInvoer [ regels:bestand &lt;beslissingen/aanvraag-an.ln> ; regels:digest "sha256-…" ] ,
+        regels:uitgevoerdMet "eyemind 0.9.71" ] ;
+    regels:volgensUitdrukking [ regels:bestand &lt;regels/parkeerkaart.le> ; regels:digest "sha256-…" ] ;
+    regels:gebruikteInvoer [ regels:bestand &lt;beslissingen/aanvraag-an.le> ; regels:digest "sha256-…" ] ,
         [ regels:bestand &lt;beslissingen/aanvraag-an.trig> ; regels:digest "sha256-…" ] ;
     regels:validatierapport [ regels:bestand &lt;beslissingen/aanvraag-an.validatie.txt> ; regels:digest "sha256-…" ] .
 </pre>
@@ -892,7 +893,7 @@ verschillende regeltalen; ze **MOETEN** dezelfde beslissing opleveren voor dezel
 <table class=data>
 <thead><tr><th>Regeltaal<th>Bestanden<th>Uitgevoerd<th>Equivalent verklaard</thead>
 <tbody>
-<tr><td>Logisch Nederlands<td>`*.ln`<td>ja, eyemind<td>(referentie)
+<tr><td>Logisch Nederlands<td>`*.le`<td>ja, eyemind<td>(referentie)
 <tr><td>Notation3<td>`*.n3` + `gemeenschappelijk.n3`<td>ja, eyemind<td>ja
 <tr><td>SPARQL 1.2 RL<td>`*.srl` + `gemeenschappelijk.srl`<td>ja, eyemind<td>ja
 <tr><td>RegelSpraak<td>`*.rgs`<td>nee (ontwerp)<td>nee

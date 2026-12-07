@@ -1,4 +1,4 @@
-# Testdossier voor europese-handicapkaart.ln: één named graph per bewijsstuk.
+# Testdossier voor europese-handicapkaart.le: één named graph per bewijsstuk.
 # Graafnamen zijn blank nodes; het label draagt geen betekenis. Soort en herkomst
 # staan als triples in de standaardgraaf.
 

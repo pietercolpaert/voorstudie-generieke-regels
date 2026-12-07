@@ -42,7 +42,7 @@ Bij een weigering zegt de vraag `ontbrekend` welke deelcondities niet aangetoond
 | [handicap.ttl](handicap.ttl) | Tweede vocabularium (`handicap:`, RDFS, nl/en labels): de gegevens over een handicap waarop de voorbeeldregels steunen |
 | [alignments.ttl](alignments.ttl) | Aligneringen |
 | [voorbeeld.ttl](voorbeeld.ttl) | Casus "Heeft een persoon een handicap?": parkeerkaart, Europese Handicapkaart, twee beslissingen |
-| [regels/](regels/) | Dezelfde regels in vijf regeltalen. Uitgevoerd met eyemind: Logisch Nederlands (`*.ln`, met testgevallen `*.test.ln`), Notation3 (`*.n3`, met `gemeenschappelijk.n3`) en SPARQL 1.2 RL (`*.srl`, met `gemeenschappelijk.srl`). Ontwerpen zonder uitvoering: RegelSpraak (`*.rgs`) en IBM ODM Business Action Language (`*.bal`) |
+| [regels/](regels/) | Dezelfde regels in vijf regeltalen. Uitgevoerd met eyemind: Logisch Nederlands (`*.le`, met testgevallen `*.test.le`), Notation3 (`*.n3`, met `gemeenschappelijk.n3`) en SPARQL 1.2 RL (`*.srl`, met `gemeenschappelijk.srl`). Ontwerpen zonder uitvoering: RegelSpraak (`*.rgs`) en IBM ODM Business Action Language (`*.bal`) |
 | [beslissingen/](beslissingen/) | Dossier, bewijs en uitleg van twee voorbeeldbeslissingen |
 | [spec.bs](spec.bs) | Specificatie (Bikeshed): hoe alles werkt en hoe regels geschreven worden |
 | [handicap.bs](handicap.bs) | Specificatie van het handicap-vocabularium (Bikeshed, OSLO-stijl): per term definitie, bereik, gebruik en de regel die hem gebruikt |
@@ -72,16 +72,16 @@ npm start                     # bouwt de playground en opent ze
 
 ## Uitvoeren
 
-Vereist [eyemind](https://github.com/eyereasoner/eyemind) 0.9.46 of later (`npm install --global eyemind`). 0.9.45 loste drie problemen op die deze voorstudie aankaartte: leesbare uitleg bij negatie, een duidelijke melding bij een cyclus via negatie, en exacte decimale rekenkunde met `round` van nul weg (of `round(X, N, half_even)`). 0.9.46 zet `xsd:boolean` om naar `ja`/`nee`.
+Vereist [eyemind](https://github.com/eyereasoner/eyemind) 0.9.71 of later (`npm install --global eyemind`). Recente versies van eyemind lezen Logisch Nederlands enkel uit `.le`-bestanden die hun taal zelf aangeven met de openingszin `de doeltaal is: prolog.` ([LE-talen](https://eyereasoner.github.io/eyemind/LE-LANGUAGES#logisch-nederlands)). 0.9.45 loste drie problemen op die deze voorstudie aankaartte: leesbare uitleg bij negatie, een duidelijke melding bij een cyclus via negatie, en exacte decimale rekenkunde met `round` van nul weg (of `round(X, N, half_even)`). 0.9.46 zet `xsd:boolean` om naar `ja`/`nee`.
 
 Een beslissing gaat in drie stappen: het dossier valideren (SHACL, met de aangevraagde persoon als focusnode; ongeldige bewijsstukken worden geweerd), de regel uitvoeren, en een bewijs maken. De uitkomst is `toegekend`, `geweigerd` of `onvoldoende-bewijs`, volgens hoe de regel de deelvoorwaarden samen vereist (in de uitdrukking; de RDF beschrijft het in `dct:description`) en hun status (aangetoond, weerlegd, tegenstrijdig, open).
 
 ```sh
 # testgevallen
-eyemind regels/parkeerkaart.ln regels/parkeerkaart.test.ln regels/parkeerkaart.test.trig
-eyemind regels/parkeerkaart.ln regels/parkeerkaart.samenhang.test.ln regels/parkeerkaart.test.trig
-eyemind regels/parkeerkaart.ln regels/parkeerkaart.evaluatie.test.ln regels/parkeerkaart.test.trig
-eyemind regels/europese-handicapkaart.ln regels/europese-handicapkaart.test.ln regels/europese-handicapkaart.test.trig
+eyemind regels/parkeerkaart.le regels/parkeerkaart.test.le regels/parkeerkaart.test.trig
+eyemind regels/parkeerkaart.le regels/parkeerkaart.samenhang.test.le regels/parkeerkaart.test.trig
+eyemind regels/parkeerkaart.le regels/parkeerkaart.evaluatie.test.le regels/parkeerkaart.test.trig
+eyemind regels/europese-handicapkaart.le regels/europese-handicapkaart.test.le regels/europese-handicapkaart.test.trig
 
 # het dossier valideren (schrijft met --uit een dossier zonder geweerde bewijsstukken)
 node scripts/valideer-dossier.js https://example.org/regel-parkeerkaart beslissingen/aanvraag-bart.trig https://example.org/Bart
@@ -95,10 +95,10 @@ eyemind regels/parkeerkaart.srl AANVRAAG.ttl dossier.ttl
 
 # een beslissing nemen, uitleggen, bewijzen en controleren
 # (aanvraag-an: berekend uit een MAGDA-bewijsstuk; aanvraag-bart: bevestiging van een zero-knowledge-bewijs; beide in een .trig-dossier)
-eyemind           regels/parkeerkaart.ln beslissingen/aanvraag-bart.ln beslissingen/aanvraag-bart.trig
-eyemind --explain regels/parkeerkaart.ln beslissingen/aanvraag-bart.ln beslissingen/aanvraag-bart.trig
+eyemind           regels/parkeerkaart.le beslissingen/aanvraag-bart.le beslissingen/aanvraag-bart.trig
+eyemind --explain regels/parkeerkaart.le beslissingen/aanvraag-bart.le beslissingen/aanvraag-bart.trig
 eyemind --check-proof beslissingen/aanvraag-bart.proof.js \
-        regels/parkeerkaart.ln beslissingen/aanvraag-bart.ln beslissingen/aanvraag-bart.trig
+        regels/parkeerkaart.le beslissingen/aanvraag-bart.le beslissingen/aanvraag-bart.trig
 ```
 
 ## Open punten

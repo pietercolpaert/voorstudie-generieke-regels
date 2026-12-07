@@ -1,4 +1,4 @@
-// Testgevallen voor parkeerkaart.rgs: dezelfde gevallen als parkeerkaart.test.ln, voor zover
+// Testgevallen voor parkeerkaart.rgs: dezelfde gevallen als parkeerkaart.test.le, voor zover
 // RegelSpraak ze kan uitdrukken (geen bronnen, geen bevestigde bewijzen). Uitvoeren met:
 //   bin/regelspraak scenario --explanation parkeerkaart.rgs parkeerkaart.test.rgs
 

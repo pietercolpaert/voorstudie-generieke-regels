@@ -1,3 +1,5 @@
+de doeltaal is: prolog.
+
 scenario aanvraag-evi is:
     ex:aanvraag-Evi is ingediend door ex:Evi voor Parkeerkaart-1999.
     ex:aanvraag-Evi heeft als peildatum 2026-12-01.

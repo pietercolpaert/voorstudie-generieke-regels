@@ -30,7 +30,7 @@ function beschrijvingVan(regelPad) {
 function voorbeelden() {
   const { voorbeelden: lijst } = JSON.parse(read('voorbeelden/voorbeelden.json'));
   return lijst.map((v) => {
-    const basis = v.regel.replace(/\.ln$/, '');
+    const basis = v.regel.replace(/\.le$/, '');
     return {
       ...v,
       beschrijvingTekst: beschrijvingVan(v.regel),

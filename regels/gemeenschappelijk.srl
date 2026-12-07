@@ -1,5 +1,5 @@
 # Gemeenschappelijke logica voor regels in SPARQL 1.2 RL (SPARQL-RL), naast de versies
-# in Logisch Nederlands (regels/*.ln) en Notation3 (regels/*.n3). Een regel importeert
+# in Logisch Nederlands (regels/*.le) en Notation3 (regels/*.n3). Een regel importeert
 # dit bestand (IMPORTS). Uitvoeren met eyemind:
 #
 #   node scripts/zet-dossier-om.js DOSSIER.trig > dossier.ttl
