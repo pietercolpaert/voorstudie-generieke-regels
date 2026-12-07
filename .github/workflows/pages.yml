@@ -2,7 +2,8 @@ name: Specificatie en playground naar GitHub Pages
 
 # Bouwt de site en publiceert ze op GitHub Pages:
 #  - het UML-diagram uit assets/*.puml (PlantUML),
-#  - de specificatie uit spec.bs (Bikeshed) als index.html,
+#  - de specificatie uit spec.bs (Bikeshed) als index.html, en het
+#    handicap-vocabularium uit handicap.bs als handicap/index.html,
 #  - de playground in playground/ (esbuild, met eyemind),
 #  - de bestanden waarnaar ze verwijzen (vocabularium, regels, voorbeelden).
 # Eerst moeten alle regels, voorbeelden en bewijzen kloppen (npm test).
@@ -48,6 +49,8 @@ jobs:
           bikeshed update
           mkdir -p _site
           bikeshed spec spec.bs _site/index.html
+          mkdir -p _site/handicap
+          bikeshed spec handicap.bs _site/handicap/index.html
 
       - name: Setup Node.js
         uses: actions/setup-node@v4

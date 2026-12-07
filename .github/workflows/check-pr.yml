@@ -21,7 +21,7 @@ jobs:
           cache: npm
 
       - name: Turtle valideren
-        run: npx --yes --package turtle-validator ttl terms.ttl alignments.ttl voorbeeld.ttl
+        run: npx --yes --package turtle-validator ttl terms.ttl handicap.ttl alignments.ttl voorbeeld.ttl
 
       - name: Setup Java (PlantUML)
         uses: actions/setup-java@v4
@@ -45,6 +45,8 @@ jobs:
           bikeshed update
           mkdir -p _site
           bikeshed spec spec.bs _site/index.html
+          mkdir -p _site/handicap
+          bikeshed spec handicap.bs _site/handicap/index.html
 
       - run: npm ci
 

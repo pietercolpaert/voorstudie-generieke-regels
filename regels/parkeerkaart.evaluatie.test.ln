@@ -1,0 +1,18 @@
+% Testgevallen voor evaluaties (handicap:Evaluatie) in parkeerkaart.ln, met het
+% testdossier parkeerkaart.test.trig. Apart van parkeerkaart.test.ln, zodat elke
+% run binnen de standaardlimiet van eyemind blijft. Uitvoeren met:
+%   eyemind parkeerkaart.ln parkeerkaart.evaluatie.test.ln parkeerkaart.test.trig
+
+% ---------------------------------------------------------------------------
+% Evaluaties: een evaluatie en haar resultaat tellen enkel samen, uit hetzelfde
+% toegelaten bewijsstuk.
+% ---------------------------------------------------------------------------
+scenario evaluaties is:
+
+    % Bo: het MAGDA-antwoord zegt dat de evaluatie Bo betreft; het percentage van
+    % die evaluatie staat enkel in een eigen verklaring. Dat telt niet.
+    ex:aanvraag-Bo is ingediend door ex:Bo voor Parkeerkaart-1999.
+    ex:aanvraag-Bo heeft als peildatum 2026-12-01.
+
+    uitkomst verwacht antwoorden [
+        "ex:aanvraag-Bo van ex:Bo onder Parkeerkaart-1999 heeft als uitkomst onvoldoende-bewijs"].

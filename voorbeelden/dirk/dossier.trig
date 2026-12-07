@@ -1,4 +1,5 @@
 @prefix ex:     <https://example.org/> .
+@prefix handicap: <https://example.org/data.vlaanderen.be/ns/handicap#> .
 @prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
 @prefix regels: <https://example.org/data.vlaanderen.be/ns/regels#> .
 
@@ -7,4 +8,4 @@
 _:eigen-verklaring-1 regels:soort ex:vb-eigen-verklaring ;
     regels:afkomstigVan ex:Dirk ;
     regels:verkregenOp "2026-12-01T09:00:00Z"^^xsd:dateTime .
-_:eigen-verklaring-1 { ex:Dirk ex:blijvendeInvaliditeit 90 . }
+_:eigen-verklaring-1 { _:evaluatie-1 handicap:betrokkene ex:Dirk ; handicap:blijvendeInvaliditeit 90 . }

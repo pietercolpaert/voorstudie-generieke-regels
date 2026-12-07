@@ -14,6 +14,7 @@ IMPORTS <gemeenschappelijk.srl>
 
 PREFIX rg: <https://example.org/regels/uitdrukking#>
 PREFIX ex: <https://example.org/>
+PREFIX handicap: <https://example.org/data.vlaanderen.be/ns/handicap#>
 
 DATA {
   rg:EHK-Vlaanderen rg:combineert rg:minstens-een ;   # één erkenning volstaat
@@ -28,9 +29,9 @@ DATA {
   ex:dc-zorgtoeslag rg:isDeelvoorwaarde rg:zorgtoeslag-ondersteuningsbehoefte .
 
   # Route 1: per erkenning een ja/nee-gegeven uit één soort bewijsstuk.
-  rg:erkenning-fod rg:gegeven ex:erkendMetHandicapDoorFod ; rg:bron ex:vb-magda-fod-handicap .
-  rg:inschrijving-vaph rg:gegeven ex:ingeschrevenBijVaph ; rg:bron ex:vb-magda-vaph .
-  rg:zorgtoeslag-ondersteuningsbehoefte rg:gegeven ex:zorgtoeslagSpecifiekeOndersteuningsbehoefte ; rg:bron ex:vb-magda-groeipakket .
+  rg:erkenning-fod rg:gegeven handicap:erkendMetHandicapDoorFod ; rg:bron ex:vb-magda-fod-handicap .
+  rg:inschrijving-vaph rg:gegeven handicap:ingeschrevenBijVaph ; rg:bron ex:vb-magda-vaph .
+  rg:zorgtoeslag-ondersteuningsbehoefte rg:gegeven handicap:zorgtoeslagSpecifiekeOndersteuningsbehoefte ; rg:bron ex:vb-magda-groeipakket .
 
   # Route 2: toegelaten controleur.
   rg:c-fod rg:controleur ex:attestcontroleur ; rg:regeling rg:EHK-Vlaanderen ; rg:voorwaarde rg:erkenning-fod .

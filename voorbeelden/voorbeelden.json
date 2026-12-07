@@ -13,7 +13,7 @@
         "ex:aanvraag-An van ex:An komt in aanmerking voor de parkeerkaart"
       ],
       "stappen": {
-        "dossier": "Het dossier bevat één bewijsstuk: een named graph met een blank node als naam, met daarin het percentage van An. De naam draagt geen betekenis: de standaardgraaf zegt van welke soort het bewijsstuk is (`ex:vb-magda-fod-handicap`), van wie het komt, via welke MAGDA-dienst en wanneer. Het draagt ook een integriteitsbewijs volgens W3C VC Data Integrity (hier met een plaatshouder als handtekening).",
+        "dossier": "Het dossier bevat één bewijsstuk: een named graph met een blank node als naam, met daarin een evaluatie van An (`handicap:Evaluatie`) en haar percentage. De naam draagt geen betekenis: de standaardgraaf zegt van welke soort het bewijsstuk is (`ex:vb-magda-fod-handicap`), van wie het komt, via welke MAGDA-dienst en wanneer. Het draagt ook een integriteitsbewijs volgens W3C VC Data Integrity (hier met een plaatshouder als handtekening).",
         "aanvraag": "An vraagt de parkeerkaart aan op peildatum 1 december 2026. De peildatum bepaalt welke categorieën van het ministerieel besluit van kracht zijn.",
         "beslissing": "85 % is minstens de drempel van 80 % (categorie a), en het bewijsstuk is toegelaten onder het kader `attest-handicap`. An komt in aanmerking. Lees in de uitleg hoe elke stap verantwoord wordt, tot de soort van het bewijsstuk."
       }
@@ -109,7 +109,7 @@
         "ex:aanvraag-Eva van ex:Eva komt in aanmerking voor de Europese Handicapkaart"
       ],
       "stappen": {
-        "dossier": "Een ja/nee-gegeven is een `xsd:boolean`: `ex:Eva ex:ingeschrevenBijVaph true`, in een bewijsstuk van de soort `ex:vb-magda-vaph`. In de RDF-beschrijving levert die vertrouwensbasis de beslissing van een andere regel (`regels:levertBeslissingVan`).",
+        "dossier": "Een ja/nee-gegeven is een `xsd:boolean`: `ex:Eva handicap:ingeschrevenBijVaph true`, in een bewijsstuk van de soort `ex:vb-magda-vaph`. In de RDF-beschrijving levert die vertrouwensbasis de beslissing van een andere regel (`regels:levertBeslissingVan`).",
         "aanvraag": "Eva vraagt de Europese Handicapkaart aan.",
         "beslissing": "Eva komt in aanmerking op grond van haar VAPH-inschrijving. Zet de soort op `ex:vb-magda-groeipakket`: dezelfde inschrijving telt dan niet, want ze komt van de verkeerde bron."
       }

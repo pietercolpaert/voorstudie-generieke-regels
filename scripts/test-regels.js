@@ -42,7 +42,7 @@ function answers(output, vraag) {
 }
 
 // 1 en 2: testgevallen per regel.
-for (const [regel, testbestanden] of [['parkeerkaart', ['test', 'samenhang.test']], ['europese-handicapkaart', ['test']]]) {
+for (const [regel, testbestanden] of [['parkeerkaart', ['test', 'samenhang.test', 'evaluatie.test']], ['europese-handicapkaart', ['test']]]) {
   for (const test of testbestanden) {
     const files = [`regels/${regel}.ln`, `regels/${regel}.${test}.ln`, `regels/${regel}.test.trig`];
     const tests = run(files);

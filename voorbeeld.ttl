@@ -15,8 +15,9 @@
 # het Departement Omgeving waar die bestaat en actief is (cbb:). Elke organisatie
 # draagt haar KBO-nummer, nagekeken in KBO Public Search op 2026-12-01.
 #
-# Alles onder ex: is een plaatshouder: domeineigenschappen die nog een OSLO-term
-# moeten krijgen, organisaties zonder CBB-URI, MAGDA-diensten en VC-types.
+# Gegevens over de handicap van een persoon gebruiken het vocabularium handicap:
+# (handicap.ttl). Alles onder ex: is een plaatshouder: organisaties zonder
+# CBB-URI, MAGDA-diensten en VC-types.
 
 @prefix regels: <https://example.org/data.vlaanderen.be/ns/regels#> .
 @prefix sh:     <http://www.w3.org/ns/shacl#> .
@@ -25,6 +26,7 @@
 @prefix dct:    <http://purl.org/dc/terms/> .
 @prefix person: <http://www.w3.org/ns/person#> .
 @prefix ex:     <https://example.org/> .
+@prefix handicap: <https://example.org/data.vlaanderen.be/ns/handicap#> .
 @prefix eli:    <http://data.europa.eu/eli/ontology#> .
 @prefix org:    <http://www.w3.org/ns/org#> .
 @prefix cbb:    <https://data.cbb.omgeving.vlaanderen.be/id/exploitant/> .
@@ -89,7 +91,7 @@ ex:invoer-invaliditeit a regels:Invoer ;
     regels:vertrouwensbasis ex:vb-magda-fod-handicap .
 
 ex:InvaliditeitShape a sh:NodeShape ;
-    sh:property [ sh:path ex:blijvendeInvaliditeit ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 100 ; sh:maxCount 1 ] .
+    sh:property [ sh:path ( [ sh:inversePath handicap:betrokkene ] handicap:blijvendeInvaliditeit ) ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 100 ; sh:maxCount 1 ] .
 
 ex:invoer-ondersteLedematen a regels:Invoer ;
     regels:naamInUitdrukking "*een persoon* heeft een blijvende invaliditeit door de onderste ledematen van *een percentage* procent in *een bewijsstuk*" ;
@@ -97,7 +99,7 @@ ex:invoer-ondersteLedematen a regels:Invoer ;
     regels:vertrouwensbasis ex:vb-magda-fod-handicap .
 
 ex:OndersteLedematenShape a sh:NodeShape ;
-    sh:property [ sh:path ex:blijvendeInvaliditeitOndersteLedematen ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 100 ; sh:maxCount 1 ] .
+    sh:property [ sh:path ( [ sh:inversePath handicap:betrokkene ] handicap:blijvendeInvaliditeitOndersteLedematen ) ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 100 ; sh:maxCount 1 ] .
 
 ex:invoer-verlamming a regels:Invoer ;
     regels:naamInUitdrukking "*een persoon* is verlamd of geamputeerd aan de bovenste ledematen met antwoord *een antwoord* in *een bewijsstuk*" ;
@@ -105,7 +107,7 @@ ex:invoer-verlamming a regels:Invoer ;
     regels:vertrouwensbasis ex:vb-magda-fod-handicap .
 
 ex:VerlammingShape a sh:NodeShape ;
-    sh:property [ sh:path ex:verlamdOfGeamputeerdBovensteLedematen ; sh:datatype xsd:boolean ; sh:maxCount 1 ] .
+    sh:property [ sh:path ( [ sh:inversePath handicap:betrokkene ] handicap:verlamdOfGeamputeerdBovensteLedematen ) ; sh:datatype xsd:boolean ; sh:maxCount 1 ] .
 
 ex:invoer-zelfredzaamheid a regels:Invoer ;
     regels:naamInUitdrukking "*een persoon* heeft een vermindering van zelfredzaamheid van *een aantal* punten in *een bewijsstuk*" ;
@@ -113,7 +115,7 @@ ex:invoer-zelfredzaamheid a regels:Invoer ;
     regels:vertrouwensbasis ex:vb-magda-fod-handicap .
 
 ex:ZelfredzaamheidShape a sh:NodeShape ;
-    sh:property [ sh:path ex:verminderingZelfredzaamheid ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 18 ; sh:maxCount 1 ] .
+    sh:property [ sh:path ( [ sh:inversePath handicap:betrokkene ] handicap:verminderingZelfredzaamheid ) ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 18 ; sh:maxCount 1 ] .
 
 ex:invoer-verplaatsing a regels:Invoer ;
     regels:naamInUitdrukking "*een persoon* heeft een vermindering van verplaatsingsmogelijkheden van *een aantal* punten in *een bewijsstuk*" ;
@@ -121,7 +123,7 @@ ex:invoer-verplaatsing a regels:Invoer ;
     regels:vertrouwensbasis ex:vb-magda-fod-handicap .
 
 ex:VerplaatsingShape a sh:NodeShape ;
-    sh:property [ sh:path ex:verminderingVerplaatsingsmogelijkheden ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 3 ; sh:maxCount 1 ] .
+    sh:property [ sh:path ( [ sh:inversePath handicap:betrokkene ] handicap:verminderingVerplaatsingsmogelijkheden ) ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 3 ; sh:maxCount 1 ] .
 
 ex:invoer-oorlogsinvaliditeit a regels:Invoer ;
     regels:naamInUitdrukking "*een persoon* heeft een oorlogsinvaliditeit van *een percentage* procent in *een bewijsstuk*" ;
@@ -129,7 +131,7 @@ ex:invoer-oorlogsinvaliditeit a regels:Invoer ;
     regels:vertrouwensbasis ex:vb-magda-oorlogsinvaliditeit .
 
 ex:OorlogsinvaliditeitShape a sh:NodeShape ;
-    sh:property [ sh:path ex:oorlogsinvaliditeit ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 100 ; sh:maxCount 1 ] .
+    sh:property [ sh:path ( [ sh:inversePath handicap:betrokkene ] handicap:oorlogsinvaliditeit ) ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 100 ; sh:maxCount 1 ] .
 
 ex:invoer-kindMobiliteit a regels:Invoer ;
     regels:naamInUitdrukking "*een persoon* heeft op de medico-sociale schaal *een aantal* punten voor mobiliteit en verplaatsing in *een bewijsstuk*" ;
@@ -137,7 +139,7 @@ ex:invoer-kindMobiliteit a regels:Invoer ;
     regels:vertrouwensbasis ex:vb-magda-groeipakket .
 
 ex:KindMobiliteitShape a sh:NodeShape ;
-    sh:property [ sh:path ex:medicoSocialeSchaalMobiliteit ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] .
+    sh:property [ sh:path ( [ sh:inversePath handicap:betrokkene ] handicap:medicoSocialeSchaalMobiliteit ) ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] .
 
 ex:invoer-kindVerplaatsing a regels:Invoer ;
     regels:naamInUitdrukking "*een persoon* heeft op de schaal van zelfredzaamheid voor kinderen *een aantal* punten voor verplaatsing in *een bewijsstuk*" ;
@@ -145,7 +147,7 @@ ex:invoer-kindVerplaatsing a regels:Invoer ;
     regels:vertrouwensbasis ex:vb-magda-groeipakket .
 
 ex:KindVerplaatsingShape a sh:NodeShape ;
-    sh:property [ sh:path ex:zelfredzaamheidKindVerplaatsing ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 3 ; sh:maxCount 1 ] .
+    sh:property [ sh:path ( [ sh:inversePath handicap:betrokkene ] handicap:zelfredzaamheidKindVerplaatsing ) ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 3 ; sh:maxCount 1 ] .
 
 ex:invoer-pensioenleeftijd a regels:Invoer ;
     regels:naamInUitdrukking "*een persoon* heeft de wettelijke pensioenleeftijd bereikt met antwoord *een antwoord* in *een bewijsstuk*" ;
@@ -153,7 +155,7 @@ ex:invoer-pensioenleeftijd a regels:Invoer ;
     regels:vertrouwensbasis ex:vb-magda-pensioendienst .
 
 ex:PensioenleeftijdShape a sh:NodeShape ;
-    sh:property [ sh:path ex:opWettelijkePensioenleeftijd ; sh:datatype xsd:boolean ; sh:maxCount 1 ] .
+    sh:property [ sh:path handicap:opWettelijkePensioenleeftijd ; sh:datatype xsd:boolean ; sh:maxCount 1 ] .
 
 ex:invoer-belraiAdl a regels:Invoer ;
     regels:naamInUitdrukking "*een persoon* heeft op de BelRAI Screener een ADL-score van *een score* in *een bewijsstuk*" ;
@@ -161,7 +163,7 @@ ex:invoer-belraiAdl a regels:Invoer ;
     regels:vertrouwensbasis ex:vb-magda-belrai .
 
 ex:BelraiAdlShape a sh:NodeShape ;
-    sh:property [ sh:path ex:belraiAdlScore ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 6 ; sh:maxCount 1 ] .
+    sh:property [ sh:path ( [ sh:inversePath handicap:betrokkene ] handicap:belraiAdlScore ) ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 6 ; sh:maxCount 1 ] .
 
 ex:invoer-belraiIadlVervoer a regels:Invoer ;
     regels:naamInUitdrukking "*een persoon* heeft op de BelRAI Screener voor IADL vervoer hulpcode *een code* in *een bewijsstuk*" ;
@@ -169,7 +171,7 @@ ex:invoer-belraiIadlVervoer a regels:Invoer ;
     regels:vertrouwensbasis ex:vb-magda-belrai .
 
 ex:BelraiIadlVervoerShape a sh:NodeShape ;
-    sh:property [ sh:path ex:belraiIadlVervoerHulpcode ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 8 ; sh:maxCount 1 ] .
+    sh:property [ sh:path ( [ sh:inversePath handicap:betrokkene ] handicap:belraiIadlVervoerHulpcode ) ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 8 ; sh:maxCount 1 ] .
 
 # --- Deelcondities: stabiele naam, toetsparameters, juridische basis en geldigheid ---
 
@@ -321,7 +323,7 @@ ex:invoer-erkenning-fod a regels:Invoer ;
     regels:vertrouwensbasis ex:vb-magda-fod-handicap .
 
 ex:ErkenningFodShape a sh:NodeShape ;
-    sh:property [ sh:path ex:erkendMetHandicapDoorFod ; sh:datatype xsd:boolean ; sh:maxCount 1 ] .
+    sh:property [ sh:path handicap:erkendMetHandicapDoorFod ; sh:datatype xsd:boolean ; sh:maxCount 1 ] .
 
 ex:invoer-inschrijving-vaph a regels:Invoer ;
     regels:naamInUitdrukking "*een persoon* is ingeschreven bij het VAPH met antwoord *een antwoord* in *een bewijsstuk*" ;
@@ -329,7 +331,7 @@ ex:invoer-inschrijving-vaph a regels:Invoer ;
     regels:vertrouwensbasis ex:vb-magda-vaph .
 
 ex:InschrijvingVaphShape a sh:NodeShape ;
-    sh:property [ sh:path ex:ingeschrevenBijVaph ; sh:datatype xsd:boolean ; sh:maxCount 1 ] .
+    sh:property [ sh:path handicap:ingeschrevenBijVaph ; sh:datatype xsd:boolean ; sh:maxCount 1 ] .
 
 ex:invoer-zorgtoeslag a regels:Invoer ;
     regels:naamInUitdrukking "*een persoon* heeft zorgtoeslag voor een specifieke ondersteuningsbehoefte met antwoord *een antwoord* in *een bewijsstuk*" ;
@@ -337,7 +339,7 @@ ex:invoer-zorgtoeslag a regels:Invoer ;
     regels:vertrouwensbasis ex:vb-magda-groeipakket .
 
 ex:ZorgtoeslagShape a sh:NodeShape ;
-    sh:property [ sh:path ex:zorgtoeslagSpecifiekeOndersteuningsbehoefte ; sh:datatype xsd:boolean ; sh:maxCount 1 ] .
+    sh:property [ sh:path handicap:zorgtoeslagSpecifiekeOndersteuningsbehoefte ; sh:datatype xsd:boolean ; sh:maxCount 1 ] .
 
 ex:dc-erkenning-fod a regels:Deelconditie ;
     regels:naamInUitdrukking "erkenning-fod" ;
@@ -428,7 +430,7 @@ ex:beslissing-an a regels:Beslissing ;
         a regels:Bewijs ;
         regels:bewijsformaat regels:EyemindBewijs ;
         regels:bestand <beslissingen/aanvraag-an.proof.js> ;
-        regels:digest "sha256-bv1PM2gpO+ilOw5Iw5/6/ifuvsWphrjZ2PA287uOxV4=" ;
+        regels:digest "sha256-/SOeCwmJ9FRPNggsbX47sb79Zc5+G9T0lf4XAQJCqmA=" ;
         regels:uitgevoerdMet "eyemind 0.9.46"
     ] ;
     # Om de beslissing exact te herhalen: de uitdrukking, de invoer en de validatie,
@@ -437,14 +439,14 @@ ex:beslissing-an a regels:Beslissing ;
         a regels:Uitdrukking ;
         regels:regeltaal regels:LogischNederlands ;
         regels:bestand <regels/parkeerkaart.ln> ;
-        regels:digest "sha256-7hxgQYPg1fNCyT003ptyZaqDoIVOC0L6QoZm99RlA3U="
+        regels:digest "sha256-PDJYBAqOt+sISvMjeg25RU4KhfW+rpnosdf6csz2HrY="
     ] ;
     regels:gebruikteInvoer [
         regels:bestand <beslissingen/aanvraag-an.ln> ;
         regels:digest "sha256-c1TqH8FTRMcD08oUcnK9kivyrekfDfwdz8Nk71K/Hbo="
     ] , [
         regels:bestand <beslissingen/aanvraag-an.trig> ;
-        regels:digest "sha256-sS14HFxK6X8a0GURJ24ZOyWMaemRG9kD5KBhZJILmc4="
+        regels:digest "sha256-YzXiAgPa9Kyx2hNZ6P7KePEVBA+6PRqlpBY4Ae2wcW4="
     ] ;
     regels:validatierapport [
         regels:bestand <beslissingen/aanvraag-an.validatie.txt> ;
@@ -481,7 +483,7 @@ ex:beslissing-bart a regels:Beslissing ;
         a regels:Bewijs ;
         regels:bewijsformaat regels:EyemindBewijs ;
         regels:bestand <beslissingen/aanvraag-bart.proof.js> ;
-        regels:digest "sha256-TSByRmIDTDInWsR8BKtcrBh6L7Dgfg0ES/VgssLVPNg=" ;
+        regels:digest "sha256-UE2RwEXRFhCfdINMHNYlJBUifWfxVljyQjJdxARzv/w=" ;
         regels:uitgevoerdMet "eyemind 0.9.46"
     ] ;
     # Om de beslissing exact te herhalen: de uitdrukking, de invoer en de validatie,
@@ -490,7 +492,7 @@ ex:beslissing-bart a regels:Beslissing ;
         a regels:Uitdrukking ;
         regels:regeltaal regels:LogischNederlands ;
         regels:bestand <regels/parkeerkaart.ln> ;
-        regels:digest "sha256-7hxgQYPg1fNCyT003ptyZaqDoIVOC0L6QoZm99RlA3U="
+        regels:digest "sha256-PDJYBAqOt+sISvMjeg25RU4KhfW+rpnosdf6csz2HrY="
     ] ;
     regels:gebruikteInvoer [
         regels:bestand <beslissingen/aanvraag-bart.ln> ;

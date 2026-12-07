@@ -1,0 +1,276 @@
+# Voorstel: OSLO-vocabularium voor gegevens over een handicap (schets)
+#
+# Doel: de termen waarmee een authentieke bron of een beslissende dienst vastlegt
+# wat over de handicap van een persoon bekend is: evaluaties, scores op erkende
+# schalen en erkenningen. Regels (zie terms.ttl) gebruiken deze termen als invoer;
+# het vocabularium zelf beslist niets en zegt niet wanneer iemand "een handicap
+# heeft". Dat bepaalt elke regel zelf, met eigen drempels (toetsparameters).
+#
+# Namespace: https://example.org/data.vlaanderen.be/ns/handicap# is een tijdelijke
+# plaatshouder tot er een definitieve namespace is.
+#
+# Ontwerpkeuzes
+#  1. Een evaluatie is een klasse (handicap:Evaluatie): één vaststelling over één
+#     persoon (handicap:betrokkene), met een instrument, een datum en een evaluator.
+#     Haar resultaten (een percentage, een aantal punten, een code of een
+#     ja/nee-antwoord) zijn eigenschappen van de evaluatie, niet van de persoon.
+#     Een persoon kan zo meerdere evaluaties hebben, met elk hun eigen context.
+#  2. Erkenningen (een beslissing van een andere dienst) en de pensioenleeftijd
+#     blijven eigenschappen van de persoon (person:Person, de OSLO-klasse Persoon).
+#  3. Geen drempels in het vocabularium. "Minstens 80 %" is een toetsparameter van
+#     een deelconditie, geen eigenschap van een evaluatie.
+#  4. Geen waardebeperkingen in het vocabularium. Bereik (0..100, 0..18, ...) en
+#     kardinaliteit staan in de SHACL-shapes van de invoer van een regel
+#     (voorbeeld.ttl), die hier de rol van applicatieprofiel spelen.
+#  5. Wie het gegeven aanleverde en wanneer, staat bij het bewijsstuk (named graph)
+#     waarin de evaluatie staat (regels:afkomstigVan, regels:verkregenOp, ...).
+#     Een regel leest de evaluatie en haar resultaat uit hetzelfde bewijsstuk.
+#  6. Ja/nee-gegevens zijn xsd:boolean. Een erkenning is de beslissing van een
+#     andere regel (regels:levertBeslissingVan op de vertrouwensbasis).
+
+@prefix handicap: <https://example.org/data.vlaanderen.be/ns/handicap#> .
+@prefix rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:      <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:      <http://purl.org/dc/terms/> .
+@prefix vann:     <http://purl.org/vocab/vann/> .
+@prefix person:   <http://www.w3.org/ns/person#> .
+@prefix skos:     <http://www.w3.org/2004/02/skos/core#> .
+
+<https://example.org/data.vlaanderen.be/ns/handicap>
+    a owl:Ontology ;
+    rdfs:label "Handicap"@nl , "Disability"@en ;
+    dct:description "Vocabularium voor gegevens over de handicap van een persoon: evaluaties met hun resultaten (invaliditeit, zelfredzaamheid, scores op erkende schalen zoals de medico-sociale schaal en de BelRAI Screener) en erkenningen door bevoegde diensten. Beslissingsregels gebruiken deze gegevens als invoer."@nl ;
+    vann:preferredNamespacePrefix "handicap" ;
+    vann:preferredNamespaceUri "https://example.org/data.vlaanderen.be/ns/handicap#" ;
+    rdfs:seeAlso <https://example.org/data.vlaanderen.be/ns/regels> .
+
+#################################################################
+# De evaluatie
+#################################################################
+
+handicap:Evaluatie a rdfs:Class , owl:Class ;
+    rdfs:label "Evaluatie"@nl , "Assessment"@en ;
+    rdfs:comment "Een vaststelling over de handicap van één persoon, met een bepaald instrument, op een bepaalde datum. Een evaluatie draagt haar resultaten: een percentage, een aantal punten, een code of een ja/nee-antwoord."@nl ;
+    vann:usageNote "Een persoon kan meerdere evaluaties hebben, met verschillende instrumenten of op verschillende data. Welke evaluatie een regel gebruikt, bepaalt het bewijsstuk waarin ze staat: een regel leest de evaluatie (handicap:betrokkene) en haar resultaat uit hetzelfde bewijsstuk. Een evaluatie die niets over een persoon zegt, heeft geen betekenis: handicap:betrokkene is verplicht."@nl ;
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/handicap> .
+
+handicap:betrokkene a rdf:Property , owl:ObjectProperty ;
+    rdfs:label "betrokkene"@nl , "subject"@en ;
+    rdfs:comment "De persoon die geëvalueerd werd."@nl ;
+    vann:usageNote "Precies één per evaluatie."@nl ;
+    rdfs:domain handicap:Evaluatie ;
+    rdfs:range person:Person ;
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/handicap> .
+
+handicap:instrument a rdf:Property , owl:ObjectProperty ;
+    rdfs:label "instrument"@nl , "instrument"@en ;
+    rdfs:comment "De schaal of methode waarmee de evaluatie uitgevoerd werd."@nl ;
+    vann:usageNote "Een concept uit de codelijst handicap:Instrumenten. Informatief: welke schaal een resultaat gebruikt, volgt al uit de eigenschap van dat resultaat. Een regel mag een instrument wel vereisen."@nl ;
+    rdfs:domain handicap:Evaluatie ;
+    rdfs:range skos:Concept ;
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/handicap> .
+
+handicap:evaluatiedatum a rdf:Property , owl:DatatypeProperty ;
+    rdfs:label "evaluatiedatum"@nl , "assessment date"@en ;
+    rdfs:comment "De dag waarop de evaluatie uitgevoerd werd."@nl ;
+    vann:usageNote "Niet de dag waarop het gegeven opgevraagd werd; die staat bij het bewijsstuk (regels:verkregenOp)."@nl ;
+    rdfs:domain handicap:Evaluatie ;
+    rdfs:range xsd:date ;
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/handicap> .
+
+handicap:evaluator a rdf:Property , owl:ObjectProperty ;
+    rdfs:label "evaluator"@nl , "assessor"@en ;
+    rdfs:comment "De organisatie of persoon die de evaluatie uitvoerde."@nl ;
+    vann:usageNote "Kan verschillen van de authentieke bron die het gegeven aanlevert (regels:afkomstigVan van het bewijsstuk)."@nl ;
+    rdfs:domain handicap:Evaluatie ;
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/handicap> .
+
+#################################################################
+# Resultaten: evaluatie door de FOD Sociale Zekerheid (DG Personen met een handicap)
+#################################################################
+
+handicap:blijvendeInvaliditeit a rdf:Property , owl:DatatypeProperty ;
+    rdfs:label "blijvende invaliditeit"@nl , "permanent invalidity"@en ;
+    rdfs:comment "Het percentage blijvende invaliditeit van de betrokkene, zoals vastgesteld bij een medische evaluatie."@nl ;
+    vann:usageNote "Een geheel getal van 0 tot 100. Gebruikt in de parkeerkaart, art. 1, 1°, a) van het MB van 7 mei 1999 (drempel 80 %)."@nl ;
+    rdfs:domain handicap:Evaluatie ;
+    rdfs:range xsd:integer ;
+    rdfs:seeAlso <https://www.ejustice.just.fgov.be/eli/besluit/1999/05/07/1999022429/justel> ;
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/handicap> .
+
+handicap:blijvendeInvaliditeitOndersteLedematen a rdf:Property , owl:DatatypeProperty ;
+    rdfs:label "blijvende invaliditeit onderste ledematen"@nl , "permanent invalidity of the lower limbs"@en ;
+    rdfs:comment "Het percentage blijvende invaliditeit van de betrokkene dat rechtstreeks aan de onderste ledematen te wijten is."@nl ;
+    vann:usageNote "Een geheel getal van 0 tot 100. Staat los van handicap:blijvendeInvaliditeit: iemand kan voor het geheel onder een drempel blijven en voor de onderste ledematen erboven. Gebruikt in de parkeerkaart, art. 1, 1°, b) (drempel 50 %)."@nl ;
+    rdfs:domain handicap:Evaluatie ;
+    rdfs:range xsd:integer ;
+    rdfs:seeAlso <https://www.ejustice.just.fgov.be/eli/besluit/1999/05/07/1999022429/justel> ;
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/handicap> .
+
+handicap:verlamdOfGeamputeerdBovensteLedematen a rdf:Property , owl:DatatypeProperty ;
+    rdfs:label "verlamd of geamputeerd bovenste ledematen"@nl , "paralysed or amputated upper limbs"@en ;
+    rdfs:comment "Of bij de betrokkene een volledige verlamming of amputatie van de bovenste ledematen is vastgesteld."@nl ;
+    vann:usageNote "true of false. false betekent dat het nagegaan en niet vastgesteld is; een ontbrekend gegeven betekent dat het niet bekend is. Gebruikt in de parkeerkaart, art. 1, 1°, c)."@nl ;
+    rdfs:domain handicap:Evaluatie ;
+    rdfs:range xsd:boolean ;
+    rdfs:seeAlso <https://www.ejustice.just.fgov.be/eli/besluit/1999/05/07/1999022429/justel> ;
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/handicap> .
+
+handicap:verminderingZelfredzaamheid a rdf:Property , owl:DatatypeProperty ;
+    rdfs:label "vermindering zelfredzaamheid"@nl , "reduction of self-reliance"@en ;
+    rdfs:comment "Het aantal punten vermindering van zelfredzaamheid van de betrokkene, op de schaal waarmee de FOD Sociale Zekerheid de zelfredzaamheid evalueert."@nl ;
+    vann:usageNote "Een geheel getal van 0 tot 18. Gebruikt in de parkeerkaart, art. 1, 1°, d) (drempel 12 punten)."@nl ;
+    rdfs:domain handicap:Evaluatie ;
+    rdfs:range xsd:integer ;
+    rdfs:seeAlso <https://www.ejustice.just.fgov.be/eli/besluit/1999/05/07/1999022429/justel> ;
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/handicap> .
+
+handicap:verminderingVerplaatsingsmogelijkheden a rdf:Property , owl:DatatypeProperty ;
+    rdfs:label "vermindering verplaatsingsmogelijkheden"@nl , "reduction of mobility"@en ;
+    rdfs:comment "Het aantal punten vermindering van de verplaatsingsmogelijkheden van de betrokkene, het onderdeel verplaatsing van de evaluatie van de zelfredzaamheid."@nl ;
+    vann:usageNote "Een geheel getal van 0 tot 3. Gebruikt in de parkeerkaart, art. 1, 1°, e), ingevoegd door het MB van 3 maart 2003 (drempel 2 punten)."@nl ;
+    rdfs:domain handicap:Evaluatie ;
+    rdfs:range xsd:integer ;
+    rdfs:seeAlso <https://www.ejustice.just.fgov.be/eli/besluit/2003/03/03/2003022284/justel> ;
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/handicap> .
+
+#################################################################
+# Resultaten: oorlogsinvaliditeit
+#################################################################
+
+handicap:oorlogsinvaliditeit a rdf:Property , owl:DatatypeProperty ;
+    rdfs:label "oorlogsinvaliditeit"@nl , "war invalidity"@en ;
+    rdfs:comment "Het percentage invaliditeit dat aan de betrokkene toegekend is als oorlogsinvalide."@nl ;
+    vann:usageNote "Een geheel getal van 0 tot 100. Gebruikt in de parkeerkaart, art. 1, 1°, h) (drempel 50 %). Wie deze gegevens beheert sinds het Nationaal Instituut voor Oorlogsinvaliden in 2018 stopte, is nog uit te zoeken."@nl ;
+    rdfs:domain handicap:Evaluatie ;
+    rdfs:range xsd:integer ;
+    rdfs:seeAlso <https://www.ejustice.just.fgov.be/eli/besluit/1999/05/07/1999022429/justel> ;
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/handicap> .
+
+#################################################################
+# Resultaten: kinderen
+#################################################################
+
+handicap:medicoSocialeSchaalMobiliteit a rdf:Property , owl:DatatypeProperty ;
+    rdfs:label "medico-sociale schaal mobiliteit"@nl , "medico-social scale mobility"@en ;
+    rdfs:comment "Het aantal punten van de betrokkene, een kind, voor mobiliteit en verplaatsing op de medico-sociale schaal, de schaal waarmee de ondersteuningsbehoefte van een kind geëvalueerd wordt voor de kinderbijslag (vandaag het Groeipakket)."@nl ;
+    vann:usageNote "Een geheel getal, minstens 0. Gebruikt in de parkeerkaart, art. 1, 1°, f), ingevoegd door het MB van 26 september 2005 (drempel 2 punten)."@nl ;
+    rdfs:domain handicap:Evaluatie ;
+    rdfs:range xsd:integer ;
+    rdfs:seeAlso <https://www.ejustice.just.fgov.be/eli/besluit/2005/09/26/2005022829/justel> ;
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/handicap> .
+
+handicap:zelfredzaamheidKindVerplaatsing a rdf:Property , owl:DatatypeProperty ;
+    rdfs:label "zelfredzaamheid kind verplaatsing"@nl , "child self-reliance mobility"@en ;
+    rdfs:comment "Het aantal punten van de betrokkene, een kind, voor verplaatsing op de schaal van zelfredzaamheid voor kinderen."@nl ;
+    vann:usageNote "Een geheel getal van 0 tot 3. Gebruikt in de parkeerkaart, art. 1, 1°, g), ingevoegd door het MB van 26 september 2005 (drempel 2 punten)."@nl ;
+    rdfs:domain handicap:Evaluatie ;
+    rdfs:range xsd:integer ;
+    rdfs:seeAlso <https://www.ejustice.just.fgov.be/eli/besluit/2005/09/26/2005022829/justel> ;
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/handicap> .
+
+#################################################################
+# Resultaten: BelRAI Screener
+#################################################################
+
+handicap:belraiAdlScore a rdf:Property , owl:DatatypeProperty ;
+    rdfs:label "BelRAI ADL-score"@nl , "BelRAI ADL score"@en ;
+    rdfs:comment "De score van de betrokkene voor de activiteiten van het dagelijks leven (ADL) op de BelRAI Screener."@nl ;
+    vann:usageNote "Een geheel getal van 0 tot 6. Gebruikt in de parkeerkaart, art. 1, 1°, i), ingevoegd door het MB van 16 september 2026, voor wie de wettelijke pensioenleeftijd bereikt heeft (drempel 3)."@nl ;
+    rdfs:domain handicap:Evaluatie ;
+    rdfs:range xsd:integer ;
+    rdfs:seeAlso <https://www.ejustice.just.fgov.be/eli/besluit/2026/09/16/2026202579/justel> ;
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/handicap> .
+
+handicap:belraiIadlVervoerHulpcode a rdf:Property , owl:DatatypeProperty ;
+    rdfs:label "BelRAI IADL vervoer hulpcode"@nl , "BelRAI IADL transportation assistance code"@en ;
+    rdfs:comment "De hulpcode van de betrokkene voor het item vervoer bij de instrumentele activiteiten van het dagelijks leven (IADL) op de BelRAI Screener: hoeveel hulp de persoon nodig heeft om zich te verplaatsen met een vervoermiddel."@nl ;
+    vann:usageNote "Een code van 0 tot 8 volgens de BelRAI-capaciteitsschaal: hoe hoger, hoe meer hulp; 5 is maximale hulp, 6 volledig afhankelijk, en 8 betekent dat de activiteit niet voorkwam. De code is een categorie, geen meetwaarde: een regel die een drempel toepast, moet 8 apart behandelen. Gebruikt in de parkeerkaart, art. 1, 1°, i) (minstens 5, zonder 8)."@nl ;
+    rdfs:domain handicap:Evaluatie ;
+    rdfs:range xsd:integer ;
+    rdfs:seeAlso <https://www.ejustice.just.fgov.be/eli/besluit/2026/09/16/2026202579/justel> ;
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/handicap> .
+
+#################################################################
+# Erkenningen: de beslissing van een bevoegde dienst
+#################################################################
+
+handicap:erkendMetHandicapDoorFod a rdf:Property , owl:DatatypeProperty ;
+    rdfs:label "erkend met handicap door de FOD"@nl , "recognised as disabled by the FPS"@en ;
+    rdfs:comment "Of de FOD Sociale Zekerheid een persoon erkend heeft als persoon met een handicap."@nl ;
+    vann:usageNote "true of false. Een erkenning vat een beslissing van de FOD samen; welke regel die beslissing oplevert, zegt de vertrouwensbasis waarlangs het gegeven binnenkomt. Gebruikt in de Europese Handicapkaart, art. 4, a) van Richtlijn (EU) 2024/2841."@nl ;
+    rdfs:domain person:Person ;
+    rdfs:range xsd:boolean ;
+    rdfs:seeAlso <http://data.europa.eu/eli/dir/2024/2841/oj> ;
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/handicap> .
+
+handicap:ingeschrevenBijVaph a rdf:Property , owl:DatatypeProperty ;
+    rdfs:label "ingeschreven bij het VAPH"@nl , "registered with the VAPH"@en ;
+    rdfs:comment "Of een persoon ingeschreven is bij het Vlaams Agentschap voor Personen met een Handicap (VAPH)."@nl ;
+    vann:usageNote "true of false. Gebruikt in de Europese Handicapkaart, art. 4, a) van Richtlijn (EU) 2024/2841."@nl ;
+    rdfs:domain person:Person ;
+    rdfs:range xsd:boolean ;
+    rdfs:seeAlso <http://data.europa.eu/eli/dir/2024/2841/oj> ;
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/handicap> .
+
+handicap:zorgtoeslagSpecifiekeOndersteuningsbehoefte a rdf:Property , owl:DatatypeProperty ;
+    rdfs:label "zorgtoeslag specifieke ondersteuningsbehoefte"@nl , "care allowance for specific support needs"@en ;
+    rdfs:comment "Of voor een kind een zorgtoeslag voor kinderen met een specifieke ondersteuningsbehoefte toegekend is in het Groeipakket."@nl ;
+    vann:usageNote "true of false. Het gegeven gaat over het kind, niet over wie de toeslag ontvangt. Gebruikt in de Europese Handicapkaart, art. 4, a) van Richtlijn (EU) 2024/2841."@nl ;
+    rdfs:domain person:Person ;
+    rdfs:range xsd:boolean ;
+    rdfs:seeAlso <http://data.europa.eu/eli/dir/2024/2841/oj> ;
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/handicap> .
+
+#################################################################
+# Context: geen gegeven over een handicap, wel nodig in de regels
+#################################################################
+
+handicap:opWettelijkePensioenleeftijd a rdf:Property , owl:DatatypeProperty ;
+    rdfs:label "op wettelijke pensioenleeftijd"@nl , "at statutory retirement age"@en ;
+    rdfs:comment "Of een persoon de wettelijke pensioenleeftijd bereikt heeft."@nl ;
+    vann:usageNote "true of false. Het gegeven zegt niet op welke datum; dat volgt uit regels:verkregenOp van het bewijsstuk waarin het staat.Geen gegeven over een handicap: het hoort thuis in een vocabularium over personen of pensioenen en staat hier tot het daar een term heeft. Gebruikt in de parkeerkaart, art. 1, 1°, i)."@nl ;
+    rdfs:domain person:Person ;
+    rdfs:range xsd:boolean ;
+    rdfs:seeAlso <https://www.ejustice.just.fgov.be/eli/besluit/2026/09/16/2026202579/justel> ;
+    rdfs:isDefinedBy <https://example.org/data.vlaanderen.be/ns/handicap> .
+
+#################################################################
+# Codelijst: instrumenten
+#################################################################
+
+handicap:Instrumenten a skos:ConceptScheme ;
+    skos:prefLabel "Evaluatie-instrumenten"@nl , "Assessment instruments"@en ;
+    skos:definition "Schalen en methoden waarmee de handicap van een persoon geëvalueerd wordt."@nl .
+
+handicap:EvaluatieInvaliditeit a skos:Concept ;
+    skos:inScheme handicap:Instrumenten ;
+    skos:prefLabel "evaluatie van de invaliditeit"@nl , "invalidity assessment"@en ;
+    skos:definition "De medische evaluatie van de blijvende invaliditeit door de FOD Sociale Zekerheid, ook voor de onderste en bovenste ledematen."@nl .
+
+handicap:EvaluatieZelfredzaamheid a skos:Concept ;
+    skos:inScheme handicap:Instrumenten ;
+    skos:prefLabel "evaluatie van de zelfredzaamheid"@nl , "self-reliance assessment"@en ;
+    skos:definition "De evaluatie van de zelfredzaamheid door de FOD Sociale Zekerheid, met het onderdeel verplaatsing."@nl .
+
+handicap:EvaluatieOorlogsinvaliditeit a skos:Concept ;
+    skos:inScheme handicap:Instrumenten ;
+    skos:prefLabel "evaluatie van de oorlogsinvaliditeit"@nl , "war invalidity assessment"@en ;
+    skos:definition "De vaststelling van het percentage invaliditeit van een oorlogsinvalide."@nl .
+
+handicap:MedicoSocialeSchaal a skos:Concept ;
+    skos:inScheme handicap:Instrumenten ;
+    skos:prefLabel "medico-sociale schaal"@nl , "medico-social scale"@en ;
+    skos:definition "De schaal waarmee de ondersteuningsbehoefte van een kind geëvalueerd wordt voor de kinderbijslag (vandaag het Groeipakket)."@nl .
+
+handicap:SchaalZelfredzaamheidKinderen a skos:Concept ;
+    skos:inScheme handicap:Instrumenten ;
+    skos:prefLabel "schaal van zelfredzaamheid voor kinderen"@nl , "child self-reliance scale"@en ;
+    skos:definition "De schaal van zelfredzaamheid voor kinderen, met het onderdeel verplaatsing."@nl .
+
+handicap:BelraiScreener a skos:Concept ;
+    skos:inScheme handicap:Instrumenten ;
+    skos:prefLabel "BelRAI Screener"@nl , "BelRAI Screener"@en ;
+    skos:definition "Het screeningsinstrument van BelRAI, met onder meer een ADL-score en IADL-items."@nl .

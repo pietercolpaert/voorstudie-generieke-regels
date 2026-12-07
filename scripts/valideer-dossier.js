@@ -31,6 +31,23 @@ const key = (t) => (typeof t === 'object' && t !== null ? `${t.name}(${t.args.jo
 const iri = (v) => parseRdf(`<${v}> <${v}> <${v}> .`, { format: 'turtle' }).quads[0][0];
 const isIri = (t, v) => t?.name === 'iri' && t.args[0] === v;
 
+// De sh:resultPath van elk resultaat in een validatierapport, als SPARQL-eigenschapspad:
+// <p>, ^<p> voor sh:inversePath en a/b voor een reeks (RDF-lijst).
+function resultPaden(rapport) {
+  const quads = parseRdf(rapport, { format: 'turtle', scope: 'rapport' }).quads;
+  const object = (s, p) => quads.find((q) => key(q[0]) === key(s) && isIri(q[1], p))?.[2];
+  const RDF = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#';
+  const pad = (t) => {
+    if (t?.name === 'iri') return `<${t.args[0]}>`;
+    const invers = object(t, SH + 'inversePath');
+    if (invers) return `^${pad(invers)}`;
+    const stappen = [];
+    for (let cel = t; cel && !isIri(cel, RDF + 'nil'); cel = object(cel, RDF + 'rest')) stappen.push(pad(object(cel, RDF + 'first')));
+    return stappen.join('/');
+  };
+  return quads.filter((q) => isIri(q[1], SH + 'resultPath')).map((q) => pad(q[2]));
+}
+
 export function valideer({ regel, beschrijving, dossier, persoon }) {
   const beschr = parseRdf(beschrijving, { format: 'turtle', scope: 'beschrijving' }).quads;
   const data = parseRdf(dossier, { format: 'trig', scope: 'dossier' }).quads;
@@ -86,7 +103,7 @@ export function valideer({ regel, beschrijving, dossier, persoon }) {
         const run = spawnSync(process.execPath, [eyemind, '--shacl', file], { encoding: 'utf8' });
         if (run.status !== 0) throw new Error(run.stderr || run.stdout);
         if (/sh:conforms false/.test(run.stdout)) {
-          const paden = [...run.stdout.matchAll(/sh:resultPath (\S+)/g)].map((m) => m[1]);
+          const paden = resultPaden(run.stdout);
           const waarden = [...run.stdout.matchAll(/sh:value (\S+)/g)].map((m) => m[1]);
           schendingen.push(`${i.naam.replace('https://example.org/', 'ex:')}: ${paden.map((p, n) => `${p} = ${waarden[n] ?? '?'}`).join(', ')}`);
         }

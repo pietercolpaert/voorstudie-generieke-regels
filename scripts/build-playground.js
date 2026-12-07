@@ -82,7 +82,7 @@ for (const file of ['index.html', 'style.css', 'favicon.svg']) {
 }
 
 // De bestanden waarnaar de playground en de specificatie verwijzen.
-for (const file of ['terms.ttl', 'alignments.ttl', 'voorbeeld.ttl']) cpSync(path.join(root, file), path.join(site, file));
+for (const file of ['terms.ttl', 'handicap.ttl', 'alignments.ttl', 'voorbeeld.ttl']) cpSync(path.join(root, file), path.join(site, file));
 for (const dir of ['regels', 'beslissingen', 'voorbeelden']) cpSync(path.join(root, dir), path.join(site, dir), { recursive: true });
 mkdirSync(path.join(site, 'assets'), { recursive: true });
 for (const file of readdirSync(path.join(root, 'assets'))) {

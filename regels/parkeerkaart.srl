@@ -15,6 +15,7 @@ IMPORTS <gemeenschappelijk.srl>
 
 PREFIX rg:     <https://example.org/regels/uitdrukking#>
 PREFIX ex:     <https://example.org/>
+PREFIX handicap: <https://example.org/data.vlaanderen.be/ns/handicap#>
 PREFIX regels: <https://example.org/data.vlaanderen.be/ns/regels#>
 PREFIX rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX xsd:    <http://www.w3.org/2001/XMLSchema#>
@@ -65,13 +66,13 @@ DATA {
   rg:c-e rg:controleur ex:attestcontroleur ; rg:regeling rg:Parkeerkaart-1999 ; rg:voorwaarde rg:verplaatsing-minstens .
 
   # --- Route 1: per voorwaarde met één drempel, welk gegeven uit welk kader ---
-  rg:invaliditeit-minstens rg:gegeven ex:blijvendeInvaliditeit ; rg:kader rg:attest-handicap .
-  rg:onderste-ledematen-minstens rg:gegeven ex:blijvendeInvaliditeitOndersteLedematen ; rg:kader rg:attest-handicap .
-  rg:zelfredzaamheid-minstens rg:gegeven ex:verminderingZelfredzaamheid ; rg:kader rg:attest-handicap .
-  rg:verplaatsing-minstens rg:gegeven ex:verminderingVerplaatsingsmogelijkheden ; rg:kader rg:attest-handicap .
-  rg:oorlogsinvaliditeit-minstens rg:gegeven ex:oorlogsinvaliditeit ; rg:kader rg:oorlogsinvaliditeit .
-  rg:kind-mobiliteit-minstens rg:gegeven ex:medicoSocialeSchaalMobiliteit ; rg:kader rg:kinderschaal .
-  rg:kind-verplaatsing-minstens rg:gegeven ex:zelfredzaamheidKindVerplaatsing ; rg:kader rg:kinderschaal .
+  rg:invaliditeit-minstens rg:gegeven handicap:blijvendeInvaliditeit ; rg:kader rg:attest-handicap .
+  rg:onderste-ledematen-minstens rg:gegeven handicap:blijvendeInvaliditeitOndersteLedematen ; rg:kader rg:attest-handicap .
+  rg:zelfredzaamheid-minstens rg:gegeven handicap:verminderingZelfredzaamheid ; rg:kader rg:attest-handicap .
+  rg:verplaatsing-minstens rg:gegeven handicap:verminderingVerplaatsingsmogelijkheden ; rg:kader rg:attest-handicap .
+  rg:oorlogsinvaliditeit-minstens rg:gegeven handicap:oorlogsinvaliditeit ; rg:kader rg:oorlogsinvaliditeit .
+  rg:kind-mobiliteit-minstens rg:gegeven handicap:medicoSocialeSchaalMobiliteit ; rg:kader rg:kinderschaal .
+  rg:kind-verplaatsing-minstens rg:gegeven handicap:zelfredzaamheidKindVerplaatsing ; rg:kader rg:kinderschaal .
 
   # --- Juridische basis per regel ---
   rg:drempel-aangetoond rg:herkomst <https://www.ejustice.just.fgov.be/eli/besluit/1999/05/07/1999022429/justel> .
@@ -92,24 +93,24 @@ RULE rg:kader-pensioen { ?b rg:toegelatenOnder rg:pensioen } WHERE { ?b rg:geldi
 RULE rg:drempel-aangetoond { ?a rg:toontAan ?v }
 WHERE { ?a rg:moet ?x ; rg:ingediendDoor ?p . ?x rg:voorwaarde ?v ; rg:toetsparameters ?par . ?par rdf:first ?G .
         ?v rg:gegeven ?eig ; rg:kader ?k .
-        ?b rg:toegelatenOnder ?k ; rg:bevat <<( ?p ?eig ?w )>> .
+        ?b rg:toegelatenOnder ?k ; rg:bevat <<( ?e handicap:betrokkene ?p )>> , <<( ?e ?eig ?w )>> .
         FILTER(?w >= ?G) }
 
 RULE rg:drempel-weerlegd { ?a rg:weerlegt ?v }
 WHERE { ?a rg:moet ?x ; rg:ingediendDoor ?p . ?x rg:voorwaarde ?v ; rg:toetsparameters ?par . ?par rdf:first ?G .
         ?v rg:gegeven ?eig ; rg:kader ?k .
-        ?b rg:toegelatenOnder ?k ; rg:bevat <<( ?p ?eig ?w )>> .
+        ?b rg:toegelatenOnder ?k ; rg:bevat <<( ?e handicap:betrokkene ?p )>> , <<( ?e ?eig ?w )>> .
         FILTER(?w < ?G) }
 
 # --- c) verlamming of amputatie van de bovenste ledematen: een ja/nee-gegeven --------
 
 RULE rg:verlamming-aangetoond { ?a rg:toontAan rg:verlamming-bovenste-ledematen }
 WHERE { ?a rg:moet ?x ; rg:ingediendDoor ?p . ?x rg:voorwaarde rg:verlamming-bovenste-ledematen .
-        ?b rg:toegelatenOnder rg:attest-handicap ; rg:bevat <<( ?p ex:verlamdOfGeamputeerdBovensteLedematen true )>> }
+        ?b rg:toegelatenOnder rg:attest-handicap ; rg:bevat <<( ?e handicap:betrokkene ?p )>> , <<( ?e handicap:verlamdOfGeamputeerdBovensteLedematen true )>> }
 
 RULE rg:verlamming-weerlegd { ?a rg:weerlegt rg:verlamming-bovenste-ledematen }
 WHERE { ?a rg:moet ?x ; rg:ingediendDoor ?p . ?x rg:voorwaarde rg:verlamming-bovenste-ledematen .
-        ?b rg:toegelatenOnder rg:attest-handicap ; rg:bevat <<( ?p ex:verlamdOfGeamputeerdBovensteLedematen false )>> }
+        ?b rg:toegelatenOnder rg:attest-handicap ; rg:bevat <<( ?e handicap:betrokkene ?p )>> , <<( ?e handicap:verlamdOfGeamputeerdBovensteLedematen false )>> }
 
 # --- i) BelRAI na de pensioenleeftijd: drie gegevens uit twee soorten bewijsstukken ----
 # Hulpcode 5 = maximale hulp, 6 = volledig afhankelijk (8 = kwam niet voor, telt niet).
@@ -117,24 +118,24 @@ WHERE { ?a rg:moet ?x ; rg:ingediendDoor ?p . ?x rg:voorwaarde rg:verlamming-bov
 RULE rg:belrai-aangetoond { ?a rg:toontAan rg:belrai-na-pensioenleeftijd }
 WHERE { ?a rg:moet ?x ; rg:ingediendDoor ?p . ?x rg:voorwaarde rg:belrai-na-pensioenleeftijd ; rg:toetsparameters ?par .
         ?par rdf:first ?A ; rdf:rest ?t . ?t rdf:first ?H .
-        ?b1 rg:toegelatenOnder rg:pensioen ; rg:bevat <<( ?p ex:opWettelijkePensioenleeftijd true )>> .
-        ?b2 rg:toegelatenOnder rg:belrai ; rg:bevat <<( ?p ex:belraiAdlScore ?s )>> .
+        ?b1 rg:toegelatenOnder rg:pensioen ; rg:bevat <<( ?p handicap:opWettelijkePensioenleeftijd true )>> .
+        ?b2 rg:toegelatenOnder rg:belrai ; rg:bevat <<( ?e2 handicap:betrokkene ?p )>> , <<( ?e2 handicap:belraiAdlScore ?s )>> .
         FILTER(?s >= ?A)
-        ?b3 rg:toegelatenOnder rg:belrai ; rg:bevat <<( ?p ex:belraiIadlVervoerHulpcode ?c )>> .
+        ?b3 rg:toegelatenOnder rg:belrai ; rg:bevat <<( ?e3 handicap:betrokkene ?p )>> , <<( ?e3 handicap:belraiIadlVervoerHulpcode ?c )>> .
         FILTER(?c >= ?H && ?c <= 6) }
 
 RULE rg:belrai-geen-pensioen { ?a rg:weerlegt rg:belrai-na-pensioenleeftijd }
 WHERE { ?a rg:moet ?x ; rg:ingediendDoor ?p . ?x rg:voorwaarde rg:belrai-na-pensioenleeftijd .
-        ?b rg:toegelatenOnder rg:pensioen ; rg:bevat <<( ?p ex:opWettelijkePensioenleeftijd false )>> }
+        ?b rg:toegelatenOnder rg:pensioen ; rg:bevat <<( ?p handicap:opWettelijkePensioenleeftijd false )>> }
 
 RULE rg:belrai-adl-te-laag { ?a rg:weerlegt rg:belrai-na-pensioenleeftijd }
 WHERE { ?a rg:moet ?x ; rg:ingediendDoor ?p . ?x rg:voorwaarde rg:belrai-na-pensioenleeftijd ; rg:toetsparameters ?par .
         ?par rdf:first ?A .
-        ?b rg:toegelatenOnder rg:belrai ; rg:bevat <<( ?p ex:belraiAdlScore ?s )>> .
+        ?b rg:toegelatenOnder rg:belrai ; rg:bevat <<( ?e handicap:betrokkene ?p )>> , <<( ?e handicap:belraiAdlScore ?s )>> .
         FILTER(?s < ?A) }
 
 RULE rg:belrai-hulpcode-buiten-bereik { ?a rg:weerlegt rg:belrai-na-pensioenleeftijd }
 WHERE { ?a rg:moet ?x ; rg:ingediendDoor ?p . ?x rg:voorwaarde rg:belrai-na-pensioenleeftijd ; rg:toetsparameters ?par .
         ?par rdf:rest ?t . ?t rdf:first ?H .
-        ?b rg:toegelatenOnder rg:belrai ; rg:bevat <<( ?p ex:belraiIadlVervoerHulpcode ?c )>> .
+        ?b rg:toegelatenOnder rg:belrai ; rg:bevat <<( ?e handicap:betrokkene ?p )>> , <<( ?e handicap:belraiIadlVervoerHulpcode ?c )>> .
         FILTER(?c < ?H || ?c > 6) }

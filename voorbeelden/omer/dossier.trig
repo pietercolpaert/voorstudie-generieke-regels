@@ -1,4 +1,5 @@
 @prefix ex:     <https://example.org/> .
+@prefix handicap: <https://example.org/data.vlaanderen.be/ns/handicap#> .
 @prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
 @prefix regels: <https://example.org/data.vlaanderen.be/ns/regels#> .
 
@@ -11,8 +12,12 @@ _:magda-belrai-1 regels:soort ex:vb-magda-belrai ;
     regels:afkomstigVan ex:beheerder-belrai ;
     regels:verkregenVia ex:magda-dienst-belrai ;
     regels:verkregenOp "2026-12-01T09:00:00Z"^^xsd:dateTime .
-_:magda-pensioendienst-1 { ex:Omer ex:opWettelijkePensioenleeftijd true . }
+_:magda-pensioendienst-1 { ex:Omer handicap:opWettelijkePensioenleeftijd true . }
 _:magda-belrai-1 {
-    ex:Omer ex:belraiAdlScore 3 ;
-            ex:belraiIadlVervoerHulpcode 5 .
+    _:evaluatie-1 a handicap:Evaluatie ;
+        handicap:betrokkene ex:Omer ;
+        handicap:instrument handicap:BelraiScreener ;
+        handicap:evaluatiedatum "2026-11-04"^^xsd:date ;
+        handicap:belraiAdlScore 3 ;
+        handicap:belraiIadlVervoerHulpcode 5 .
 }

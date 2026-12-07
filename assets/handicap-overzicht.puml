@@ -1,0 +1,57 @@
+@startuml handicap-overzicht
+!pragma layout smetana
+
+skinparam backgroundColor transparent
+skinparam classAttributeIconSize 0
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundCorner 6
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #3B6790
+  ArrowColor #3B6790
+  FontColor #313231
+  StereotypeFontColor #8A8F99
+}
+
+class "handicap:Evaluatie" as Evaluatie {
+  handicap:evaluatiedatum : xsd:date [0..1]
+  handicap:evaluator [0..1]
+  .. Resultaten: evaluatie FOD Sociale Zekerheid ..
+  handicap:blijvendeInvaliditeit : xsd:integer [0..1]
+  handicap:blijvendeInvaliditeitOndersteLedematen : xsd:integer [0..1]
+  handicap:verlamdOfGeamputeerdBovensteLedematen : xsd:boolean [0..1]
+  handicap:verminderingZelfredzaamheid : xsd:integer [0..1]
+  handicap:verminderingVerplaatsingsmogelijkheden : xsd:integer [0..1]
+  .. Resultaten: oorlogsinvaliditeit ..
+  handicap:oorlogsinvaliditeit : xsd:integer [0..1]
+  .. Resultaten: kinderen ..
+  handicap:medicoSocialeSchaalMobiliteit : xsd:integer [0..1]
+  handicap:zelfredzaamheidKindVerplaatsing : xsd:integer [0..1]
+  .. Resultaten: BelRAI Screener ..
+  handicap:belraiAdlScore : xsd:integer [0..1]
+  handicap:belraiIadlVervoerHulpcode : xsd:integer [0..1]
+}
+
+class "person:Person" as Persoon <<OSLO Persoon>> {
+  .. Erkenningen ..
+  handicap:erkendMetHandicapDoorFod : xsd:boolean
+  handicap:ingeschrevenBijVaph : xsd:boolean
+  handicap:zorgtoeslagSpecifiekeOndersteuningsbehoefte : xsd:boolean
+  .. Context ..
+  handicap:opWettelijkePensioenleeftijd : xsd:boolean
+}
+
+class "handicap:Instrumenten" as Instrumenten <<skos:ConceptScheme>> {
+  EvaluatieInvaliditeit
+  EvaluatieZelfredzaamheid
+  EvaluatieOorlogsinvaliditeit
+  MedicoSocialeSchaal
+  SchaalZelfredzaamheidKinderen
+  BelraiScreener
+}
+
+Evaluatie "*" --> "1" Persoon : handicap:betrokkene
+Evaluatie "*" --> "0..1" Instrumenten : handicap:instrument
+
+@enduml

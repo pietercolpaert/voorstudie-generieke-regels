@@ -21,7 +21,7 @@ Regels worden samengesteld via `regels:levertBeslissingVan`: een erkenning is de
 
 **Twee routes per deelconditie** (patroon uit eyemind's [deelvoorwaarden-bewijs-ln](https://eyereasoner.github.io/eyemind/examples/deck/deelvoorwaarden-bewijs-ln)):
 
-1. *Berekend* uit gegevens in een RDF-dossier (TriG). Elk bewijsstuk is een **named graph**, bij voorkeur een **blank node**, zodat de triples enkel binnen die uitwisseling gelden. Het label draagt geen betekenis: de standaardgraaf geeft per bewijsstuk zijn `regels:soort` (een vertrouwensbasis) en zijn herkomst (`regels:afkomstigVan`, `regels:verkregenVia`, `regels:verkregenOp`), en eventueel een `regels:integriteitsbewijs` volgens W3C VC Data Integrity. Een gegeven telt enkel als zijn bewijsstuk onder het kader van de deelconditie toegelaten is; een eigen verklaring of een bewijsstuk zonder soort toont niets aan. Ja/nee-gegevens zijn `xsd:boolean` (`ex:An ex:opWettelijkePensioenleeftijd true`); in Logisch Nederlands komt `true` overeen met `ja` en `false` met `nee`.
+1. *Berekend* uit gegevens in een RDF-dossier (TriG). Elk bewijsstuk is een **named graph**, bij voorkeur een **blank node**, zodat de triples enkel binnen die uitwisseling gelden. Het label draagt geen betekenis: de standaardgraaf geeft per bewijsstuk zijn `regels:soort` (een vertrouwensbasis) en zijn herkomst (`regels:afkomstigVan`, `regels:verkregenVia`, `regels:verkregenOp`), en eventueel een `regels:integriteitsbewijs` volgens W3C VC Data Integrity. Een gegeven telt enkel als zijn bewijsstuk onder het kader van de deelconditie toegelaten is; een eigen verklaring of een bewijsstuk zonder soort toont niets aan. Ja/nee-gegevens zijn `xsd:boolean` (`ex:An handicap:opWettelijkePensioenleeftijd true`); in Logisch Nederlands komt `true` overeen met `ja` en `false` met `nee`.
 2. *Bevestigd*: de burger dient een bewijsreferentie in, een toegelaten controleur verifieert die cryptografisch buiten de regel en levert een **bevestiging als named graph** die zichzelf beschrijft (`regels:bevestigt`, `regels:betrokkene`, `regels:aanvraag`, `regels:levert`, `regels:toetsparameters`). Ze telt alleen voor dezelfde persoon, aanvraag, deelconditie en toetsparameters. Hergebruik voor een andere aanvraag, een ander persoon of een andere drempel faalt.
 
 **Wat het dossier over een bewijsstuk zegt, telt enkel uit de standaardgraaf.** De soort van een bewijsstuk en de controleur van een bevestiging tellen alleen als ze in de standaardgraaf staan en in geen enkele named graph. Een bewijsstuk kan zichzelf dus geen soort of controleur toekennen (testgevallen Zoe en Xan).
@@ -39,12 +39,15 @@ Bij een weigering zegt de vraag `ontbrekend` welke deelcondities niet aangetoond
 | Pad | Inhoud |
 |---|---|
 | [terms.ttl](terms.ttl) | Vocabularium (RDFS, nl/en labels) + codelijsten |
+| [handicap.ttl](handicap.ttl) | Tweede vocabularium (`handicap:`, RDFS, nl/en labels): de gegevens over een handicap waarop de voorbeeldregels steunen |
 | [alignments.ttl](alignments.ttl) | Aligneringen |
 | [voorbeeld.ttl](voorbeeld.ttl) | Casus "Heeft een persoon een handicap?": parkeerkaart, Europese Handicapkaart, twee beslissingen |
 | [regels/](regels/) | Dezelfde regels in vijf regeltalen. Uitgevoerd met eyemind: Logisch Nederlands (`*.ln`, met testgevallen `*.test.ln`), Notation3 (`*.n3`, met `gemeenschappelijk.n3`) en SPARQL 1.2 RL (`*.srl`, met `gemeenschappelijk.srl`). Ontwerpen zonder uitvoering: RegelSpraak (`*.rgs`) en IBM ODM Business Action Language (`*.bal`) |
 | [beslissingen/](beslissingen/) | Dossier, bewijs en uitleg van twee voorbeeldbeslissingen |
 | [spec.bs](spec.bs) | Specificatie (Bikeshed): hoe alles werkt en hoe regels geschreven worden |
+| [handicap.bs](handicap.bs) | Specificatie van het handicap-vocabularium (Bikeshed, OSLO-stijl): per term definitie, bereik, gebruik en de regel die hem gebruikt |
 | [assets/regels-overzicht.puml](assets/regels-overzicht.puml) | UML-klassediagram van het vocabularium (PlantUML) |
+| [assets/handicap-overzicht.puml](assets/handicap-overzicht.puml) | UML-klassediagram van het handicap-vocabularium (PlantUML) |
 | [playground/](playground/) | Playground die stap voor stap door de voorbeelden leidt; eyemind draait in de browser. Stap 1 toont de RDF-beschrijving van de regel met de ontwerpkeuzes; stap 2 de regel in vijf regeltalen (Logisch Nederlands, Notation3, SPARQL 1.2 RL, RegelSpraak en IBM ODM). Elke beslissing wordt ook met de N3- en SPARQL-RL-versie nagegaan |
 | [voorbeelden/](voorbeelden/) | Voorbeelden van de playground ([voorbeelden.json](voorbeelden/voorbeelden.json)), met verwachte uitkomst |
 | [scripts/](scripts/) | `test-regels.js` (npm test), `valideer-dossier.js` (validatie vóór de uitvoering), `vergelijk-regeltalen.js` (LN, N3 en SPARQL-RL op dezelfde aanvragen), `ln-naar-turtle.js` en `dossier-naar-turtle.js` (omzettingen daarvoor) en `build-playground.js` (npm run build) |
@@ -52,7 +55,7 @@ Bij een weigering zegt de vraag `ontbrekend` welke deelcondities niet aangetoond
 
 ## Site: specificatie en playground
 
-Gepubliceerd op <https://www.pieter.pm/voorstudie-generieke-regels/> (specificatie) en <https://www.pieter.pm/voorstudie-generieke-regels/playground/> (playground).
+Gepubliceerd op <https://www.pieter.pm/voorstudie-generieke-regels/> (specificatie), <https://www.pieter.pm/voorstudie-generieke-regels/handicap/> (handicap-vocabularium) en <https://www.pieter.pm/voorstudie-generieke-regels/playground/> (playground).
 
 Bij elke push naar `main` bouwt [pages.yml](.github/workflows/pages.yml) het diagram (PlantUML), de specificatie (Bikeshed, als `index.html`) en de playground (`/playground/`), test alle regels en publiceert alles op GitHub Pages. [check-pr.yml](.github/workflows/check-pr.yml) doet hetzelfde voor een pull request, zonder te publiceren.
 
@@ -63,6 +66,7 @@ npm ci
 npm test                      # testgevallen, voorbeelden en bewijzen
 java -jar plantuml.jar -tsvg assets/*.puml
 bikeshed spec spec.bs _site/index.html
+bikeshed spec handicap.bs _site/handicap/index.html
 npm start                     # bouwt de playground en opent ze
 ```
 
@@ -76,6 +80,7 @@ Een beslissing gaat in drie stappen: het dossier valideren (SHACL, met de aangev
 # testgevallen
 eyemind regels/parkeerkaart.ln regels/parkeerkaart.test.ln regels/parkeerkaart.test.trig
 eyemind regels/parkeerkaart.ln regels/parkeerkaart.samenhang.test.ln regels/parkeerkaart.test.trig
+eyemind regels/parkeerkaart.ln regels/parkeerkaart.evaluatie.test.ln regels/parkeerkaart.test.trig
 eyemind regels/europese-handicapkaart.ln regels/europese-handicapkaart.test.ln regels/europese-handicapkaart.test.trig
 
 # het dossier valideren (schrijft met --uit een dossier zonder geweerde bewijsstukken)
@@ -108,6 +113,6 @@ eyemind --check-proof beslissingen/aanvraag-bart.proof.js \
 - **Europese Handicapkaart** verwijst naar [Richtlijn (EU) 2024/2841](http://data.europa.eu/eli/dir/2024/2841/oj), art. 4, a). De richtlijn moet nog omgezet worden (uiterlijk 5 juni 2027); de Belgische en Vlaamse omzettingsteksten zijn nog niet als ELI gevonden. Welke erkenningen meetellen is vereenvoudigd.
 - Het Staatsblad en EUR-Lex geven geen ELI per artikel of punt; die zijn nu blanco knopen met `eli:is_part_of`. MAGDA-diensten en VC-types zijn plaatshouders (`ex:`).
 - **Organisaties**: VAPH en Opgroeien hebben een URI uit het [CBB](https://data.cbb.omgeving.vlaanderen.be/). De FOD Sociale Zekerheid (KBO 0367.303.366) en de Federale Pensioendienst (KBO 0206.738.078) staan er niet in en blijven plaatshouders met hun KBO-nummer. Het CBB is een register van exploitanten in het omgevingsbeleid, geen algemeen organisatieregister; een register met alle overheidsorganisaties op basis van het KBO-nummer zou beter passen. Wie de gegevens over oorlogsinvaliditeit beheert sinds het Nationaal Instituut voor Oorlogsinvaliden in 2018 stopte, is nog uit te zoeken.
-- Domeineigenschappen (invaliditeitspercentage, zelfredzaamheid, BelRAI-scores, ...) hebben nog geen OSLO-term.
+- Domeineigenschappen (invaliditeitspercentage, zelfredzaamheid, BelRAI-scores, ...) staan in een schets van een eigen vocabularium, [handicap.ttl](handicap.ttl); resultaten van een evaluatie staan op een `handicap:Evaluatie` die de persoon betreft (`handicap:betrokkene`), en een regel leest beide uit hetzelfde bewijsstuk. Open punten (definitieve namespace, juridische basis per instrument, welke evaluatie telt als er meerdere zijn) staan in [handicap.bs](handicap.bs).
 - Structurele vertaling `regels:vertrouwensbasis` → `cccev:hasEvidenceTypeList/specifiesEvidenceType` (CONSTRUCT of N3).
 - Een bewijs controleren vereist het dossier, dus persoonsgegevens: wie mag een bewijs controleren, en hoe deelt men het minimaal?

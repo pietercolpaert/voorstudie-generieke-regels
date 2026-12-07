@@ -1,0 +1,436 @@
+<pre class=metadata>
+Title: OSLO Handicap: gegevens over de handicap van een persoon
+Shortname: handicap
+Level: none
+Status: LS
+URL: https://www.pieter.pm/voorstudie-generieke-regels/handicap/
+Markup Shorthands: markdown yes
+Image Auto Size: false
+Boilerplate: conformance no
+Editor: Pieter Colpaert, IDLab – Universiteit Gent – imec
+Abstract: Dit vocabularium beschrijft de gegevens waarmee authentieke bronnen en beslissende diensten vastleggen wat over de handicap van een persoon bekend is: evaluaties met hun resultaten (invaliditeit, zelfredzaamheid, scores op erkende schalen) en erkenningen door bevoegde diensten.
+Abstract: Beslissingsregels, beschreven met het vocabularium <a href="../">OSLO Regels</a>, gebruiken deze gegevens als invoer.
+</pre>
+
+<div class=note>
+Dit is een eerste ontwerp, geschreven tijdens een voorstudie. Het bevat de termen die de
+voorbeeldregels (de parkeerkaart en de Europese Handicapkaart) nodig hebben, en niet meer.
+</div>
+
+
+# Inleiding # {#inleiding}
+
+Er bestaat geen enkelvoudige definitie van "een persoon met een handicap". Elke voorziening heeft
+een eigen regel: de parkeerkaart kijkt naar een percentage invaliditeit, een aantal punten
+zelfredzaamheid of een BelRAI-score; de Europese Handicapkaart kijkt of een bevoegde dienst
+iemand al erkend heeft. Wat die regels wel delen, zijn de *gegevens* waarop ze steunen. Dit
+vocabularium geeft die gegevens een naam.
+
+Het vocabularium zegt dus niet *wanneer* iemand een handicap heeft. Het zegt wat een
+authentieke bron over een persoon vastgesteld heeft, zodat elke regel er haar eigen drempels op
+kan toepassen.
+
+<div class=example>
+Een MAGDA-antwoord van de FOD Sociale Zekerheid, als bewijsstuk in een dossier
+(`beslissingen/aanvraag-an.trig`):
+
+<pre highlight=turtle>
+@prefix ex:       &lt;https://example.org/> .
+@prefix handicap: &lt;https://example.org/data.vlaanderen.be/ns/handicap#> .
+@prefix xsd:      &lt;http://www.w3.org/2001/XMLSchema#> .
+
+_:magda-fod-handicap-1 {
+    _:evaluatie-1 a handicap:Evaluatie ;
+        handicap:betrokkene ex:An ;
+        handicap:instrument handicap:EvaluatieInvaliditeit ;
+        handicap:evaluatiedatum "2024-03-12"^^xsd:date ;
+        handicap:blijvendeInvaliditeit 85 .
+}
+</pre>
+
+De regel voor de parkeerkaart vergelijkt die 85 met de toetsparameter 80 van haar deelconditie
+`invaliditeit-minstens`. Een andere regel kan hetzelfde gegeven met een andere drempel gebruiken.
+</div>
+
+## Namespace ## {#namespace}
+
+<table class=data>
+<tr><th>Prefix<td>`handicap`
+<tr><th>Namespace<td>`https://example.org/data.vlaanderen.be/ns/handicap#`
+<tr><th>Bestand<td><a href="../handicap.ttl">`handicap.ttl`</a> (RDFS, labels in het Nederlands en het Engels)
+</table>
+
+De namespace is een tijdelijke plaatshouder tot er een definitieve namespace onder
+`data.vlaanderen.be/ns/` is.
+
+## Ontwerpkeuzes ## {#principes}
+
+: Een evaluatie is een klasse
+:: Een <dfn export>evaluatie</dfn> (`handicap:Evaluatie`) is één vaststelling over één persoon,
+    met een instrument, een datum en een evaluator. Haar resultaten (een percentage, een aantal
+    punten, een code of een ja/nee-antwoord) zijn eigenschappen van de evaluatie, niet van de
+    persoon. Zo kan een persoon meerdere evaluaties hebben, elk met hun eigen context.
+: Erkenningen blijven bij de persoon
+:: Een erkenning vat de beslissing van een andere dienst samen, geen vaststelling met een
+    instrument. Ze blijft, net als de pensioenleeftijd, een eigenschap van de persoon.
+: Geen drempels
+:: "Minstens 80 %" is een toetsparameter van een deelconditie in een regel, geen eigenschap
+    van een persoon. Het vocabularium bevat daarom geen termen als "zwaar gehandicapt".
+: Waardebeperkingen in het applicatieprofiel
+:: Het bereik (0 tot 100, 0 tot 18, ...) en de kardinaliteit staan in de SHACL-shapes van de
+    invoer van een regel (`regels:shape` in `voorbeeld.ttl`). Die shapes spelen de rol van
+    applicatieprofiel. De gebruiksnota van elke term vermeldt het gebruikelijke bereik.
+: Herkomst bij het bewijsstuk, context bij de evaluatie
+:: Wie een gegeven aanleverde, via welke dienst en wanneer, staat bij het bewijsstuk (de named
+    graph) waarin de evaluatie staat: `regels:afkomstigVan`, `regels:verkregenVia`,
+    `regels:verkregenOp`. Wie evalueerde, met welk instrument en op welke dag, staat bij de
+    evaluatie. Een regel leest een evaluatie en haar resultaat uit hetzelfde bewijsstuk
+    ([[#gebruik]]).
+: Ja/nee als `xsd:boolean`
+:: `false` betekent dat de bron het nagegaan heeft en dat het niet zo is. Een ontbrekend gegeven
+    betekent dat het niet bekend is. Een regel weerlegt een deelconditie enkel met `false`.
+: Persoon uit OSLO
+:: De betrokkene van een evaluatie en het domein van een erkenning is `person:Person`, de klasse
+    Persoon van OSLO.
+
+
+# Overzicht # {#overzicht}
+
+<figure>
+  <a href="../assets/handicap-overzicht.svg"><img src="../assets/handicap-overzicht.svg" style="max-width: 100%; height: auto;" alt="UML-klassediagram: de klasse handicap:Evaluatie met betrokkene (person:Person), instrument, evaluatiedatum, evaluator en tien resultaten, gegroepeerd per instrument; person:Person met drie erkenningen en de pensioenleeftijd; de codelijst van instrumenten."></a>
+  <figcaption>Overzicht van het vocabularium, gebouwd uit <code>assets/handicap-overzicht.puml</code> (PlantUML).</figcaption>
+</figure>
+
+<table class=data>
+<thead><tr><th>Groep<th>Termen<th>Bron in de voorbeelden</thead>
+<tbody>
+<tr><td>[[#Evaluatie|Evaluatie]]<td>`Evaluatie`, `betrokkene`, `instrument`, `evaluatiedatum`, `evaluator`<td>
+<tr><td>[[#evaluatie-fod|Evaluatie FOD Sociale Zekerheid]]<td>`blijvendeInvaliditeit`, `blijvendeInvaliditeitOndersteLedematen`, `verlamdOfGeamputeerdBovensteLedematen`, `verminderingZelfredzaamheid`, `verminderingVerplaatsingsmogelijkheden`<td>MAGDA, FOD Sociale Zekerheid
+<tr><td>[[#oorlog|Oorlogsinvaliditeit]]<td>`oorlogsinvaliditeit`<td>MAGDA, beheerder nog onbekend
+<tr><td>[[#kinderen|Kinderen]]<td>`medicoSocialeSchaalMobiliteit`, `zelfredzaamheidKindVerplaatsing`<td>MAGDA, Groeipakket
+<tr><td>[[#belrai|BelRAI Screener]]<td>`belraiAdlScore`, `belraiIadlVervoerHulpcode`<td>MAGDA, beheerder BelRAI
+<tr><td>[[#erkenningen|Erkenningen]]<td>`erkendMetHandicapDoorFod`, `ingeschrevenBijVaph`, `zorgtoeslagSpecifiekeOndersteuningsbehoefte`<td>MAGDA, FOD, VAPH, Groeipakket
+<tr><td>[[#context|Context]]<td>`opWettelijkePensioenleeftijd`<td>MAGDA, Federale Pensioendienst
+<tr><td>[[#instrumenten|Codelijst instrumenten]]<td>`Instrumenten` met zes concepten<td>
+</tbody>
+</table>
+
+
+# Externe termen # {#extern}
+
+<table class=data>
+<thead><tr><th>Term<th>Gebruik</thead>
+<tbody>
+<tr><td>`person:Person` (<a href="https://www.w3.org/ns/person">ISA Person</a>, in OSLO "Persoon")<td>De betrokkene van een evaluatie; domein van de erkenningen en de pensioenleeftijd.
+<tr><td>`skos:Concept`<td>Bereik van `handicap:instrument`.
+<tr><td>`xsd:integer`, `xsd:boolean`, `xsd:date`<td>Bereik van de eigenschappen.
+</tbody>
+</table>
+
+
+# Klassen # {#klassen}
+
+## Evaluatie ## {#Evaluatie}
+
+<table class=data>
+<tr><th>URI<td>`handicap:Evaluatie`
+<tr><th>Label<td>Evaluatie (nl), Assessment (en)
+<tr><th>Definitie<td>Een vaststelling over de handicap van één persoon, met een bepaald instrument, op een bepaalde datum. Een evaluatie draagt haar resultaten: een percentage, een aantal punten, een code of een ja/nee-antwoord.
+<tr><th>Gebruik<td>Een persoon kan meerdere evaluaties hebben, met verschillende instrumenten of op verschillende data. Welke evaluatie een regel gebruikt, bepaalt het bewijsstuk waarin ze staat.
+</table>
+
+<table class=data>
+<thead><tr><th>Eigenschap<th>Bereik<th>Kardinaliteit<th>Definitie</thead>
+<tbody>
+<tr id=betrokkene><td>`handicap:betrokkene`<td>`person:Person`<td>1<td>De persoon die geëvalueerd werd.
+<tr id=instrument><td>`handicap:instrument`<td>`skos:Concept` uit [[#instrumenten]]<td>0..1<td>De schaal of methode waarmee de evaluatie uitgevoerd werd. Informatief: welke schaal een resultaat gebruikt, volgt al uit de eigenschap van dat resultaat. Een regel mag een instrument wel vereisen.
+<tr id=evaluatiedatum><td>`handicap:evaluatiedatum`<td>`xsd:date`<td>0..1<td>De dag waarop de evaluatie uitgevoerd werd; niet de dag waarop het gegeven opgevraagd werd (`regels:verkregenOp` van het bewijsstuk).
+<tr id=evaluator><td>`handicap:evaluator`<td>organisatie of persoon<td>0..1<td>Wie de evaluatie uitvoerde. Kan verschillen van de authentieke bron die het gegeven aanlevert (`regels:afkomstigVan`).
+<tr><td colspan=4>De resultaten in [[#resultaten]], elk 0..1.
+</tbody>
+</table>
+
+
+# Resultaten van een evaluatie # {#resultaten}
+
+Het domein van deze eigenschappen is `handicap:Evaluatie`. De rij *Gebruikt in* noemt het
+rechtsfragment van de voorbeeldregel die het resultaat als invoer neemt, met de drempel van die
+regel. Dat is een voorbeeld van gebruik, geen deel van de definitie.
+
+## Evaluatie door de FOD Sociale Zekerheid ## {#evaluatie-fod}
+
+De Directie-generaal Personen met een handicap van de FOD Sociale Zekerheid evalueert de
+invaliditeit en de zelfredzaamheid van een persoon.
+
+### blijvende invaliditeit ### {#blijvendeInvaliditeit}
+
+<table class=data>
+<tr><th>URI<td>`handicap:blijvendeInvaliditeit`
+<tr><th>Label<td>blijvende invaliditeit (nl), permanent invalidity (en)
+<tr><th>Definitie<td>Het percentage blijvende invaliditeit van de betrokkene, zoals vastgesteld bij een medische evaluatie.
+<tr><th>Domein<td>`handicap:Evaluatie`
+<tr><th>Bereik<td>`xsd:integer`, van 0 tot 100
+<tr><th>Gebruikt in<td>Parkeerkaart, <a href="https://www.ejustice.just.fgov.be/eli/besluit/1999/05/07/1999022429/justel">MB 7 mei 1999</a>, art. 1, 1°, a): minstens 80 %
+</table>
+
+### blijvende invaliditeit onderste ledematen ### {#blijvendeInvaliditeitOndersteLedematen}
+
+<table class=data>
+<tr><th>URI<td>`handicap:blijvendeInvaliditeitOndersteLedematen`
+<tr><th>Label<td>blijvende invaliditeit onderste ledematen (nl), permanent invalidity of the lower limbs (en)
+<tr><th>Definitie<td>Het percentage blijvende invaliditeit van de betrokkene dat rechtstreeks aan de onderste ledematen te wijten is.
+<tr><th>Domein<td>`handicap:Evaluatie`
+<tr><th>Bereik<td>`xsd:integer`, van 0 tot 100
+<tr><th>Gebruik<td>Staat los van `handicap:blijvendeInvaliditeit`: iemand kan voor het geheel onder een drempel blijven en voor de onderste ledematen erboven.
+<tr><th>Gebruikt in<td>Parkeerkaart, MB 7 mei 1999, art. 1, 1°, b): minstens 50 %
+</table>
+
+### verlamd of geamputeerd bovenste ledematen ### {#verlamdOfGeamputeerdBovensteLedematen}
+
+<table class=data>
+<tr><th>URI<td>`handicap:verlamdOfGeamputeerdBovensteLedematen`
+<tr><th>Label<td>verlamd of geamputeerd bovenste ledematen (nl), paralysed or amputated upper limbs (en)
+<tr><th>Definitie<td>Of bij de betrokkene een volledige verlamming of amputatie van de bovenste ledematen is vastgesteld.
+<tr><th>Domein<td>`handicap:Evaluatie`
+<tr><th>Bereik<td>`xsd:boolean`
+<tr><th>Gebruikt in<td>Parkeerkaart, MB 7 mei 1999, art. 1, 1°, c)
+</table>
+
+### vermindering zelfredzaamheid ### {#verminderingZelfredzaamheid}
+
+<table class=data>
+<tr><th>URI<td>`handicap:verminderingZelfredzaamheid`
+<tr><th>Label<td>vermindering zelfredzaamheid (nl), reduction of self-reliance (en)
+<tr><th>Definitie<td>Het aantal punten vermindering van zelfredzaamheid van de betrokkene, op de schaal waarmee de FOD Sociale Zekerheid de zelfredzaamheid evalueert.
+<tr><th>Domein<td>`handicap:Evaluatie`
+<tr><th>Bereik<td>`xsd:integer`, van 0 tot 18
+<tr><th>Gebruikt in<td>Parkeerkaart, MB 7 mei 1999, art. 1, 1°, d): minstens 12 punten
+</table>
+
+### vermindering verplaatsingsmogelijkheden ### {#verminderingVerplaatsingsmogelijkheden}
+
+<table class=data>
+<tr><th>URI<td>`handicap:verminderingVerplaatsingsmogelijkheden`
+<tr><th>Label<td>vermindering verplaatsingsmogelijkheden (nl), reduction of mobility (en)
+<tr><th>Definitie<td>Het aantal punten vermindering van de verplaatsingsmogelijkheden van de betrokkene, het onderdeel verplaatsing van de evaluatie van de zelfredzaamheid.
+<tr><th>Domein<td>`handicap:Evaluatie`
+<tr><th>Bereik<td>`xsd:integer`, van 0 tot 3
+<tr><th>Gebruikt in<td>Parkeerkaart, art. 1, 1°, e), ingevoegd door het <a href="https://www.ejustice.just.fgov.be/eli/besluit/2003/03/03/2003022284/justel">MB van 3 maart 2003</a>: minstens 2 punten
+</table>
+
+## Oorlogsinvaliditeit ## {#oorlog}
+
+### oorlogsinvaliditeit ### {#oorlogsinvaliditeit}
+
+<table class=data>
+<tr><th>URI<td>`handicap:oorlogsinvaliditeit`
+<tr><th>Label<td>oorlogsinvaliditeit (nl), war invalidity (en)
+<tr><th>Definitie<td>Het percentage invaliditeit dat aan de betrokkene toegekend is als oorlogsinvalide.
+<tr><th>Domein<td>`handicap:Evaluatie`
+<tr><th>Bereik<td>`xsd:integer`, van 0 tot 100
+<tr><th>Gebruik<td>Wie deze gegevens beheert sinds het Nationaal Instituut voor Oorlogsinvaliden in 2018 stopte, is nog uit te zoeken.
+<tr><th>Gebruikt in<td>Parkeerkaart, MB 7 mei 1999, art. 1, 1°, h): minstens 50 %
+</table>
+
+## Kinderen ## {#kinderen}
+
+### medico-sociale schaal mobiliteit ### {#medicoSocialeSchaalMobiliteit}
+
+<table class=data>
+<tr><th>URI<td>`handicap:medicoSocialeSchaalMobiliteit`
+<tr><th>Label<td>medico-sociale schaal mobiliteit (nl), medico-social scale mobility (en)
+<tr><th>Definitie<td>Het aantal punten van de betrokkene, een kind, voor mobiliteit en verplaatsing op de medico-sociale schaal, de schaal waarmee de ondersteuningsbehoefte van een kind geëvalueerd wordt voor de kinderbijslag (vandaag het Groeipakket).
+<tr><th>Domein<td>`handicap:Evaluatie`
+<tr><th>Bereik<td>`xsd:integer`, minstens 0
+<tr><th>Gebruikt in<td>Parkeerkaart, art. 1, 1°, f), ingevoegd door het <a href="https://www.ejustice.just.fgov.be/eli/besluit/2005/09/26/2005022829/justel">MB van 26 september 2005</a>: minstens 2 punten
+</table>
+
+### zelfredzaamheid kind verplaatsing ### {#zelfredzaamheidKindVerplaatsing}
+
+<table class=data>
+<tr><th>URI<td>`handicap:zelfredzaamheidKindVerplaatsing`
+<tr><th>Label<td>zelfredzaamheid kind verplaatsing (nl), child self-reliance mobility (en)
+<tr><th>Definitie<td>Het aantal punten van de betrokkene, een kind, voor verplaatsing op de schaal van zelfredzaamheid voor kinderen.
+<tr><th>Domein<td>`handicap:Evaluatie`
+<tr><th>Bereik<td>`xsd:integer`, van 0 tot 3
+<tr><th>Gebruikt in<td>Parkeerkaart, art. 1, 1°, g), ingevoegd door het MB van 26 september 2005: minstens 2 punten
+</table>
+
+## BelRAI Screener ## {#belrai}
+
+### BelRAI ADL-score ### {#belraiAdlScore}
+
+<table class=data>
+<tr><th>URI<td>`handicap:belraiAdlScore`
+<tr><th>Label<td>BelRAI ADL-score (nl), BelRAI ADL score (en)
+<tr><th>Definitie<td>De score van de betrokkene voor de activiteiten van het dagelijks leven (ADL) op de BelRAI Screener.
+<tr><th>Domein<td>`handicap:Evaluatie`
+<tr><th>Bereik<td>`xsd:integer`, van 0 tot 6
+<tr><th>Gebruikt in<td>Parkeerkaart, art. 1, 1°, i), ingevoegd door het <a href="https://www.ejustice.just.fgov.be/eli/besluit/2026/09/16/2026202579/justel">MB van 16 september 2026</a>, voor wie de wettelijke pensioenleeftijd bereikt heeft: minstens 3
+</table>
+
+### BelRAI IADL vervoer hulpcode ### {#belraiIadlVervoerHulpcode}
+
+<table class=data>
+<tr><th>URI<td>`handicap:belraiIadlVervoerHulpcode`
+<tr><th>Label<td>BelRAI IADL vervoer hulpcode (nl), BelRAI IADL transportation assistance code (en)
+<tr><th>Definitie<td>De hulpcode van de betrokkene voor het item vervoer bij de instrumentele activiteiten van het dagelijks leven (IADL) op de BelRAI Screener: hoeveel hulp de persoon nodig heeft om zich te verplaatsen met een vervoermiddel.
+<tr><th>Domein<td>`handicap:Evaluatie`
+<tr><th>Bereik<td>`xsd:integer`, een code van 0 tot 8
+<tr><th>Gebruik<td>Een code volgens de BelRAI-capaciteitsschaal: hoe hoger, hoe meer hulp; 5 is maximale hulp, 6 volledig afhankelijk, en 8 betekent dat de activiteit niet voorkwam. De code is een categorie, geen meetwaarde: een regel die een drempel toepast, moet 8 apart behandelen.
+<tr><th>Gebruikt in<td>Parkeerkaart, art. 1, 1°, i): minstens 5, zonder 8
+</table>
+
+# Eigenschappen van een persoon # {#persoon}
+
+Het domein van deze eigenschappen is `person:Person`.
+
+## Erkenningen ## {#erkenningen}
+
+Een erkenning vat de beslissing van een bevoegde dienst samen. Welke regel die beslissing
+oplevert, zegt de vertrouwensbasis waarlangs het gegeven binnenkomt
+(`regels:levertBeslissingVan`).
+
+### erkend met handicap door de FOD ### {#erkendMetHandicapDoorFod}
+
+<table class=data>
+<tr><th>URI<td>`handicap:erkendMetHandicapDoorFod`
+<tr><th>Label<td>erkend met handicap door de FOD (nl), recognised as disabled by the FPS (en)
+<tr><th>Definitie<td>Of de FOD Sociale Zekerheid een persoon erkend heeft als persoon met een handicap.
+<tr><th>Domein<td>`person:Person`
+<tr><th>Bereik<td>`xsd:boolean`
+<tr><th>Gebruikt in<td>Europese Handicapkaart, <a href="http://data.europa.eu/eli/dir/2024/2841/oj">Richtlijn (EU) 2024/2841</a>, art. 4, a)
+</table>
+
+### ingeschreven bij het VAPH ### {#ingeschrevenBijVaph}
+
+<table class=data>
+<tr><th>URI<td>`handicap:ingeschrevenBijVaph`
+<tr><th>Label<td>ingeschreven bij het VAPH (nl), registered with the VAPH (en)
+<tr><th>Definitie<td>Of een persoon ingeschreven is bij het Vlaams Agentschap voor Personen met een Handicap (VAPH).
+<tr><th>Domein<td>`person:Person`
+<tr><th>Bereik<td>`xsd:boolean`
+<tr><th>Gebruikt in<td>Europese Handicapkaart, Richtlijn (EU) 2024/2841, art. 4, a)
+</table>
+
+### zorgtoeslag specifieke ondersteuningsbehoefte ### {#zorgtoeslagSpecifiekeOndersteuningsbehoefte}
+
+<table class=data>
+<tr><th>URI<td>`handicap:zorgtoeslagSpecifiekeOndersteuningsbehoefte`
+<tr><th>Label<td>zorgtoeslag specifieke ondersteuningsbehoefte (nl), care allowance for specific support needs (en)
+<tr><th>Definitie<td>Of voor een kind een zorgtoeslag voor kinderen met een specifieke ondersteuningsbehoefte toegekend is in het Groeipakket.
+<tr><th>Domein<td>`person:Person`
+<tr><th>Bereik<td>`xsd:boolean`
+<tr><th>Gebruik<td>Het gegeven gaat over het kind, niet over wie de toeslag ontvangt.
+<tr><th>Gebruikt in<td>Europese Handicapkaart, Richtlijn (EU) 2024/2841, art. 4, a)
+</table>
+
+## Context ## {#context}
+
+### op wettelijke pensioenleeftijd ### {#opWettelijkePensioenleeftijd}
+
+<table class=data>
+<tr><th>URI<td>`handicap:opWettelijkePensioenleeftijd`
+<tr><th>Label<td>op wettelijke pensioenleeftijd (nl), at statutory retirement age (en)
+<tr><th>Definitie<td>Of een persoon de wettelijke pensioenleeftijd bereikt heeft.
+<tr><th>Domein<td>`person:Person`
+<tr><th>Bereik<td>`xsd:boolean`
+<tr><th>Gebruik<td>Geen gegeven over een handicap: het hoort thuis in een vocabularium over personen of pensioenen en staat hier tot het daar een term heeft. Het gegeven zegt niet op welke datum; dat volgt uit `regels:verkregenOp` van het bewijsstuk waarin het staat.
+<tr><th>Gebruikt in<td>Parkeerkaart, art. 1, 1°, i)
+</table>
+
+
+# Codelijst: instrumenten # {#instrumenten}
+
+`handicap:Instrumenten` (`skos:ConceptScheme`) bevat de waarden van `handicap:instrument`.
+
+<table class=data>
+<thead><tr><th>Concept<th>Label<th>Definitie<th>Resultaten</thead>
+<tbody>
+<tr><td>`handicap:EvaluatieInvaliditeit`<td>evaluatie van de invaliditeit<td>De medische evaluatie van de blijvende invaliditeit door de FOD Sociale Zekerheid, ook voor de onderste en bovenste ledematen.<td>`blijvendeInvaliditeit`, `blijvendeInvaliditeitOndersteLedematen`, `verlamdOfGeamputeerdBovensteLedematen`
+<tr><td>`handicap:EvaluatieZelfredzaamheid`<td>evaluatie van de zelfredzaamheid<td>De evaluatie van de zelfredzaamheid door de FOD Sociale Zekerheid, met het onderdeel verplaatsing.<td>`verminderingZelfredzaamheid`, `verminderingVerplaatsingsmogelijkheden`
+<tr><td>`handicap:EvaluatieOorlogsinvaliditeit`<td>evaluatie van de oorlogsinvaliditeit<td>De vaststelling van het percentage invaliditeit van een oorlogsinvalide.<td>`oorlogsinvaliditeit`
+<tr><td>`handicap:MedicoSocialeSchaal`<td>medico-sociale schaal<td>De schaal waarmee de ondersteuningsbehoefte van een kind geëvalueerd wordt voor de kinderbijslag (vandaag het Groeipakket).<td>`medicoSocialeSchaalMobiliteit`
+<tr><td>`handicap:SchaalZelfredzaamheidKinderen`<td>schaal van zelfredzaamheid voor kinderen<td>De schaal van zelfredzaamheid voor kinderen, met het onderdeel verplaatsing.<td>`zelfredzaamheidKindVerplaatsing`
+<tr><td>`handicap:BelraiScreener`<td>BelRAI Screener<td>Het screeningsinstrument van BelRAI, met onder meer een ADL-score en IADL-items.<td>`belraiAdlScore`, `belraiIadlVervoerHulpcode`
+</tbody>
+</table>
+
+
+# Gebruik in een regel # {#gebruik}
+
+Een regel neemt een resultaat op als `regels:Invoer` met een SHACL-shape en een vertrouwensbasis
+die zegt uit welke bron het gegeven moet komen. De focusnode van de shape is de aanvrager; het pad
+loopt via de evaluatie die de aanvrager betreft:
+
+<pre highlight=turtle>
+ex:invoer-invaliditeit a regels:Invoer ;
+    regels:shape ex:InvaliditeitShape ;
+    regels:vertrouwensbasis ex:vb-magda-fod-handicap .
+
+ex:InvaliditeitShape a sh:NodeShape ;
+    sh:property [ sh:path ( [ sh:inversePath handicap:betrokkene ] handicap:blijvendeInvaliditeit ) ;
+                  sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 100 ; sh:maxCount 1 ] .
+</pre>
+
+`sh:maxCount 1` geldt per bewijsstuk: één bewijsstuk mag de persoon geen twee percentages
+geven, ook niet via twee evaluaties. Twee bewijsstukken met elk een evaluatie mogen wel; dan
+beslist de regel (zie <a href="../#samenhang">OSLO Regels, Samenhang</a>).
+
+Een uitvoerder **MOET** de evaluatie en haar resultaat uit **hetzelfde** bewijsstuk lezen. Anders
+kan een eigen verklaring een resultaat hangen aan een evaluatie uit een toegelaten bron. In Logisch
+Nederlands maakt een afgeleide zin dat expliciet, zodat de deelcondities over de persoon blijven
+spreken:
+
+<pre>
+de RDF-eigenschappen zijn:
+    *een evaluatie* betreft *een persoon* in *een bewijsstuk* is handicap:betrokkene.
+    *een evaluatie* geeft een blijvende invaliditeit van *een percentage* procent in *een bewijsstuk* is handicap:blijvendeInvaliditeit.
+
+een persoon heeft een blijvende invaliditeit van een percentage procent in een bewijsstuk
+    als een evaluatie betreft de persoon in het bewijsstuk
+    en de evaluatie geeft een blijvende invaliditeit van het percentage procent in het bewijsstuk.
+</pre>
+
+In Notation3 staan beide triples in één `log:includes`, in SPARQL 1.2 RL zijn het twee triple
+terms van hetzelfde bewijsstuk:
+
+<pre>
+?f log:includes { ?e handicap:betrokkene ?p ; ?eig ?w }
+?b rg:bevat &lt;&lt;( ?e handicap:betrokkene ?p )>> , &lt;&lt;( ?e ?eig ?w )>>
+</pre>
+
+Het testgeval Bo (`regels/parkeerkaart.evaluatie.test.ln`) bewaakt dit: de evaluatie staat in
+een MAGDA-antwoord, haar percentage enkel in een eigen verklaring, en de aanvraag krijgt
+onvoldoende bewijs. Zie ook <a href="../#invoer">OSLO Regels, Invoer</a> en
+<a href="../#ln-invoer">Invoer lezen uit het dossier</a>.
+
+
+# Privacyoverwegingen # {#privacy}
+
+Gegevens over een handicap zijn gegevens over gezondheid, een bijzondere categorie
+persoonsgegevens (AVG, art. 9). Een regel **ZOU** daarom enkel de eigenschappen **MOETEN**
+opvragen die haar deelcondities nodig hebben, en **ZOU** de bevestigingsroute **MOETEN**
+aanbieden waar een geschikte verifieerbare verklaring bestaat, zodat een aanvrager kan bewijzen
+dat een drempel gehaald is zonder de waarde te delen.
+
+
+# Open punten # {#open-punten}
+
+* Een definitieve namespace onder `data.vlaanderen.be/ns/`, en afstemming met de bestaande
+    OSLO-vocabularia (Persoon, Organisatie) en met de MAGDA-diensten die deze gegevens leveren.
+* De juridische basis van elk instrument (de evaluatie van zelfredzaamheid, de medico-sociale
+    schaal, de BelRAI Screener), naast de regels die ze gebruiken. Die ELI's zijn nog niet
+    nagekeken.
+* Welke evaluatie telt als een persoon er meerdere heeft: de meest recente, de laatste vóór de
+    peildatum, of enkel een die nog geldig is? Dat vraagt een geldigheid per evaluatie (bv. bij
+    een herziening) en een keuze in de regel. Nu beslist de regel over alle evaluaties in
+    toegelaten bewijsstukken samen, zoals over meerdere bewijsstukken.
+* Of een regel het instrument moet vereisen, en of het instrument verplicht wordt.
+* Het bereik van `handicap:evaluator`: een OSLO-organisatie, of ook een persoon (een arts).
+* Een erkenning als eigen klasse (met de beslissende dienst, de datum en de regel), naar het
+    voorbeeld van de evaluatie.
+* De BelRAI-hulpcodes als SKOS-codelijst in plaats van gehele getallen.
+* `handicap:opWettelijkePensioenleeftijd` verhuizen naar een vocabularium over personen of
+    pensioenen, of laten berekenen uit de geboortedatum.
+* Een apart applicatieprofiel met de waardebeperkingen, los van de shapes per regel.

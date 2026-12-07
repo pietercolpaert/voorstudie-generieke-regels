@@ -114,7 +114,10 @@ Deze specificatie onderscheidt de volgende rollen:
   <figcaption>Overzicht van het vocabularium. Klik op het diagram om het op volle grootte te openen. Het wordt gebouwd uit <code>assets/regels-overzicht.puml</code> (PlantUML).</figcaption>
 </figure>
 
-Het volledige vocabularium staat in `terms.ttl`; [[#vocabularium]] vat het samen.
+Het volledige vocabularium staat in `terms.ttl`; [[#vocabularium]] vat het samen. De gegevens
+over een handicap in de voorbeelden gebruiken een tweede vocabularium,
+[OSLO Handicap](handicap/) (`handicap:`, namespace
+`https://example.org/data.vlaanderen.be/ns/handicap#`, bestand `handicap.ttl`).
 
 
 # Een regel publiceren # {#regel-publiceren}
@@ -214,7 +217,7 @@ Een `regels:Invoer` beschrijft gegevens die de regel nodig heeft.
 * Een invoer **MOET** minstens één `regels:vertrouwensbasis` hebben: de soorten bewijsstukken
     waarlangs de gegevens aanvaard worden.
 * Een ja/nee-gegeven **ZOU MOETEN** als `xsd:boolean` uitgedrukt worden
-    (`ex:An ex:opWettelijkePensioenleeftijd true`), met een shape die `sh:datatype xsd:boolean`
+    (`ex:An handicap:opWettelijkePensioenleeftijd true`), met een shape die `sh:datatype xsd:boolean`
     vraagt. Logisch Nederlands laat `true` en `1` overeenkomen met `ja`, en `false` en `0`
     met `nee` (vanaf eyemind 0.9.46). Een uitdrukkelijk `false` is iets anders dan een
     ontbrekend gegeven: geen van beide toont de deelconditie aan.
@@ -227,9 +230,13 @@ ex:invoer-invaliditeit a regels:Invoer ;
     regels:vertrouwensbasis ex:vb-magda-fod-handicap .
 
 ex:InvaliditeitShape a sh:NodeShape ;
-    sh:property [ sh:path ex:blijvendeInvaliditeit ; sh:datatype xsd:integer ;
-                  sh:minInclusive 0 ; sh:maxInclusive 100 ; sh:maxCount 1 ] .
+    sh:property [ sh:path ( [ sh:inversePath handicap:betrokkene ] handicap:blijvendeInvaliditeit ) ;
+                  sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 100 ; sh:maxCount 1 ] .
 </pre>
+
+De focusnode is de persoon. Het percentage staat op een evaluatie (`handicap:Evaluatie`) die de
+persoon betreft, vandaar het pad via `handicap:betrokkene`
+([OSLO Handicap](handicap/#Evaluatie)).
 </div>
 
 ## Deelcondities ## {#deelcondities}
@@ -409,6 +416,7 @@ integriteitsbewijs):
 
 <pre highlight=turtle>
 @prefix ex:     &lt;https://example.org/> .
+@prefix handicap: &lt;https://example.org/data.vlaanderen.be/ns/handicap#> .
 @prefix xsd:    &lt;http://www.w3.org/2001/XMLSchema#> .
 @prefix regels: &lt;https://example.org/data.vlaanderen.be/ns/regels#> .
 
@@ -417,7 +425,13 @@ _:magda-fod-handicap-1 regels:soort ex:vb-magda-fod-handicap ;
     regels:verkregenVia ex:magda-dienst-handicap-attesten ;
     regels:verkregenOp "2026-12-01T09:00:00Z"^^xsd:dateTime .
 
-_:magda-fod-handicap-1 { ex:An ex:blijvendeInvaliditeit 85 . }
+_:magda-fod-handicap-1 {
+    _:evaluatie-1 a handicap:Evaluatie ;
+        handicap:betrokkene ex:An ;
+        handicap:instrument handicap:EvaluatieInvaliditeit ;
+        handicap:evaluatiedatum "2024-03-12"^^xsd:date ;
+        handicap:blijvendeInvaliditeit 85 .
+}
 </pre>
 </div>
 
@@ -526,7 +540,7 @@ geeft onder meer:
 <pre>
 _:zelfverklaard-1        ongeldig      de graaf zegt zelf regels:soort
 _:magda-fod-handicap-16  ongeldig      de graaf zegt zelf regels:soort
-_:magda-fod-handicap-17  niet conform  ex:invoer-invaliditeit: &lt;https://example.org/blijvendeInvaliditeit> = -1
+_:magda-fod-handicap-17  niet conform  ex:invoer-invaliditeit: ^&lt;https://example.org/data.vlaanderen.be/ns/handicap#betrokkene>/&lt;https://example.org/data.vlaanderen.be/ns/handicap#blijvendeInvaliditeit> = -1
 </pre>
 </div>
 
@@ -630,8 +644,21 @@ inbegrepen.
 
 <pre>
 de RDF-eigenschappen zijn:
-    *een persoon* heeft een blijvende invaliditeit van *een percentage* procent in *een bewijsstuk* is ex:blijvendeInvaliditeit.
+    *een evaluatie* betreft *een persoon* in *een bewijsstuk* is handicap:betrokkene.
+    *een evaluatie* geeft een blijvende invaliditeit van *een percentage* procent in *een bewijsstuk* is handicap:blijvendeInvaliditeit.
 </pre>
+
+Een gegeven dat via een tussenknoop loopt, zoals een evaluatie, **MOET** met al zijn stappen uit
+hetzelfde bewijsstuk gelezen worden. Anders kan een eigen verklaring een resultaat hangen aan een
+evaluatie uit een toegelaten bron. Een afgeleide zin houdt de deelcondities leesbaar:
+
+<pre>
+een persoon heeft een blijvende invaliditeit van een percentage procent in een bewijsstuk
+    als een evaluatie betreft de persoon in het bewijsstuk
+    en de evaluatie geeft een blijvende invaliditeit van het percentage procent in het bewijsstuk.
+</pre>
+
+De testgevallen in `regels/parkeerkaart.evaluatie.test.ln` bewaken dit (Bo).
 
 ## Vertrouwenskaders ## {#ln-kaders}
 
@@ -898,7 +925,7 @@ bewijsstuk opzoeken:
 <pre>
 { ?a rg:moet ?x ; rg:ingediendDoor ?p . ?x rg:voorwaarde ?v ; rg:toetsparameters ?par . ?par rdf:first ?G .
   ?v rg:gegeven ?eig ; rg:kader ?k .
-  ?b rg:toegelatenOnder ?k ; graph:content ?f . ?f log:includes { ?p ?eig ?w } .
+  ?b rg:toegelatenOnder ?k ; graph:content ?f . ?f log:includes { ?e handicap:betrokkene ?p ; ?eig ?w } .
   ?w math:notLessThan ?G }
     => { ?a rg:toontAan ?v } .
 </pre>
@@ -912,7 +939,8 @@ gewone triples, en elke triple van een named graph wordt een RDF 1.2-*triple ter
 
 <pre highlight=turtle>
 _:magda-fod-handicap-1 regels:soort ex:vb-magda-fod-handicap .
-_:magda-fod-handicap-1 rg:bevat &lt;&lt;( ex:An ex:blijvendeInvaliditeit 85 )>> .
+_:magda-fod-handicap-1 rg:bevat &lt;&lt;( _:evaluatie-1 handicap:betrokkene ex:An )>> ,
+    &lt;&lt;( _:evaluatie-1 handicap:blijvendeInvaliditeit 85 )>> .
 </pre>
 
 Een triple term wordt niet beweerd: net als in N3 gelden de gegevens van een bewijsstuk niet als
@@ -922,7 +950,7 @@ feit, en is de standaardgraaf rechtstreeks te lezen. De regel leest een bewijsst
 RULE rg:drempel-aangetoond { ?a rg:toontAan ?v }
 WHERE { ?a rg:moet ?x ; rg:ingediendDoor ?p . ?x rg:voorwaarde ?v ; rg:toetsparameters ?par . ?par rdf:first ?G .
         ?v rg:gegeven ?eig ; rg:kader ?k .
-        ?b rg:toegelatenOnder ?k ; rg:bevat &lt;&lt;( ?p ?eig ?w )>> .
+        ?b rg:toegelatenOnder ?k ; rg:bevat &lt;&lt;( ?e handicap:betrokkene ?p )>> , &lt;&lt;( ?e ?eig ?w )>> .
         FILTER(?w >= ?G) }
 </pre>
 
@@ -1122,7 +1150,7 @@ Een informatieve mapping naar IBM ODM staat als commentaar in hetzelfde bestand.
     de LN-versie.
 * Een structurele vertaling van `regels:vertrouwensbasis` naar
     `cccev:hasEvidenceTypeList`/`cccev:specifiesEvidenceType`.
-* OSLO-termen voor de domeineigenschappen in de voorbeelden, die nu onder `ex:` staan.
+* De open punten van het handicap-vocabularium staan in [OSLO Handicap](handicap/#open-punten).
 * De standaardgraaf rechtstreeks selecteren in Logisch Nederlands, in plaats van "in geen
     enkele named graph" ([[#ln-kaders]]). Dat vraagt een uitbreiding van eyemind.
 * Een validatierapport in RDF (`sh:ValidationReport` per bewijsstuk) in plaats van tekst.

@@ -45,6 +45,7 @@ export function vergelijk() {
   const gevallen = [
     ['parkeerkaart', 'regels/parkeerkaart.test.ln', 'regels/parkeerkaart.test.trig'],
     ['parkeerkaart', 'regels/parkeerkaart.samenhang.test.ln', 'regels/parkeerkaart.test.trig'],
+    ['parkeerkaart', 'regels/parkeerkaart.evaluatie.test.ln', 'regels/parkeerkaart.test.trig'],
     ['europese-handicapkaart', 'regels/europese-handicapkaart.test.ln', 'regels/europese-handicapkaart.test.trig'],
     ...voorbeelden.map((v) => [path.basename(v.regel, '.ln'), v.aanvraag, v.dossier]),
   ];

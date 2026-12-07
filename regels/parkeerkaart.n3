@@ -13,6 +13,7 @@
 
 @prefix rg:     <https://example.org/regels/uitdrukking#> .
 @prefix ex:     <https://example.org/> .
+@prefix handicap: <https://example.org/data.vlaanderen.be/ns/handicap#> .
 @prefix regels: <https://example.org/data.vlaanderen.be/ns/regels#> .
 @prefix graph:  <https://eyereasoner.github.io/eyemind/graph#> .
 @prefix log:    <http://www.w3.org/2000/10/swap/log#> .
@@ -80,23 +81,23 @@ ex:dc-belrai rg:isDeelvoorwaarde rg:belrai-na-pensioenleeftijd .
 # Per voorwaarde: welk gegeven, uit welk kader. De regels daaronder gelden voor alle
 # deelvoorwaarden met één drempel; zo hoeft de vergelijking maar één keer geschreven.
 
-rg:invaliditeit-minstens rg:gegeven ex:blijvendeInvaliditeit ; rg:kader rg:attest-handicap .
-rg:onderste-ledematen-minstens rg:gegeven ex:blijvendeInvaliditeitOndersteLedematen ; rg:kader rg:attest-handicap .
-rg:zelfredzaamheid-minstens rg:gegeven ex:verminderingZelfredzaamheid ; rg:kader rg:attest-handicap .
-rg:verplaatsing-minstens rg:gegeven ex:verminderingVerplaatsingsmogelijkheden ; rg:kader rg:attest-handicap .
-rg:oorlogsinvaliditeit-minstens rg:gegeven ex:oorlogsinvaliditeit ; rg:kader rg:oorlogsinvaliditeit .
-rg:kind-mobiliteit-minstens rg:gegeven ex:medicoSocialeSchaalMobiliteit ; rg:kader rg:kinderschaal .
-rg:kind-verplaatsing-minstens rg:gegeven ex:zelfredzaamheidKindVerplaatsing ; rg:kader rg:kinderschaal .
+rg:invaliditeit-minstens rg:gegeven handicap:blijvendeInvaliditeit ; rg:kader rg:attest-handicap .
+rg:onderste-ledematen-minstens rg:gegeven handicap:blijvendeInvaliditeitOndersteLedematen ; rg:kader rg:attest-handicap .
+rg:zelfredzaamheid-minstens rg:gegeven handicap:verminderingZelfredzaamheid ; rg:kader rg:attest-handicap .
+rg:verplaatsing-minstens rg:gegeven handicap:verminderingVerplaatsingsmogelijkheden ; rg:kader rg:attest-handicap .
+rg:oorlogsinvaliditeit-minstens rg:gegeven handicap:oorlogsinvaliditeit ; rg:kader rg:oorlogsinvaliditeit .
+rg:kind-mobiliteit-minstens rg:gegeven handicap:medicoSocialeSchaalMobiliteit ; rg:kader rg:kinderschaal .
+rg:kind-verplaatsing-minstens rg:gegeven handicap:zelfredzaamheidKindVerplaatsing ; rg:kader rg:kinderschaal .
 
 { ?a rg:moet ?x ; rg:ingediendDoor ?p . ?x rg:voorwaarde ?v ; rg:toetsparameters ?par . ?par rdf:first ?G .
   ?v rg:gegeven ?eig ; rg:kader ?k .
-  ?b rg:toegelatenOnder ?k ; graph:content ?f . ?f log:includes { ?p ?eig ?w } .
+  ?b rg:toegelatenOnder ?k ; graph:content ?f . ?f log:includes { ?e handicap:betrokkene ?p ; ?eig ?w } .
   ?w math:notLessThan ?G }
     => { ?a rg:toontAan ?v . ?a rg:onderbouwing (?v ?b) } .
 
 { ?a rg:moet ?x ; rg:ingediendDoor ?p . ?x rg:voorwaarde ?v ; rg:toetsparameters ?par . ?par rdf:first ?G .
   ?v rg:gegeven ?eig ; rg:kader ?k .
-  ?b rg:toegelatenOnder ?k ; graph:content ?f . ?f log:includes { ?p ?eig ?w } .
+  ?b rg:toegelatenOnder ?k ; graph:content ?f . ?f log:includes { ?e handicap:betrokkene ?p ; ?eig ?w } .
   ?w math:lessThan ?G }
     => { ?a rg:weerlegt ?v } .
 
@@ -104,12 +105,12 @@ rg:kind-verplaatsing-minstens rg:gegeven ex:zelfredzaamheidKindVerplaatsing ; rg
 
 { ?a rg:moet ?x ; rg:ingediendDoor ?p . ?x rg:voorwaarde rg:verlamming-bovenste-ledematen .
   ?b rg:toegelatenOnder rg:attest-handicap ; graph:content ?f .
-  ?f log:includes { ?p ex:verlamdOfGeamputeerdBovensteLedematen true } }
+  ?f log:includes { ?e handicap:betrokkene ?p ; handicap:verlamdOfGeamputeerdBovensteLedematen true } }
     => { ?a rg:toontAan rg:verlamming-bovenste-ledematen . ?a rg:onderbouwing (rg:verlamming-bovenste-ledematen ?b) } .
 
 { ?a rg:moet ?x ; rg:ingediendDoor ?p . ?x rg:voorwaarde rg:verlamming-bovenste-ledematen .
   ?b rg:toegelatenOnder rg:attest-handicap ; graph:content ?f .
-  ?f log:includes { ?p ex:verlamdOfGeamputeerdBovensteLedematen false } }
+  ?f log:includes { ?e handicap:betrokkene ?p ; handicap:verlamdOfGeamputeerdBovensteLedematen false } }
     => { ?a rg:weerlegt rg:verlamming-bovenste-ledematen } .
 
 # --- i) BelRAI na de pensioenleeftijd: drie gegevens uit twee soorten bewijsstukken ----
@@ -118,30 +119,30 @@ rg:kind-verplaatsing-minstens rg:gegeven ex:zelfredzaamheidKindVerplaatsing ; rg
 
 { ?a rg:moet ?x ; rg:ingediendDoor ?p . ?x rg:voorwaarde rg:belrai-na-pensioenleeftijd ; rg:toetsparameters ?par .
   ?par rdf:first ?A ; rdf:rest ?t . ?t rdf:first ?H .
-  ?b1 rg:toegelatenOnder rg:pensioen ; graph:content ?f1 . ?f1 log:includes { ?p ex:opWettelijkePensioenleeftijd true } .
-  ?b2 rg:toegelatenOnder rg:belrai ; graph:content ?f2 . ?f2 log:includes { ?p ex:belraiAdlScore ?s } .
+  ?b1 rg:toegelatenOnder rg:pensioen ; graph:content ?f1 . ?f1 log:includes { ?p handicap:opWettelijkePensioenleeftijd true } .
+  ?b2 rg:toegelatenOnder rg:belrai ; graph:content ?f2 . ?f2 log:includes { ?e2 handicap:betrokkene ?p ; handicap:belraiAdlScore ?s } .
   ?s math:notLessThan ?A .
-  ?b3 rg:toegelatenOnder rg:belrai ; graph:content ?f3 . ?f3 log:includes { ?p ex:belraiIadlVervoerHulpcode ?c } .
+  ?b3 rg:toegelatenOnder rg:belrai ; graph:content ?f3 . ?f3 log:includes { ?e3 handicap:betrokkene ?p ; handicap:belraiIadlVervoerHulpcode ?c } .
   ?c math:notLessThan ?H . ?c math:notGreaterThan 6 }
     => { ?a rg:toontAan rg:belrai-na-pensioenleeftijd . ?a rg:onderbouwing (rg:belrai-na-pensioenleeftijd ?b2) } .
 
 { ?a rg:moet ?x ; rg:ingediendDoor ?p . ?x rg:voorwaarde rg:belrai-na-pensioenleeftijd .
-  ?b rg:toegelatenOnder rg:pensioen ; graph:content ?f . ?f log:includes { ?p ex:opWettelijkePensioenleeftijd false } }
+  ?b rg:toegelatenOnder rg:pensioen ; graph:content ?f . ?f log:includes { ?p handicap:opWettelijkePensioenleeftijd false } }
     => { ?a rg:weerlegt rg:belrai-na-pensioenleeftijd } .
 
 { ?a rg:moet ?x ; rg:ingediendDoor ?p . ?x rg:voorwaarde rg:belrai-na-pensioenleeftijd ; rg:toetsparameters ?par .
   ?par rdf:first ?A .
-  ?b rg:toegelatenOnder rg:belrai ; graph:content ?f . ?f log:includes { ?p ex:belraiAdlScore ?s } .
+  ?b rg:toegelatenOnder rg:belrai ; graph:content ?f . ?f log:includes { ?e handicap:betrokkene ?p ; handicap:belraiAdlScore ?s } .
   ?s math:lessThan ?A }
     => { ?a rg:weerlegt rg:belrai-na-pensioenleeftijd } .
 
 { ?a rg:moet ?x ; rg:ingediendDoor ?p . ?x rg:voorwaarde rg:belrai-na-pensioenleeftijd ; rg:toetsparameters ?par .
   ?par rdf:rest ?t . ?t rdf:first ?H .
-  ?b rg:toegelatenOnder rg:belrai ; graph:content ?f . ?f log:includes { ?p ex:belraiIadlVervoerHulpcode ?c } .
+  ?b rg:toegelatenOnder rg:belrai ; graph:content ?f . ?f log:includes { ?e handicap:betrokkene ?p ; handicap:belraiIadlVervoerHulpcode ?c } .
   ?c math:lessThan ?H }
     => { ?a rg:weerlegt rg:belrai-na-pensioenleeftijd } .
 
 { ?a rg:moet ?x ; rg:ingediendDoor ?p . ?x rg:voorwaarde rg:belrai-na-pensioenleeftijd .
-  ?b rg:toegelatenOnder rg:belrai ; graph:content ?f . ?f log:includes { ?p ex:belraiIadlVervoerHulpcode ?c } .
+  ?b rg:toegelatenOnder rg:belrai ; graph:content ?f . ?f log:includes { ?e handicap:betrokkene ?p ; handicap:belraiIadlVervoerHulpcode ?c } .
   ?c math:greaterThan 6 }
     => { ?a rg:weerlegt rg:belrai-na-pensioenleeftijd } .

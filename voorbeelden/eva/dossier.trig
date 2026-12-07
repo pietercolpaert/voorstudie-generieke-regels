@@ -1,4 +1,5 @@
 @prefix ex:     <https://example.org/> .
+@prefix handicap: <https://example.org/data.vlaanderen.be/ns/handicap#> .
 @prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
 @prefix cbb:    <https://data.cbb.omgeving.vlaanderen.be/id/exploitant/> .
 @prefix regels: <https://example.org/data.vlaanderen.be/ns/regels#> .
@@ -8,4 +9,4 @@ _:magda-vaph-1 regels:soort ex:vb-magda-vaph ;
     regels:afkomstigVan cbb:01859826000017 ;
     regels:verkregenVia ex:magda-dienst-vaph ;
     regels:verkregenOp "2026-12-01T09:00:00Z"^^xsd:dateTime .
-_:magda-vaph-1 { ex:Eva ex:ingeschrevenBijVaph true . }
+_:magda-vaph-1 { ex:Eva handicap:ingeschrevenBijVaph true . }

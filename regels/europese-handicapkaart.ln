@@ -66,6 +66,7 @@ de sjablonen zijn:
 
 de prefixen zijn:
     ex is https://example.org/.
+    handicap is https://example.org/data.vlaanderen.be/ns/handicap#.
     regels is https://example.org/data.vlaanderen.be/ns/regels#.
     rdf is http://www.w3.org/1999/02/22-rdf-syntax-ns#.
 
@@ -81,9 +82,9 @@ de RDF-eigenschappen zijn:
     *een bevestiging* heeft toetsparameters *een rdf-lijst* in *een graaf* is regels:toetsparameters.
     *een cel* heeft als eerste *een waarde* in *een graaf* is rdf:first.
     *een cel* heeft als rest *een volgende cel* in *een graaf* is rdf:rest.
-    *een persoon* is door de FOD erkend met een handicap met antwoord *een antwoord* in *een bewijsstuk* is ex:erkendMetHandicapDoorFod.
-    *een persoon* is ingeschreven bij het VAPH met antwoord *een antwoord* in *een bewijsstuk* is ex:ingeschrevenBijVaph.
-    *een persoon* heeft zorgtoeslag voor een specifieke ondersteuningsbehoefte met antwoord *een antwoord* in *een bewijsstuk* is ex:zorgtoeslagSpecifiekeOndersteuningsbehoefte.
+    *een persoon* is door de FOD erkend met een handicap met antwoord *een antwoord* in *een bewijsstuk* is handicap:erkendMetHandicapDoorFod.
+    *een persoon* is ingeschreven bij het VAPH met antwoord *een antwoord* in *een bewijsstuk* is handicap:ingeschrevenBijVaph.
+    *een persoon* heeft zorgtoeslag voor een specifieke ondersteuningsbehoefte met antwoord *een antwoord* in *een bewijsstuk* is handicap:zorgtoeslagSpecifiekeOndersteuningsbehoefte.
 
 de kennisbank europese-handicapkaart bevat:
 

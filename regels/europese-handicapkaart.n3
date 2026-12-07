@@ -12,6 +12,7 @@
 
 @prefix rg:     <https://example.org/regels/uitdrukking#> .
 @prefix ex:     <https://example.org/> .
+@prefix handicap: <https://example.org/data.vlaanderen.be/ns/handicap#> .
 @prefix graph:  <https://eyereasoner.github.io/eyemind/graph#> .
 @prefix log:    <http://www.w3.org/2000/10/swap/log#> .
 
@@ -28,9 +29,9 @@ ex:dc-zorgtoeslag rg:isDeelvoorwaarde rg:zorgtoeslag-ondersteuningsbehoefte .
 
 # --- Route 1: per erkenning een ja/nee-gegeven uit één soort bewijsstuk ---------------
 
-rg:erkenning-fod rg:gegeven ex:erkendMetHandicapDoorFod ; rg:bron ex:vb-magda-fod-handicap .
-rg:inschrijving-vaph rg:gegeven ex:ingeschrevenBijVaph ; rg:bron ex:vb-magda-vaph .
-rg:zorgtoeslag-ondersteuningsbehoefte rg:gegeven ex:zorgtoeslagSpecifiekeOndersteuningsbehoefte ; rg:bron ex:vb-magda-groeipakket .
+rg:erkenning-fod rg:gegeven handicap:erkendMetHandicapDoorFod ; rg:bron ex:vb-magda-fod-handicap .
+rg:inschrijving-vaph rg:gegeven handicap:ingeschrevenBijVaph ; rg:bron ex:vb-magda-vaph .
+rg:zorgtoeslag-ondersteuningsbehoefte rg:gegeven handicap:zorgtoeslagSpecifiekeOndersteuningsbehoefte ; rg:bron ex:vb-magda-groeipakket .
 
 { ?a rg:moet ?x ; rg:ingediendDoor ?p . ?x rg:voorwaarde ?v . ?v rg:gegeven ?eig ; rg:bron ?s .
   ?b rg:geldigeSoort ?s ; graph:content ?f . ?f log:includes { ?p ?eig true } }

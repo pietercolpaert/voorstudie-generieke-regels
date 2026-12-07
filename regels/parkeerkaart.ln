@@ -91,6 +91,17 @@ de sjablonen zijn:
     *een persoon* heeft op de BelRAI Screener voor IADL vervoer hulpcode *een code* in *een bewijsstuk*,
     *een persoon* is verlamd of geamputeerd aan de bovenste ledematen met antwoord *een antwoord* in *een bewijsstuk*,
     *een persoon* heeft de wettelijke pensioenleeftijd bereikt met antwoord *een antwoord* in *een bewijsstuk*,
+    *een evaluatie* betreft *een persoon* in *een bewijsstuk*,
+    *een evaluatie* geeft een blijvende invaliditeit van *een percentage* procent in *een bewijsstuk*,
+    *een evaluatie* geeft een blijvende invaliditeit door de onderste ledematen van *een percentage* procent in *een bewijsstuk*,
+    *een evaluatie* geeft een vermindering van zelfredzaamheid van *een aantal* punten in *een bewijsstuk*,
+    *een evaluatie* geeft een vermindering van verplaatsingsmogelijkheden van *een aantal* punten in *een bewijsstuk*,
+    *een evaluatie* geeft een oorlogsinvaliditeit van *een percentage* procent in *een bewijsstuk*,
+    *een evaluatie* geeft op de medico-sociale schaal *een aantal* punten voor mobiliteit en verplaatsing in *een bewijsstuk*,
+    *een evaluatie* geeft op de schaal van zelfredzaamheid voor kinderen *een aantal* punten voor verplaatsing in *een bewijsstuk*,
+    *een evaluatie* geeft op de BelRAI Screener een ADL-score van *een score* in *een bewijsstuk*,
+    *een evaluatie* geeft op de BelRAI Screener voor IADL vervoer hulpcode *een code* in *een bewijsstuk*,
+    *een evaluatie* geeft verlamming of amputatie van de bovenste ledematen met antwoord *een antwoord* in *een bewijsstuk*,
     *een aanvraag* dient *een bewijs* in,
     *een controleur* is onder *een regeling* toegelaten voor *een voorwaarde*,
     *een aanvraag* van *een persoon* onder *een regeling* toont *een voorwaarde* aan via *een onderbouwing*,
@@ -109,6 +120,7 @@ de sjablonen zijn:
 
 de prefixen zijn:
     ex is https://example.org/.
+    handicap is https://example.org/data.vlaanderen.be/ns/handicap#.
     regels is https://example.org/data.vlaanderen.be/ns/regels#.
     rdf is http://www.w3.org/1999/02/22-rdf-syntax-ns#.
 
@@ -124,18 +136,20 @@ de RDF-eigenschappen zijn:
     *een bevestiging* heeft toetsparameters *een rdf-lijst* in *een graaf* is regels:toetsparameters.
     *een cel* heeft als eerste *een waarde* in *een graaf* is rdf:first.
     *een cel* heeft als rest *een volgende cel* in *een graaf* is rdf:rest.
-    *een persoon* heeft een blijvende invaliditeit van *een percentage* procent in *een bewijsstuk* is ex:blijvendeInvaliditeit.
-    *een persoon* heeft een blijvende invaliditeit door de onderste ledematen van *een percentage* procent in *een bewijsstuk* is ex:blijvendeInvaliditeitOndersteLedematen.
-    *een persoon* heeft een vermindering van zelfredzaamheid van *een aantal* punten in *een bewijsstuk* is ex:verminderingZelfredzaamheid.
-    *een persoon* heeft een vermindering van verplaatsingsmogelijkheden van *een aantal* punten in *een bewijsstuk* is ex:verminderingVerplaatsingsmogelijkheden.
-    *een persoon* heeft een oorlogsinvaliditeit van *een percentage* procent in *een bewijsstuk* is ex:oorlogsinvaliditeit.
-    *een persoon* heeft op de medico-sociale schaal *een aantal* punten voor mobiliteit en verplaatsing in *een bewijsstuk* is ex:medicoSocialeSchaalMobiliteit.
-    *een persoon* heeft op de schaal van zelfredzaamheid voor kinderen *een aantal* punten voor verplaatsing in *een bewijsstuk* is ex:zelfredzaamheidKindVerplaatsing.
-    *een persoon* heeft op de BelRAI Screener een ADL-score van *een score* in *een bewijsstuk* is ex:belraiAdlScore.
-    *een persoon* heeft op de BelRAI Screener voor IADL vervoer hulpcode *een code* in *een bewijsstuk* is ex:belraiIadlVervoerHulpcode.
+    % Gegevens over een handicap staan op een evaluatie (handicap:Evaluatie), niet op de persoon.
+    *een evaluatie* betreft *een persoon* in *een bewijsstuk* is handicap:betrokkene.
+    *een evaluatie* geeft een blijvende invaliditeit van *een percentage* procent in *een bewijsstuk* is handicap:blijvendeInvaliditeit.
+    *een evaluatie* geeft een blijvende invaliditeit door de onderste ledematen van *een percentage* procent in *een bewijsstuk* is handicap:blijvendeInvaliditeitOndersteLedematen.
+    *een evaluatie* geeft een vermindering van zelfredzaamheid van *een aantal* punten in *een bewijsstuk* is handicap:verminderingZelfredzaamheid.
+    *een evaluatie* geeft een vermindering van verplaatsingsmogelijkheden van *een aantal* punten in *een bewijsstuk* is handicap:verminderingVerplaatsingsmogelijkheden.
+    *een evaluatie* geeft een oorlogsinvaliditeit van *een percentage* procent in *een bewijsstuk* is handicap:oorlogsinvaliditeit.
+    *een evaluatie* geeft op de medico-sociale schaal *een aantal* punten voor mobiliteit en verplaatsing in *een bewijsstuk* is handicap:medicoSocialeSchaalMobiliteit.
+    *een evaluatie* geeft op de schaal van zelfredzaamheid voor kinderen *een aantal* punten voor verplaatsing in *een bewijsstuk* is handicap:zelfredzaamheidKindVerplaatsing.
+    *een evaluatie* geeft op de BelRAI Screener een ADL-score van *een score* in *een bewijsstuk* is handicap:belraiAdlScore.
+    *een evaluatie* geeft op de BelRAI Screener voor IADL vervoer hulpcode *een code* in *een bewijsstuk* is handicap:belraiIadlVervoerHulpcode.
     % Ja/nee-gegevens zijn xsd:boolean: true of 1 is ja, false of 0 is nee.
-    *een persoon* is verlamd of geamputeerd aan de bovenste ledematen met antwoord *een antwoord* in *een bewijsstuk* is ex:verlamdOfGeamputeerdBovensteLedematen.
-    *een persoon* heeft de wettelijke pensioenleeftijd bereikt met antwoord *een antwoord* in *een bewijsstuk* is ex:opWettelijkePensioenleeftijd.
+    *een evaluatie* geeft verlamming of amputatie van de bovenste ledematen met antwoord *een antwoord* in *een bewijsstuk* is handicap:verlamdOfGeamputeerdBovensteLedematen.
+    *een persoon* heeft de wettelijke pensioenleeftijd bereikt met antwoord *een antwoord* in *een bewijsstuk* is handicap:opWettelijkePensioenleeftijd.
 
 de kennisbank parkeerkaart bevat:
 
@@ -237,6 +251,41 @@ de kennisbank parkeerkaart bevat:
     ex:dc-kindMobiliteit is de deelvoorwaarde kind-mobiliteit-minstens.
     ex:dc-kindVerplaatsing is de deelvoorwaarde kind-verplaatsing-minstens.
     ex:dc-belrai is de deelvoorwaarde belrai-na-pensioenleeftijd.
+
+    % --- Gegevens uit een evaluatie ---
+    % Een gegeven over een handicap staat op een evaluatie die de persoon betreft.
+    % Evaluatie en gegeven moeten in hetzelfde bewijsstuk staan: zo geldt de
+    % vertrouwenscontrole voor beide.
+    een persoon heeft een blijvende invaliditeit van een percentage procent in een bewijsstuk
+        als een evaluatie betreft de persoon in het bewijsstuk
+        en de evaluatie geeft een blijvende invaliditeit van het percentage procent in het bewijsstuk.
+    een persoon heeft een blijvende invaliditeit door de onderste ledematen van een percentage procent in een bewijsstuk
+        als een evaluatie betreft de persoon in het bewijsstuk
+        en de evaluatie geeft een blijvende invaliditeit door de onderste ledematen van het percentage procent in het bewijsstuk.
+    een persoon heeft een vermindering van zelfredzaamheid van een aantal punten in een bewijsstuk
+        als een evaluatie betreft de persoon in het bewijsstuk
+        en de evaluatie geeft een vermindering van zelfredzaamheid van het aantal punten in het bewijsstuk.
+    een persoon heeft een vermindering van verplaatsingsmogelijkheden van een aantal punten in een bewijsstuk
+        als een evaluatie betreft de persoon in het bewijsstuk
+        en de evaluatie geeft een vermindering van verplaatsingsmogelijkheden van het aantal punten in het bewijsstuk.
+    een persoon heeft een oorlogsinvaliditeit van een percentage procent in een bewijsstuk
+        als een evaluatie betreft de persoon in het bewijsstuk
+        en de evaluatie geeft een oorlogsinvaliditeit van het percentage procent in het bewijsstuk.
+    een persoon heeft op de medico-sociale schaal een aantal punten voor mobiliteit en verplaatsing in een bewijsstuk
+        als een evaluatie betreft de persoon in het bewijsstuk
+        en de evaluatie geeft op de medico-sociale schaal het aantal punten voor mobiliteit en verplaatsing in het bewijsstuk.
+    een persoon heeft op de schaal van zelfredzaamheid voor kinderen een aantal punten voor verplaatsing in een bewijsstuk
+        als een evaluatie betreft de persoon in het bewijsstuk
+        en de evaluatie geeft op de schaal van zelfredzaamheid voor kinderen het aantal punten voor verplaatsing in het bewijsstuk.
+    een persoon heeft op de BelRAI Screener een ADL-score van een score in een bewijsstuk
+        als een evaluatie betreft de persoon in het bewijsstuk
+        en de evaluatie geeft op de BelRAI Screener een ADL-score van de score in het bewijsstuk.
+    een persoon heeft op de BelRAI Screener voor IADL vervoer hulpcode een code in een bewijsstuk
+        als een evaluatie betreft de persoon in het bewijsstuk
+        en de evaluatie geeft op de BelRAI Screener voor IADL vervoer hulpcode de code in het bewijsstuk.
+    een persoon is verlamd of geamputeerd aan de bovenste ledematen met antwoord een antwoord in een bewijsstuk
+        als een evaluatie betreft de persoon in het bewijsstuk
+        en de evaluatie geeft verlamming of amputatie van de bovenste ledematen met antwoord het antwoord in het bewijsstuk.
 
     % --- Vertrouwensbasis route 1: toegelaten soorten bewijsstukken per kader ---
     % Een soort is een regels:Vertrouwensbasis uit voorbeeld.ttl.

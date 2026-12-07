@@ -10,6 +10,7 @@
 #   eyemind parkeerkaart.ln parkeerkaart.test.ln parkeerkaart.test.trig
 
 @prefix ex:     <https://example.org/> .
+@prefix handicap: <https://example.org/data.vlaanderen.be/ns/handicap#> .
 @prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
 @prefix cbb:    <https://data.cbb.omgeving.vlaanderen.be/id/exploitant/> .
 @prefix regels: <https://example.org/data.vlaanderen.be/ns/regels#> .
@@ -118,62 +119,79 @@ _:magda-pensioendienst-2 regels:soort ex:vb-magda-pensioendienst ;
 _:eigen-verklaring-1 regels:soort ex:vb-eigen-verklaring ;
     regels:afkomstigVan ex:Dirk ;
     regels:verkregenOp "2026-12-01T09:00:00Z"^^xsd:dateTime .
+_:magda-fod-handicap-18 regels:soort ex:vb-magda-fod-handicap ;
+    regels:afkomstigVan ex:fod-sociale-zekerheid ;
+    regels:verkregenVia ex:magda-dienst-handicap-attesten ;
+    regels:verkregenOp "2026-12-01T09:00:00Z"^^xsd:dateTime .
+_:eigen-verklaring-2 regels:soort ex:vb-eigen-verklaring ;
+    regels:afkomstigVan ex:Bo ;
+    regels:verkregenOp "2026-12-01T09:00:00Z"^^xsd:dateTime .
 # _:onbekende-bron-1 heeft bewust geen soort.
 
 # --- Bewijsstukken ---
 
 # a) An: boven de drempel.
-_:magda-fod-handicap-1 { ex:An ex:blijvendeInvaliditeit 85 . }
+_:magda-fod-handicap-1 { _:evaluatie-1 handicap:betrokkene ex:An ; handicap:blijvendeInvaliditeit 85 . }
 
 # Cas: onder beide drempels.
 _:magda-fod-handicap-2 {
-    ex:Cas ex:blijvendeInvaliditeit 60 ;
-           ex:blijvendeInvaliditeitOndersteLedematen 40 .
+    _:evaluatie-2 handicap:betrokkene ex:Cas ;
+        handicap:blijvendeInvaliditeit 60 ;
+        handicap:blijvendeInvaliditeitOndersteLedematen 40 .
 }
 
 # Dirk: hoog percentage, maar enkel als eigen verklaring.
-_:eigen-verklaring-1 { ex:Dirk ex:blijvendeInvaliditeit 90 . }
+_:eigen-verklaring-1 { _:evaluatie-3 handicap:betrokkene ex:Dirk ; handicap:blijvendeInvaliditeit 90 . }
+
+# Bo: het MAGDA-antwoord zegt dat evaluatie-27 Bo betreft, maar het percentage van die
+# evaluatie staat enkel in een eigen verklaring. Evaluatie en resultaat moeten uit
+# hetzelfde bewijsstuk komen: dit telt niet.
+_:magda-fod-handicap-18 { _:evaluatie-27 handicap:betrokkene ex:Bo . }
+_:eigen-verklaring-2 { _:evaluatie-27 handicap:blijvendeInvaliditeit 95 . }
 
 # Ella: hoog percentage uit een bewijsstuk waarvan de soort niet opgegeven is.
-_:onbekende-bron-1 { ex:Ella ex:blijvendeInvaliditeit 95 . }
+_:onbekende-bron-1 { _:evaluatie-4 handicap:betrokkene ex:Ella ; handicap:blijvendeInvaliditeit 95 . }
 
 # b) Gijs: precies op de drempel van de onderste ledematen.
-_:magda-fod-handicap-3 { ex:Gijs ex:blijvendeInvaliditeitOndersteLedematen 50 . }
+_:magda-fod-handicap-3 { _:evaluatie-5 handicap:betrokkene ex:Gijs ; handicap:blijvendeInvaliditeitOndersteLedematen 50 . }
 
 # c) Jan: verlamming van de bovenste ledematen (ja/nee-gegeven als xsd:boolean).
-_:magda-fod-handicap-4 { ex:Jan ex:verlamdOfGeamputeerdBovensteLedematen true . }
+_:magda-fod-handicap-4 { _:evaluatie-6 handicap:betrokkene ex:Jan ; handicap:verlamdOfGeamputeerdBovensteLedematen true . }
 
 # e) Kim: verplaatsingsmogelijkheden verminderd met 2 punten.
-_:magda-fod-handicap-5 { ex:Kim ex:verminderingVerplaatsingsmogelijkheden 2 . }
+_:magda-fod-handicap-5 { _:evaluatie-7 handicap:betrokkene ex:Kim ; handicap:verminderingVerplaatsingsmogelijkheden 2 . }
 
 # f) Sam: kinderschaal, maar uit een FOD-antwoord: verkeerd kader, telt niet.
-_:magda-fod-handicap-6 { ex:Sam ex:medicoSocialeSchaalMobiliteit 4 . }
+_:magda-fod-handicap-6 { _:evaluatie-8 handicap:betrokkene ex:Sam ; handicap:medicoSocialeSchaalMobiliteit 4 . }
 
 # f) Lien en g) Mo: kinderschalen uit het Groeipakket.
-_:magda-groeipakket-1 { ex:Lien ex:medicoSocialeSchaalMobiliteit 2 . }
-_:magda-groeipakket-2 { ex:Mo ex:zelfredzaamheidKindVerplaatsing 3 . }
+_:magda-groeipakket-1 { _:evaluatie-9 handicap:betrokkene ex:Lien ; handicap:medicoSocialeSchaalMobiliteit 2 . }
+_:magda-groeipakket-2 { _:evaluatie-10 handicap:betrokkene ex:Mo ; handicap:zelfredzaamheidKindVerplaatsing 3 . }
 
 # h) Noor: 55 % oorlogsinvaliditeit.
-_:magda-oorlogsinvaliditeit-1 { ex:Noor ex:oorlogsinvaliditeit 55 . }
+_:magda-oorlogsinvaliditeit-1 { _:evaluatie-11 handicap:betrokkene ex:Noor ; handicap:oorlogsinvaliditeit 55 . }
 
 # i) Omer: pensioenleeftijd, ADL 3, IADL vervoer maximale hulp (5).
-_:magda-pensioendienst-1 { ex:Omer ex:opWettelijkePensioenleeftijd true . }
+_:magda-pensioendienst-1 { ex:Omer handicap:opWettelijkePensioenleeftijd true . }
 _:magda-belrai-1 {
-    ex:Omer ex:belraiAdlScore 3 ;
-            ex:belraiIadlVervoerHulpcode 5 .
+    _:evaluatie-12 handicap:betrokkene ex:Omer ;
+        handicap:belraiAdlScore 3 ;
+        handicap:belraiIadlVervoerHulpcode 5 .
 }
 
 # i) Paul: hulpcode 8 ("kwam niet voor") telt niet.
-_:magda-pensioendienst-2 { ex:Paul ex:opWettelijkePensioenleeftijd true . }
+_:magda-pensioendienst-2 { ex:Paul handicap:opWettelijkePensioenleeftijd true . }
 _:magda-belrai-2 {
-    ex:Paul ex:belraiAdlScore 4 ;
-            ex:belraiIadlVervoerHulpcode 8 .
+    _:evaluatie-13 handicap:betrokkene ex:Paul ;
+        handicap:belraiAdlScore 4 ;
+        handicap:belraiIadlVervoerHulpcode 8 .
 }
 
 # i) Rita: voldoende scores, maar geen bewijs van de pensioenleeftijd.
 _:magda-belrai-3 {
-    ex:Rita ex:belraiAdlScore 5 ;
-            ex:belraiIadlVervoerHulpcode 6 .
+    _:evaluatie-14 handicap:betrokkene ex:Rita ;
+        handicap:belraiAdlScore 5 ;
+        handicap:belraiIadlVervoerHulpcode 6 .
 }
 
 # --- Aanvalsgevallen: wat een bewijsstuk over zichzelf zegt, telt niet ---
@@ -181,7 +199,8 @@ _:magda-belrai-3 {
 # Zoe: het bewijsstuk geeft zichzelf een soort; het dossier zegt niets.
 _:zelfverklaard-1 {
     _:zelfverklaard-1 regels:soort ex:vb-magda-fod-handicap .
-    ex:Zoe ex:blijvendeInvaliditeit 99 .
+    _:evaluatie-15 handicap:betrokkene ex:Zoe ;
+        handicap:blijvendeInvaliditeit 99 .
 }
 
 # --- Bevestigingen van controleurs ---
@@ -245,28 +264,29 @@ _:bevestiging-zelfverklaard-1 {
 # --- Samenhang van deelvoorwaarden (scenario samenhang) ---
 
 # Tom: twee toegelaten FOD-antwoorden spreken elkaar tegen (85 en 60 %).
-_:magda-fod-handicap-7 { ex:Tom ex:blijvendeInvaliditeit 85 . }
-_:magda-fod-handicap-8 { ex:Tom ex:blijvendeInvaliditeit 60 . }
+_:magda-fod-handicap-7 { _:evaluatie-16 handicap:betrokkene ex:Tom ; handicap:blijvendeInvaliditeit 85 . }
+_:magda-fod-handicap-8 { _:evaluatie-17 handicap:betrokkene ex:Tom ; handicap:blijvendeInvaliditeit 60 . }
 
 # Ula: twee toegelaten FOD-antwoorden met verschillende waarden, beide boven de drempel.
-_:magda-fod-handicap-9 { ex:Ula ex:blijvendeInvaliditeit 85 . }
-_:magda-fod-handicap-10 { ex:Ula ex:blijvendeInvaliditeit 90 . }
+_:magda-fod-handicap-9 { _:evaluatie-18 handicap:betrokkene ex:Ula ; handicap:blijvendeInvaliditeit 85 . }
+_:magda-fod-handicap-10 { _:evaluatie-19 handicap:betrokkene ex:Ula ; handicap:blijvendeInvaliditeit 90 . }
 
 # Vic, Wim, Yara, Zeno en Quinten: voor de proefregelingen met twee deelvoorwaarden.
-_:magda-fod-handicap-11 { ex:Vic ex:blijvendeInvaliditeit 85 ; ex:verminderingZelfredzaamheid 14 . }
-_:magda-fod-handicap-12 { ex:Wim ex:blijvendeInvaliditeit 85 ; ex:verminderingZelfredzaamheid 9 . }
-_:magda-fod-handicap-13 { ex:Yara ex:blijvendeInvaliditeit 70 ; ex:verminderingZelfredzaamheid 9 . }
-_:magda-fod-handicap-14 { ex:Zeno ex:blijvendeInvaliditeit 85 . }
-_:magda-fod-handicap-15 { ex:Quinten ex:blijvendeInvaliditeit 60 . }
+_:magda-fod-handicap-11 { _:evaluatie-20 handicap:betrokkene ex:Vic ; handicap:blijvendeInvaliditeit 85 ; handicap:verminderingZelfredzaamheid 14 . }
+_:magda-fod-handicap-12 { _:evaluatie-21 handicap:betrokkene ex:Wim ; handicap:blijvendeInvaliditeit 85 ; handicap:verminderingZelfredzaamheid 9 . }
+_:magda-fod-handicap-13 { _:evaluatie-22 handicap:betrokkene ex:Yara ; handicap:blijvendeInvaliditeit 70 ; handicap:verminderingZelfredzaamheid 9 . }
+_:magda-fod-handicap-14 { _:evaluatie-23 handicap:betrokkene ex:Zeno ; handicap:blijvendeInvaliditeit 85 . }
+_:magda-fod-handicap-15 { _:evaluatie-24 handicap:betrokkene ex:Quinten ; handicap:blijvendeInvaliditeit 60 . }
 
 # Jo: de standaardgraaf geeft de soort, maar de named graph herhaalt dezelfde triple.
 # Zo'n bewijsstuk is ongeldig (zie de spec, "De standaardgraaf"): het telt niet,
 # ook al staat de uitspraak ook in de standaardgraaf.
 _:magda-fod-handicap-16 {
-    ex:Jo ex:blijvendeInvaliditeit 85 .
+    _:evaluatie-25 handicap:betrokkene ex:Jo ;
+        handicap:blijvendeInvaliditeit 85 .
     _:magda-fod-handicap-16 regels:soort ex:vb-magda-fod-handicap .
 }
 
 # Min: een percentage buiten de shape (-1). De validatie vóór de uitvoering weert dit
 # bewijsstuk (scripts/valideer-dossier.js); Min komt in geen scenario voor.
-_:magda-fod-handicap-17 { ex:Min ex:blijvendeInvaliditeit -1 . }
+_:magda-fod-handicap-17 { _:evaluatie-26 handicap:betrokkene ex:Min ; handicap:blijvendeInvaliditeit -1 . }

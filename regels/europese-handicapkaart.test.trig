@@ -3,6 +3,7 @@
 # staan als triples in de standaardgraaf.
 
 @prefix ex:     <https://example.org/> .
+@prefix handicap: <https://example.org/data.vlaanderen.be/ns/handicap#> .
 @prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
 @prefix cbb:    <https://data.cbb.omgeving.vlaanderen.be/id/exploitant/> .
 @prefix regels: <https://example.org/data.vlaanderen.be/ns/regels#> .
@@ -24,16 +25,16 @@ _:magda-groeipakket-2 regels:soort ex:vb-magda-groeipakket ;
     regels:verkregenVia ex:magda-dienst-groeipakket ;
     regels:verkregenOp "2026-12-01T09:00:00Z"^^xsd:dateTime .
 # Eva: VAPH-inschrijving uit een VAPH-antwoord.
-_:magda-vaph-1 { ex:Eva ex:ingeschrevenBijVaph true . }
+_:magda-vaph-1 { ex:Eva handicap:ingeschrevenBijVaph true . }
 
 # Hanne: het VAPH-antwoord zegt uitdrukkelijk nee (false): telt niet.
-_:magda-vaph-2 { ex:Hanne ex:ingeschrevenBijVaph false . }
+_:magda-vaph-2 { ex:Hanne handicap:ingeschrevenBijVaph false . }
 
 # Fien: zorgtoeslag uit een Groeipakket-antwoord.
-_:magda-groeipakket-1 { ex:Fien ex:zorgtoeslagSpecifiekeOndersteuningsbehoefte true . }
+_:magda-groeipakket-1 { ex:Fien handicap:zorgtoeslagSpecifiekeOndersteuningsbehoefte true . }
 
 # Gert: een VAPH-inschrijving die via een Groeipakket-antwoord binnenkomt, telt niet.
-_:magda-groeipakket-2 { ex:Gert ex:ingeschrevenBijVaph true . }
+_:magda-groeipakket-2 { ex:Gert handicap:ingeschrevenBijVaph true . }
 
 # --- Bevestigingen van controleurs (named graphs die zichzelf beschrijven) ---
 
